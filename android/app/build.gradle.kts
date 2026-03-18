@@ -4,7 +4,10 @@ plugins {
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
-
+dependencies {
+  // Import the Firebase BoM
+  implementation(platform("com.google.firebase:firebase-bom:34.10.0"))
+}
 android {
     namespace = "com.example.flutter_application_1"
     compileSdk = flutter.compileSdkVersion
