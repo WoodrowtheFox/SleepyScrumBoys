@@ -8,8 +8,8 @@ class SleepCalculator{
     SleepCalculator({
       required this.desiredSleepTime,
       required this.desiredWakeUpTime,
-      required this.desiredSleepDuration
-      });
+      required this.desiredSleepDuration,
+    });
 
     TimeOfDay calculateSleepTime(){
         int sleepTime = desiredWakeUpTime.hour - desiredSleepDuration.toInt();
