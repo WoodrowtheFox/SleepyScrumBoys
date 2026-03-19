@@ -28,6 +28,57 @@ class _SignupScreenState extends State<SignupScreen> {
     }
     final error = await _presenter.signUp(
       _emailcontroller.text.trim(), password,);
-    if (error != null)
+    if (error != null) {
+      setState(() => _errorMessage = error);
+    } else{
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const MainNavigationScreen()));
+    }
+  }
+  @override
+  Widget build(BuildContext context){
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Sign Up'),
+        automaticallyImplyLeading: false
+    ),
+    body: Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        children: [
+          if(_errorMessage != null)
+            Text(_errorMessage!, style: const TextStyle(color: Colors.purple)),
+          TextField(
+            controller: _emailcontroller,
+            decoration: const InputDecoration(labelText: 'Enter your Email'),
+          ),
+          TextField(
+            controller: _passwordcontroller,
+            obscureText: true,
+            decoration: const InputDecoration(labelText: 'Enter your Password'),
+          ),
+          TextField(
+            controller: _confirmPasswordcontroller,
+            obscureText: true,
+            decoration: const InputDecoration(labelText: 'Confirm your Password'),
+          ),
+          const SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: _handleSignup, 
+            child: const Text('Sign Up')
+          ),
+          TextButton(onPressed: (){
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const LoginScreen()),
+            );
+          }, 
+          child: const Text('Already have a Sleep Account? Log in')
+          ),
+        ],  
+      ),
+      ),
+    );
   }
 }
