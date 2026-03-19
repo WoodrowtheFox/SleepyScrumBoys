@@ -51,6 +51,7 @@ class Record{
       final data = Map<String, dynamic>.from(snapshot.value as Map);
       data.forEach((key, value) {
         records.add(Record(
+          wakeupTime: value['wakeupTime'],
           sleepQuality: value['sleepQuality'],
           hadDream: value['hadDream'],
           wasNightmare: value['wasNightmare'],
