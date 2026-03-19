@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../presenter/auth_presenter.dart';
+import '../presenter/profile_presenter.dart';
 import 'login_screen.dart';
 
 final AuthPresenter _presenter = AuthPresenter();
+final ProfilePresenter _profilePresenter = ProfilePresenter();
 
 void _logout(BuildContext context) async {
   await _presenter.logout();
@@ -17,7 +19,7 @@ class ProfileScreen extends StatefulWidget{
   const ProfileScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _ProfileScreenState;
+  State<LoginScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<LoginScreen>{
@@ -26,13 +28,37 @@ class _ProfileScreenState extends State<LoginScreen>{
   final height = new TextEditingController();
   final weight = new TextEditingController();
 
+  void setName(String name){
+    setState(() {
+      _profilePresenter.updatename(name);
+    });
+  }
+
+  void setAge(int age){
+    setState(() {
+      _profilePresenter.updateage(age);
+    });
+  }
+
+  void setWeight(int weight){
+    setState(() {
+      _profilePresenter.updateweight(weight);
+    });
+  }
+
+  void setHeight(int height){
+    setState(() {
+      _profilePresenter.updateheight(height);
+    });
+  }
+
   @override
   Widget build(BuildContext context){
     final email = _presenter.getCurrentUserEmail() ?? 'Unknown User';
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Hello, ' + name.text.trim()),
+        title: Text('Hello, ' + _profilePresenter.getname()),
         automaticallyImplyLeading: false,
     ),
     body: Padding(
@@ -40,10 +66,9 @@ class _ProfileScreenState extends State<LoginScreen>{
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('Name: '),
-          Text('Age: '),
-          Text('Weight: '),
-          Text('Height'),
+          Text('Age: ' + _profilePresenter.getage().toString()),
+          Text('Weight: ' + _profilePresenter.getweight().toString()),
+          Text('Height: ' + _profilePresenter.getheight().toString()),
           const CircleAvatar(
             radius: 50,
             backgroundColor: Colors.purple,
