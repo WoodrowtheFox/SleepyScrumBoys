@@ -1,30 +1,77 @@
 import '../model/profile_model.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ProfilePresenter {
+  static final _auth = FirebaseAuth.instance;
 
-  ProfileModel profile = new ProfileModel();
+  final List<ProfileModel> _profile = [];
 
-  void updatename(String name){
-    profile.name = name;
+  List<ProfileModel> get profile => _profile;
+
+  Future<void> loadProfile() async {
+    final profile = await ProfileModel.fetchUserData();
+    _profile
+    ..clear()
+    ..addAll(profile);
+
   }
 
-  void updateage(String age){
-    profile.age = age;
+  //THIS SHOULD ONLY BE USED IF A USER IS NEW
+  Future<void> addProfile(String name, String age, String weight, String height) async {
+    await ProfileModel.addProfile(name, age, weight, height);
+    _profile.add(ProfileModel(name: name, age: age, weight: weight, height: height));
   }
 
-  void updateweight(String weight){
-    profile.weight = weight;
+  Future<void> updatename(String name) async{
+    final userID = _auth.currentUser?.uid;
+    if(userID == null) return;
+
+     DocumentReference userRef = FirebaseFirestore.instance.collection('users').doc(userID);
+
+     await userRef.update({
+      'name': name,
+    });
   }
 
-  void updateheight(String height){
-    profile.height = height;
+  Future<void> updateage(String age) async{
+    final userID = _auth.currentUser?.uid;
+    if(userID == null) return;
+
+     DocumentReference userRef = FirebaseFirestore.instance.collection('users').doc(userID);
+
+     await userRef.update({
+      'age': age,
+    });
   }
 
-  String getname(){return profile.name;}
+  Future<void> updateweight(String weight) async{
+    final userID = _auth.currentUser?.uid;
+    if(userID == null) return;
 
-  String getage(){return profile.age;}
+     DocumentReference userRef = FirebaseFirestore.instance.collection('users').doc(userID);
 
-  String getweight(){return profile.weight;}
+     await userRef.update({
+      'weight': weight,
+    });
+  }
 
-  String getheight(){return profile.height;}
+  Future<void> updateheight(String height) async{
+    final userID = _auth.currentUser?.uid;
+    if(userID == null) return;
+
+     DocumentReference userRef = FirebaseFirestore.instance.collection('users').doc(userID);
+
+     await userRef.update({
+      'weight': height,
+    });
+  }
+
+  String getname(){return _profile[0].name;}
+
+  String getage(){return _profile[0].age;}
+
+  String getweight(){return _profile[0].weight;}
+
+  String getheight(){return _profile[0].height;}
 }

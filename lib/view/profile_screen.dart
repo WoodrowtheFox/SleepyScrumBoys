@@ -29,6 +29,16 @@ class _ProfileScreenState extends State<LoginScreen>{
   final weight = new TextEditingController();
 
   @override
+  void initState(){
+    super.initState();
+    _loadProfile();
+  }
+
+  Future<void> _loadProfile() async {
+    await _profilePresenter.loadProfile();
+  }
+
+  @override
   Widget build(BuildContext context){
     final email = _presenter.getCurrentUserEmail() ?? 'Unknown User';
 
