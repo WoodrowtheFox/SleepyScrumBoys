@@ -8,23 +8,23 @@ class ProfilePresenter {
     profile.name = name;
   }
 
-  void updateage(int age){
+  void updateage(String age){
     profile.age = age;
   }
 
-  void updateweight(int weight){
+  void updateweight(String weight){
     profile.weight = weight;
   }
 
-  void updateheight(int height){
+  void updateheight(String height){
     profile.height = height;
   }
 
   String getname(){return profile.name;}
 
-  int getage(){return profile.age;}
+  String getage(){return profile.age;}
 
-  int getweight(){return profile.weight;}
+  String getweight(){return profile.weight;}
 
-  int getheight(){return profile.height;}
+  String getheight(){return profile.height;}
 }

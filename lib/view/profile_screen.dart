@@ -28,30 +28,6 @@ class _ProfileScreenState extends State<LoginScreen>{
   final height = new TextEditingController();
   final weight = new TextEditingController();
 
-  void setName(String name){
-    setState(() {
-      _profilePresenter.updatename(name);
-    });
-  }
-
-  void setAge(int age){
-    setState(() {
-      _profilePresenter.updateage(age);
-    });
-  }
-
-  void setWeight(int weight){
-    setState(() {
-      _profilePresenter.updateweight(weight);
-    });
-  }
-
-  void setHeight(int height){
-    setState(() {
-      _profilePresenter.updateheight(height);
-    });
-  }
-
   @override
   Widget build(BuildContext context){
     final email = _presenter.getCurrentUserEmail() ?? 'Unknown User';
@@ -66,9 +42,36 @@ class _ProfileScreenState extends State<LoginScreen>{
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          TextField(
+              controller: name,
+              decoration: const InputDecoration(labelText: 'Update Name?'),
+            ),
           Text('Age: ' + _profilePresenter.getage().toString()),
+          TextField(
+              controller: age,
+              decoration: const InputDecoration(labelText: 'Update Age?'),
+            ),
           Text('Weight: ' + _profilePresenter.getweight().toString()),
+          TextField(
+              controller: weight,
+              decoration: const InputDecoration(labelText: 'Update Weight?'),
+            ),
           Text('Height: ' + _profilePresenter.getheight().toString()),
+          TextField(
+              controller: height,
+              decoration: const InputDecoration(labelText: 'Update Height?'),
+            ),
+          TextButton(
+              onPressed: (){
+                setState(() {
+                  _profilePresenter.updatename(name.text.toString());
+                  _profilePresenter.updateage(age.text.toString());
+                  _profilePresenter.updateweight(weight.text.toString());
+                  _profilePresenter.updateheight(height.text.toString());
+                });
+              },
+              child: const Text('Update Features'),
+              ),
           const CircleAvatar(
             radius: 50,
             backgroundColor: Colors.purple,

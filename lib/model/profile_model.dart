@@ -1,13 +1,13 @@
 class ProfileModel {
   String name;
-  int age;
-  int weight;
-  int height;
+  String age;
+  String weight;
+  String height;
 
   ProfileModel({
     this.name = ' ',
-    this.age = 0,
-    this.height = 0,
-    this.weight = 0,
+    this.age = ' ',
+    this.height = ' ',
+    this.weight = ' ',
   });
 }
