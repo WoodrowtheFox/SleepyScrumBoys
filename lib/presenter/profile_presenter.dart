@@ -23,55 +23,38 @@ class ProfilePresenter {
     _profile.add(ProfileModel(name: name, age: age, weight: weight, height: height));
   }
 
-  Future<void> updatename(String name) async{
+  Future<void> updateProfile(String name, String age, String weight, String height) async{
     final userID = _auth.currentUser?.uid;
     if(userID == null) return;
 
-     DocumentReference userRef = FirebaseFirestore.instance.collection('users').doc(userID);
+     DocumentReference userRef = FirebaseFirestore.instance.collection('profile').doc(userID);
 
      await userRef.update({
       'name': name,
-    });
-  }
-
-  Future<void> updateage(String age) async{
-    final userID = _auth.currentUser?.uid;
-    if(userID == null) return;
-
-     DocumentReference userRef = FirebaseFirestore.instance.collection('users').doc(userID);
-
-     await userRef.update({
       'age': age,
-    });
-  }
-
-  Future<void> updateweight(String weight) async{
-    final userID = _auth.currentUser?.uid;
-    if(userID == null) return;
-
-     DocumentReference userRef = FirebaseFirestore.instance.collection('users').doc(userID);
-
-     await userRef.update({
       'weight': weight,
-    });
+      'height': height,
+      });
+
+      _profile[0].name = name;
+    _profile[0].age = age;
+    _profile[0].weight = weight;
+    _profile[0].height = height;
   }
 
-  Future<void> updateheight(String height) async{
-    final userID = _auth.currentUser?.uid;
-    if(userID == null) return;
+  String getname(){
+    if(_profile.isEmpty){return ' ';}
+    else{return _profile[0].name;}}
 
-     DocumentReference userRef = FirebaseFirestore.instance.collection('users').doc(userID);
+  String getage(){
+    if(_profile.isEmpty){return ' ';}
+    else{return _profile[0].age;}}
 
-     await userRef.update({
-      'weight': height,
-    });
-  }
+  String getweight(){
+    if(_profile.isEmpty){return ' ';}
+    else{return _profile[0].weight;}}
 
-  String getname(){return _profile[0].name;}
-
-  String getage(){return _profile[0].age;}
-
-  String getweight(){return _profile[0].weight;}
-
-  String getheight(){return _profile[0].height;}
+  String getheight(){
+    if(_profile.isEmpty){return ' ';}
+    else{return _profile[0].height;}}
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'profile_screen.dart';
+import '../home_screen.dart';
 
 class MainNavigationScreen extends StatefulWidget{
   const MainNavigationScreen({super.key});
@@ -12,6 +13,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
   int _selectedIndex = 0;
 
   final List<Widget> _screens = [
+    const HomeScreen(),
     ProfileScreen(),
   ];
   void _onItemTapped(int index){
@@ -31,6 +33,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home'
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
             label: 'User Profile'

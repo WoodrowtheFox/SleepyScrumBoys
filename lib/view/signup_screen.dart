@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../presenter/auth_presenter.dart';
 import 'login_screen.dart';
-import 'main_navigation.dart';
+import 'main_navigation.dart'; 
+import '../presenter/profile_presenter.dart';
 
 class SignupScreen extends StatefulWidget{
   const SignupScreen({super.key});
@@ -15,6 +16,7 @@ class _SignupScreenState extends State<SignupScreen> {
   final _passwordcontroller = TextEditingController();
   final _confirmPasswordcontroller = TextEditingController();
   final _presenter = AuthPresenter();
+  final _profilepresenter = ProfilePresenter();
 
   String? _errorMessage;
 
@@ -31,6 +33,7 @@ class _SignupScreenState extends State<SignupScreen> {
     if (error != null) {
       setState(() => _errorMessage = error);
     } else{
+      await _profilepresenter.addProfile(' ', ' ', ' ', ' ');
       Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const MainNavigationScreen()));

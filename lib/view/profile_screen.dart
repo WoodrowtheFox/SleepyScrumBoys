@@ -19,14 +19,19 @@ class ProfileScreen extends StatefulWidget{
   const ProfileScreen({super.key});
 
   @override
-  State<LoginScreen> createState() => _ProfileScreenState();
+  State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<LoginScreen>{
-  final name = new TextEditingController();
-  final age = new TextEditingController();
-  final height = new TextEditingController();
-  final weight = new TextEditingController();
+class _ProfileScreenState extends State<ProfileScreen>{
+  final name = TextEditingController();
+  final age = TextEditingController();
+  final height = TextEditingController();
+  final weight = TextEditingController();
+
+  String name_var = '';
+  String age_var = '';
+  String weight_var = '';
+  String height_var = '';
 
   @override
   void initState(){
@@ -36,6 +41,17 @@ class _ProfileScreenState extends State<LoginScreen>{
 
   Future<void> _loadProfile() async {
     await _profilePresenter.loadProfile();
+    setState(() {
+    name_var = _profilePresenter.getname();
+    age_var = _profilePresenter.getage();
+    weight_var = _profilePresenter.getweight();
+    height_var = _profilePresenter.getheight();
+
+    name.text = name_var;
+    age.text = age_var;
+    weight.text = weight_var;
+    height.text = height_var;
+  });
   }
 
   @override
@@ -44,40 +60,53 @@ class _ProfileScreenState extends State<LoginScreen>{
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Hello, ' + _profilePresenter.getname()),
+        title: Text('Hello, ' + name_var,
+          style: TextStyle(
+          fontSize: 24.0, 
+          fontWeight: FontWeight.bold,)
+        ),
         automaticallyImplyLeading: false,
     ),
     body: Padding(
       padding: const EdgeInsets.all(24.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: ListView(
         children: [
           TextField(
               controller: name,
               decoration: const InputDecoration(labelText: 'Update Name?'),
             ),
-          Text('Age: ' + _profilePresenter.getage().toString()),
+          Text('Age: ' + age_var,
+          style: TextStyle(
+          fontSize: 24.0, 
+          fontWeight: FontWeight.bold,)),
           TextField(
               controller: age,
               decoration: const InputDecoration(labelText: 'Update Age?'),
             ),
-          Text('Weight: ' + _profilePresenter.getweight().toString()),
+          Text('Weight: ' + weight_var,
+          style: TextStyle(
+          fontSize: 24.0, 
+          fontWeight: FontWeight.bold,)),
           TextField(
               controller: weight,
               decoration: const InputDecoration(labelText: 'Update Weight?'),
             ),
-          Text('Height: ' + _profilePresenter.getheight().toString()),
+          Text('Height: ' + height_var,
+          style: TextStyle(
+          fontSize: 24.0, 
+          fontWeight: FontWeight.bold,)),
           TextField(
               controller: height,
               decoration: const InputDecoration(labelText: 'Update Height?'),
             ),
           TextButton(
-              onPressed: (){
+              onPressed: () async {
+                await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
                 setState(() {
-                  _profilePresenter.updatename(name.text.toString());
-                  _profilePresenter.updateage(age.text.toString());
-                  _profilePresenter.updateweight(weight.text.toString());
-                  _profilePresenter.updateheight(height.text.toString());
+                  name_var = _profilePresenter.getname();
+                  age_var = _profilePresenter.getage();
+                  weight_var = _profilePresenter.getweight();
+                  height_var = _profilePresenter.getheight();
                 });
               },
               child: const Text('Update Features'),

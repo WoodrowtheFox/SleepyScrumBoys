@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "337100147786",
+    "firebase_url": "https://sleepy-scrum-boys-default-rtdb.firebaseio.com",
+    "project_id": "sleepy-scrum-boys",
+    "storage_bucket": "sleepy-scrum-boys.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:337100147786:android:67b4af0a372b8e0894eab3",
+        "android_client_info": {
+          "package_name": "com.example.Sleepy_Scrum_Boys"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvw2NNME7frrrbEf8AypWc4iqMoRR3uho"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
