@@ -1,10 +1,15 @@
+plugins {
+    id("com.android.application") version "8.11.1" apply false
+    id("org.jetbrains.kotlin.android") version "2.2.20" apply false
+    // This is the missing piece for Firebase:
+    id("com.google.gms.google-services") version "4.4.2" apply false 
+}
 allprojects {
     repositories {
         google()
         mavenCentral()
     }
 }
-
 val newBuildDir: Directory =
     rootProject.layout.buildDirectory
         .dir("../../build")
