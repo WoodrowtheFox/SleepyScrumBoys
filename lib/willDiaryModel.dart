@@ -7,11 +7,9 @@ class Diary {
   Diary({required this.date});
 
   static Future<List<Diary>> fetchDiaries() async {
-    final userId = FirebaseAuth.instance.currentUser?.uid;
+    final userId = auth.currentUser?.uid;
     if (userId == null) return [];
 
-    // TODO: implement fetching diaries from Firestore
-    return [];
   }
 
 }
