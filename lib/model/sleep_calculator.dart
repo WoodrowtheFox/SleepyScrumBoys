@@ -1,8 +1,7 @@
-import 'package:flutter/material.dart';
 
 class SleepCalculator{
-    TimeOfDay desiredSleepTime;
-    TimeOfDay desiredWakeUpTime;
+    DateTime desiredSleepTime;
+    DateTime desiredWakeUpTime;
     double desiredSleepDuration;
 
     SleepCalculator({
@@ -11,20 +10,20 @@ class SleepCalculator{
       required this.desiredSleepDuration,
     });
 
-    TimeOfDay calculateSleepTime(){
+    DateTime calculateSleepTime(){
         int sleepTime = desiredWakeUpTime.hour - desiredSleepDuration.toInt();
         if(sleepTime < 0){
             sleepTime += 24;
         }
-        return TimeOfDay(hour: sleepTime, minute: desiredWakeUpTime.minute);
+        return DateTime(desiredWakeUpTime.year, desiredWakeUpTime.month, desiredWakeUpTime.day, sleepTime, desiredWakeUpTime.minute);
     }
 
-    TimeOfDay calculateWakeUpTime(){
+    DateTime calculateWakeUpTime(){
         int wakeUpTime = desiredSleepTime.hour + desiredSleepDuration.toInt();
         if(wakeUpTime >= 24){
             wakeUpTime -= 24;
         }
-        return TimeOfDay(hour: wakeUpTime, minute: desiredSleepTime.minute);
+        return DateTime(desiredSleepTime.year, desiredSleepTime.month, desiredSleepTime.day, wakeUpTime, desiredSleepTime.minute);
     }
 
     double calculateSleepDuration(){
