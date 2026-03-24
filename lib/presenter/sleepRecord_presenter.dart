@@ -1,4 +1,4 @@
-import '../Models/sleepRecord.dart';
+import '../model/sleepRecord.dart';
 
 final List<Record> _records = [];
 
