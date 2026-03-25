@@ -3,11 +3,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 class StressEntry{
-
     final double stressLevel; //variable for recording level of stress in day up to this point
-    DateTime date;
+    final DateTime date = DateTime.now();
 
-    StressEntry({required this.stressLevel, required this.date});
+    StressEntry({required this.stressLevel, date});
 
 
     factory StressEntry.fromMap(Map<String, dynamic> map){
@@ -17,35 +16,42 @@ class StressEntry{
         );
     }
 
+
+
     static final _firestore = FirebaseFirestore.instance;
+    static final _auth = FirebaseAuth.instance;
 
 
     static Future<List<StressEntry>> fetchEntries() async {
-    final uid = FirebaseAuth.instance.currentUser?.uid;
+    final userID = _auth.currentUser?.uid;
+    
+    if (userID == null) return [];
+
     final snapshot = await _firestore
-      .collection('users')
-      .doc(uid)
-      .collection('stressEntries')
-      .get();
+        .collection('stressentry')
+        .where('userId', isEqualTo: userID)
+        .get();
+        debugPrint('Fetching Stress Entry for user: $snapshot');
 
-    return snapshot.docs
-      .map((doc) => StressEntry.fromMap(doc.data()))
-      .toList();
-}
-    static Future<void> addEntry(StressEntry entry) async {
-    final uid = FirebaseAuth.instance.currentUser?.uid;
-    await _firestore
-        .collection('users')
-        .doc(uid)
-        .collection('stressEntries')
-        .add({
-          'stressLevel': entry.stressLevel,
-          'date': entry.date,
-        });
+      return snapshot.docs.map((doc) {
+        final data = doc.data();
+        return StressEntry(
+          stressLevel: data['stressLevel'],
+          date: data['date'],
+        );
+      }).toList();
   }
+  static Future<void> addEntry(StressEntry stress) async {
+    final userId = _auth.currentUser?.uid;
+    if (userId == null) return;
 
-  
- // static Future<void> deleteCourse(String courseId) async {
-   // await _firestore.collection('courses').doc(courseId).delete();
-  //}
+    await _firestore.collection('profile').doc(userId).set({
+      'userID' : userId,
+      'date': DateTime.now(),
+      'stresslevel': stress.stressLevel,
+    });
+  }
+  static Future<void> deleteCourse(String courseId) async {
+    await _firestore.collection('courses').doc(courseId).delete();
+  }
 }
