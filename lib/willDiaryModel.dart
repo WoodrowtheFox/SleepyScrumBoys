@@ -3,7 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_database/firebase_database.dart';
 
 class CaffeineRecord {
-  final int caffeineAmount; //mg of caffeine to be inputted
+  final double caffeineAmount; //mg of caffeine to be inputted
   final DateTime date; //Date and time of caffeine intake
 
 
@@ -19,12 +19,11 @@ class CaffeineRecord {
         );
     }
 
-  static Future<void> addCaffeineRecord() async {
+  static Future<void> addCaffeineRecord(CaffeineRecord record) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user != null) {
-      final record = CaffeineRecord(caffeineAmount: 100, date: DateTime.now());
       await FirebaseFirestore.instance.collection('users')
-      .doc(user.uid).collection('caffeineRecords').add();({
+      .doc(user.uid).collection('caffeineRecords').add(<String, dynamic>{});({
         'caffeineAmount' : record.caffeineAmount,
         'date' : record.date,
 
@@ -42,7 +41,7 @@ class CaffeineRecord {
   final userID = _auth.currentUser?.uid;
   if (userID == null) return [];
 
-  final snapshot = await _db.child('assignments/$userID').get();
+  final snapshot = await _db.child('caffeineRecords/$userID').get();
   final List<CaffeineRecord> caffeineRecords = [];
 
   if (snapshot.exists) {
