@@ -28,6 +28,8 @@ class MainScreen extends State<HomeScreen>{
     showDialog(
       context: context,
       builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
         return AlertDialog(
           title: const Text('Enter your sleep record'),
           content: SizedBox(
@@ -41,20 +43,20 @@ class MainScreen extends State<HomeScreen>{
                 child : DropdownButton<int>(
                 hint: const Text(
                   'What was your Sleep Quality?',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: sleepQuality,
                   onChanged: (value){
-                    setState(() {
+                    setDialogState(() {
                       sleepQuality = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<int>(
-                      value: 5,
+                      value: 0,
                       child: Text('Please select from 1-10'),
                     ),
                     ...rating.map(
@@ -68,20 +70,20 @@ class MainScreen extends State<HomeScreen>{
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Did you have a Dream?',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: hadDream,
                   onChanged: (value){
-                    setState(() {
+                    setDialogState(() {
                       hadDream = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<bool>(
-                      value: false,
+                      value: null,
                       child: Text('Please select either true or false'),
                     ),
                     ...boolvals.map(
@@ -95,20 +97,20 @@ class MainScreen extends State<HomeScreen>{
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'If you had a dream, was it a nightmare?',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wasNightmare,
                   onChanged: (value){
-                    setState(() {
+                    setDialogState(() {
                       wasNightmare = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<bool>(
-                      value: false,
+                      value: null,
                       child: Text('Please select either true or false'),
                     ),
                     ...boolvals.map(
@@ -134,20 +136,20 @@ class MainScreen extends State<HomeScreen>{
                 child : DropdownButton<int>(
                 hint: const Text(
                   'How did you feel waking up?',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wakeupFeeling,
                   onChanged: (value){
-                    setState(() {
+                    setDialogState(() {
                       wakeupFeeling = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<int>(
-                      value: 5,
+                      value: 0,
                       child: Text('Please select from 1-10'),
                     ),
                     ...rating.map(
@@ -167,9 +169,11 @@ class MainScreen extends State<HomeScreen>{
           ),
         ),
         );
-        },
-      );
-    }
+      },
+    );
+  });
+}
+
 
   @override
   Widget build(BuildContext context){
