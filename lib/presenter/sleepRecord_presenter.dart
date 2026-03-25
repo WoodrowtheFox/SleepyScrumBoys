@@ -6,7 +6,7 @@ class RecordPresenter {
 
   List<Record> get records => _records;
 
-  Future<void> loadAssignments() async {
+  Future<void> loadRecords() async {
     final fetched = await Record.fetchRecords();
     _records
       ..clear()
