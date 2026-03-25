@@ -11,7 +11,7 @@ class StressEntry{
 
     factory StressEntry.fromMap(Map<String, dynamic> map){
         return StressEntry(
-            stressLevel: map['stressLevel'],
+            stressLevel: map['stresslevel'],
             date: (map['date'] as Timestamp).toDate(),
         );
     }
@@ -20,8 +20,7 @@ class StressEntry{
 
     static final _firestore = FirebaseFirestore.instance;
     static final _auth = FirebaseAuth.instance;
-
-
+    
     static Future<List<StressEntry>> fetchEntries() async {
     final userID = _auth.currentUser?.uid;
     
@@ -36,7 +35,7 @@ class StressEntry{
       return snapshot.docs.map((doc) {
         final data = doc.data();
         return StressEntry(
-          stressLevel: data['stressLevel'],
+          stressLevel: data['stresslevel'],
           date: data['date'],
         );
       }).toList();
