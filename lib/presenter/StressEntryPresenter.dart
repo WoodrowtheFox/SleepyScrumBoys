@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'stressEntryModel.dart';
+import '../model/stressEntryModel.dart';
 
 class StressEntryPresenter {
   final List<StressEntry> _entries = [];

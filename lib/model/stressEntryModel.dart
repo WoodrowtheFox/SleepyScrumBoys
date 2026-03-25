@@ -3,11 +3,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 class StressEntry{
-
     final double stressLevel; //variable for recording level of stress in day up to this point
-    DateTime date;
+    final DateTime date = DateTime.now();
 
-    StressEntry({required this.stressLevel, required this.date});
+    StressEntry({required this.stressLevel, date});
 
 
     factory StressEntry.fromMap(Map<String, dynamic> map){
@@ -20,36 +19,36 @@ class StressEntry{
 
 
     static final _firestore = FirebaseFirestore.instance;
+    static final _auth = FirebaseAuth.instance;
 
 
-    static Future<List<StressEntry>> fetchCourses() async {
-    final stressLevel = _auth.currentUser?.uid;
+    static Future<List<StressEntry>> fetchEntries() async {
+    final userID = _auth.currentUser?.uid;
     
-    if (userId == null) return [];
+    if (userID == null) return [];
 
     final snapshot = await _firestore
-        .collection('courses')
-        .where('userId', isEqualTo: userId)
+        .collection('stressentry')
+        .where('userId', isEqualTo: userID)
         .get();
-        debugPrint('Fetching courses for user: $snapshot');
+        debugPrint('Fetching Stress Entry for user: $snapshot');
 
       return snapshot.docs.map((doc) {
         final data = doc.data();
-        return Course(
-          id: doc.id,
-          name: data['name'],
-          description: data['description'],
+        return StressEntry(
+          stressLevel: data['stressLevel'],
+          date: data['date'],
         );
       }).toList();
   }
-  static Future<void> addCourse(String name, String? description) async {
+  static Future<void> addEntry(StressEntry stress) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
 
-    await _firestore.collection('courses').add({
-      'name': name,
-      'description': description,
-      'userId': userId,
+    await _firestore.collection('profile').doc(userId).set({
+      'userID' : userId,
+      'date': DateTime.now(),
+      'stresslevel': stress.stressLevel,
     });
   }
   static Future<void> deleteCourse(String courseId) async {
