@@ -45,14 +45,14 @@ class StressEntry{
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
 
-    await _firestore.collection('profile').doc(userId).set({
+    await _firestore.collection('stressentry').doc(userId).set({
       'userID' : userId,
       'date': DateTime.now(),
       'stresslevel': stress.stressLevel,
     });
   }
-  static Future<void> deleteCourse(String courseId) async {
-    await _firestore.collection('courses').doc(courseId).delete();
+  static Future<void> deleteentry(String entryID) async {
+    await _firestore.collection('stressentry').doc(entryID).delete();
   }
 
 

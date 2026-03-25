@@ -18,11 +18,11 @@ class MainScreen extends State<HomeScreen>{
   List<bool> boolvals = [false, true];
 
   DateTime wakeupTime = DateTime.now(); 
-  int? sleepQuality = 0; 
-  bool? hadDream = false; 
-  bool? wasNightmare = false; 
-  String? dreamDescription = ''; 
-  int? wakeupFeeling = 0;
+  int? sleepQuality; 
+  bool? hadDream; 
+  bool? wasNightmare; 
+  String? dreamDescription; 
+  int? wakeupFeeling;
 
   void _AddSleepRecord() {
     showDialog(
@@ -30,7 +30,10 @@ class MainScreen extends State<HomeScreen>{
       builder: (context) {
         return AlertDialog(
           title: const Text('Enter your sleep record'),
-          content: ListView(
+          content: SizedBox(
+            height: 300,
+            width: 75, 
+            child: ListView(
             children: <Widget>[
               SizedBox(
                 height: 30,
@@ -162,6 +165,7 @@ class MainScreen extends State<HomeScreen>{
             ),
             ],
           ),
+        ),
         );
         },
       );
