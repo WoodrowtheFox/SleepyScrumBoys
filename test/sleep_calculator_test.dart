@@ -77,4 +77,41 @@ void main() {
     expect(calculator.sleepRecords.length, 1);
     expect(calculator.sleepRecords[0].dreamDescription, 'Had a nice dream about flying.');
   });
+
+  test('Optimal Sleep Time and Wake Up Time with Records', () {
+    Record record1 = Record(
+      wakeupTime: DateTime(2023, 1, 2, 6, 0),
+      sleepQuality: 4,
+      hadDream: true,
+      wasNightmare: false,
+      dreamDescription: 'Had a nice dream about flying.',
+      wakeupFeeling: 5,
+    );
+
+    Record record2 = Record(
+      wakeupTime: DateTime(2023, 1, 3, 6, 0),
+      sleepQuality: 3,
+      hadDream: false,
+      wasNightmare: false,
+      dreamDescription: '',
+      wakeupFeeling: 4,
+    );
+
+    SleepCalculator calculator = SleepCalculator(
+      desiredSleepTime: DateTime(2023, 1, 1, 22, 0),
+      desiredWakeUpTime: DateTime(2023, 1, 2, 6, 0),
+      desiredSleepDuration: 8,
+    );
+
+    calculator.sleepRecords.add(record1);
+    calculator.sleepRecords.add(record2);
+
+    DateTime optimalSleepTime = calculator.optimalSleepTime();
+    expect(optimalSleepTime.hour, 22);
+    expect(optimalSleepTime.minute, 0);
+
+    DateTime optimalWakeUpTime = calculator.optimalWakeUpTime();
+    expect(optimalWakeUpTime.hour, 6);
+    expect(optimalWakeUpTime.minute, 0);
+  });
 }
