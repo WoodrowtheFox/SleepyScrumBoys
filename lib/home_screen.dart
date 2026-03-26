@@ -39,13 +39,14 @@ class MainScreen extends State<HomeScreen>{
             width: 100, 
             child: ListView(
             children: <Widget>[
+              Text("Enter time you woke up at, \nUse 24hr clock \n(mm-dd-yyyy 00:00)", style: TextStyle(fontSize: 18, color: Colors.black)),
               TextField(
                   controller: time,
                   autofocus:  true,
                   decoration: 
                   const InputDecoration(
-                    hintText: 'Please Enter Time You Awoke At, \n Use 24hr clock (mm-dd-yyyy 00:00)',
-                    contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
+                    hintText: 'Please Enter Time',
+                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
                   ),
                   onChanged: (value){
                   wakeupTime = DateTime.parse(value);
