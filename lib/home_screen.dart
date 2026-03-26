@@ -1,4 +1,5 @@
 import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
 class HomeScreen extends StatefulWidget{
@@ -11,52 +12,64 @@ class HomeScreen extends StatefulWidget{
 class MainScreen extends State<HomeScreen>{
   final RecordPresenter  recordPresenter = RecordPresenter();
 
+  final time = TextEditingController();
   final dream = TextEditingController();
 
   List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   List<bool> boolvals = [false, true];
 
-  DateTime wakeupTime = DateTime.now(); 
-  int? sleepQuality; 
-  bool? hadDream; 
-  bool? wasNightmare; 
-  String? dreamDescription; 
-  int? wakeupFeeling;
+  DateTime wakeupTime = DateTime.now();
+  int? sleepQuality = 0; 
+  bool? hadDream = false; 
+  bool? wasNightmare = false; 
+  String? dreamDescription = ''; 
+  int? wakeupFeeling = 0;
 
   void _AddSleepRecord() {
     showDialog(
       context: context,
       builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
         return AlertDialog(
           title: const Text('Enter your sleep record'),
-          content: SizedBox(
-            height: 300,
-            width: 75, 
-            child: ListView(
+          content: ListView(
             children: <Widget>[
+              SizedBox(
+                height: 40,
+                width: 75,
+                child: TextField(
+                  controller: time,
+                  autofocus:  true,
+                  decoration: 
+                  const InputDecoration(
+                    hintText: 'Please Enter Time You Awoke At, \n Use 24hr clock (mm-dd-yyyy 00:00)',
+                    contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
+                  ),
+                  onChanged: (value){
+                  wakeupTime = DateTime.parse(value);
+                  }
+                ),
+              ),
               SizedBox(
                 height: 30,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'What was your Sleep Quality?',
-                  style: TextStyle(color: Colors.black),
+                  style: TextStyle(color: Colors.white),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: sleepQuality,
                   onChanged: (value){
-                    setDialogState(() {
+                    setState(() {
                       sleepQuality = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<int>(
-                      value: 0,
+                      value: 5,
                       child: Text('Please select from 1-10'),
                     ),
                     ...rating.map(
@@ -70,20 +83,20 @@ class MainScreen extends State<HomeScreen>{
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Did you have a Dream?',
-                  style: TextStyle(color: Colors.black),
+                  style: TextStyle(color: Colors.white),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: hadDream,
                   onChanged: (value){
-                    setDialogState(() {
+                    setState(() {
                       hadDream = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<bool>(
-                      value: null,
+                      value: false,
                       child: Text('Please select either true or false'),
                     ),
                     ...boolvals.map(
@@ -97,20 +110,20 @@ class MainScreen extends State<HomeScreen>{
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'If you had a dream, was it a nightmare?',
-                  style: TextStyle(color: Colors.black),
+                  style: TextStyle(color: Colors.white),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wasNightmare,
                   onChanged: (value){
-                    setDialogState(() {
+                    setState(() {
                       wasNightmare = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<bool>(
-                      value: null,
+                      value: false,
                       child: Text('Please select either true or false'),
                     ),
                     ...boolvals.map(
@@ -136,20 +149,20 @@ class MainScreen extends State<HomeScreen>{
                 child : DropdownButton<int>(
                 hint: const Text(
                   'How did you feel waking up?',
-                  style: TextStyle(color: Colors.black),
+                  style: TextStyle(color: Colors.white),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wakeupFeeling,
                   onChanged: (value){
-                    setDialogState(() {
+                    setState(() {
                       wakeupFeeling = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<int>(
-                      value: 0,
+                      value: 5,
                       child: Text('Please select from 1-10'),
                     ),
                     ...rating.map(
@@ -167,13 +180,10 @@ class MainScreen extends State<HomeScreen>{
             ),
             ],
           ),
-        ),
         );
-      },
-    );
-  });
-}
-
+        },
+      );
+    }
 
   @override
   Widget build(BuildContext context){
