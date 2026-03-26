@@ -47,7 +47,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.list),
-            label: 'Stress Entries'
+            label: 'Sleep Diary'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),

@@ -107,10 +107,10 @@ void main() {
     calculator.sleepRecords.add(record2);
 
     DateTime optimalSleepTime = calculator.optimalSleepTime();
+    DateTime optimalWakeUpTime = calculator.optimalWakeUpTime();
     expect(optimalSleepTime.hour, 22);
     expect(optimalSleepTime.minute, 0);
 
-    DateTime optimalWakeUpTime = calculator.optimalWakeUpTime();
     expect(optimalWakeUpTime.hour, 6);
     expect(optimalWakeUpTime.minute, 0);
   });
