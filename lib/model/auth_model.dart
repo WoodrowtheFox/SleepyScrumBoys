@@ -28,6 +28,7 @@ class AuthModel {
   //Signout Function
   Future<String?> signout() async {
     await _auth.signOut();
+    return null;
   }
 
   Stream<User?> authStateChanges() => _auth.authStateChanges();

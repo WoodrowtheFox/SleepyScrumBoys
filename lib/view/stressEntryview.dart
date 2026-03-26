@@ -32,7 +32,6 @@ class _Entries extends State<StressEntryView> {
   Future<void> _loadEntries() async {
     try {
     await stressEntryPresenter.loadEntries();
-  } catch (e) {
   } finally {
     if (mounted) {
       setState(() {
@@ -180,9 +179,7 @@ void delete(){
           return ListTile(
             title: Text(entry.date.toString()),
             subtitle: 
-              entry.stressLevel != null 
-              ? Text('Stress Level: ' + entry.stressLevel.toString()) 
-              : null,
+              Text('Stress Level: ' + entry.stressLevel.toString()),
           );
         },
       ),

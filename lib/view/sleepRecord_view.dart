@@ -33,7 +33,6 @@ class _RecordLists extends State<SleepRecordView> {
   Future<void> _loadRecords() async {
     try {
     await recordPresenter.loadRecords();
-  } catch (e) {
   } finally {
     if (mounted) {
       setState(() {
@@ -75,11 +74,11 @@ class _RecordLists extends State<SleepRecordView> {
             subtitle: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Sleep Quality: ' + record.sleepQuality.toString()),
-                Text('Had Dream?: ' + record.hadDream.toString()),
-                Text('Was Nightmare?: ' + record.wasNightmare.toString()),
-                Text('Dream Description: ' + record.dreamDescription),
-                Text('Woke up Feeling: ' + record.wakeupFeeling.toString()),
+                Text('Sleep Quality: ${record.sleepQuality}'),
+                Text('Had Dream?: ${record.hadDream}'),
+                Text('Was Nightmare?: ${record.wasNightmare}'),
+                Text('Dream Description: ${record.dreamDescription}'),
+                Text('Woke up Feeling: ${record.wakeupFeeling}'),
               ],
             ),
           );
