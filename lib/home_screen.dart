@@ -1,5 +1,4 @@
 import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
 
@@ -13,24 +12,26 @@ class HomeScreen extends StatefulWidget{
 class MainScreen extends State<HomeScreen>{
   final RecordPresenter  recordPresenter = RecordPresenter();
 
-  final time = TextEditingController();
   final dream = TextEditingController();
+  final time = TextEditingController();
 
   List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   List<bool> boolvals = [false, true];
 
-  DateTime wakeupTime = DateTime.now();
-  int? sleepQuality = 0; 
-  bool? hadDream = false; 
-  bool? wasNightmare = false; 
-  String? dreamDescription = ''; 
-  int? wakeupFeeling = 0;
+  DateTime wakeupTime = DateTime.now(); 
+  int? sleepQuality; 
+  bool? hadDream; 
+  bool? wasNightmare; 
+  String? dreamDescription; 
+  int? wakeupFeeling;
 
   void _AddSleepRecord() {
     showDialog(
       context: context,
       builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
         return AlertDialog(
           title: const Text('Enter your sleep record'),
           content: SizedBox(
@@ -38,6 +39,18 @@ class MainScreen extends State<HomeScreen>{
             width: 100, 
             child: ListView(
             children: <Widget>[
+              TextField(
+                  controller: time,
+                  autofocus:  true,
+                  decoration: 
+                  const InputDecoration(
+                    hintText: 'Please Enter Time You Awoke At, \n Use 24hr clock (mm-dd-yyyy 00:00)',
+                    contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
+                  ),
+                  onChanged: (value){
+                  wakeupTime = DateTime.parse(value);
+                  }
+                ),
               Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
               SizedBox(
                 height: 40,
@@ -52,13 +65,13 @@ class MainScreen extends State<HomeScreen>{
                   isExpanded: true,
                   value: sleepQuality,
                   onChanged: (value){
-                    setState(() {
+                    setDialogState(() {
                       sleepQuality = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<int>(
-                      value: 5,
+                      value: 0,
                       child: Text('Please select from 1-10'),
                     ),
                     ...rating.map(
@@ -80,7 +93,7 @@ class MainScreen extends State<HomeScreen>{
                   isExpanded: true,
                   value: hadDream,
                   onChanged: (value){
-                    setState(() {
+                    setDialogState(() {
                       hadDream = value;
                     });
                   },
@@ -108,7 +121,7 @@ class MainScreen extends State<HomeScreen>{
                   isExpanded: true,
                   value: wasNightmare,
                   onChanged: (value){
-                    setState(() {
+                    setDialogState(() {
                       wasNightmare = value;
                     });
                   },
@@ -148,13 +161,13 @@ class MainScreen extends State<HomeScreen>{
                   isExpanded: true,
                   value: wakeupFeeling,
                   onChanged: (value){
-                    setState(() {
+                    setDialogState(() {
                       wakeupFeeling = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<int>(
-                      value: 5,
+                      value: 0,
                       child: Text('Please select from 1-10'),
                     ),
                     ...rating.map(
@@ -172,10 +185,13 @@ class MainScreen extends State<HomeScreen>{
             ),
             ],
           ),
+        ),
         );
-        },
-      );
-    }
+      },
+    );
+  });
+}
+
 
   @override
   Widget build(BuildContext context){
