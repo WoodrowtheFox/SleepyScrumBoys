@@ -6,6 +6,9 @@ class CaffeineRecord {
   final double caffeineAmount; //mg of caffeine to be inputted
   final DateTime date; //Date and time of caffeine intake
 
+//User will input caffeine intake mainly to be aware of it (will be displayed in widget), but
+//app my recommend less caffeine for a given day if the previous day had a high caffeine
+//intake and a poor sleep quality. Thus, will be included in calculation.
 
   CaffeineRecord({required this.caffeineAmount, required this.date}); 
 
