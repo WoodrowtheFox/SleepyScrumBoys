@@ -1,6 +1,7 @@
 import 'dart:ffi';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
+
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
 
@@ -33,16 +34,17 @@ class MainScreen extends State<HomeScreen>{
         return AlertDialog(
           title: const Text('Enter your sleep record'),
           content: SizedBox(
-            height: 300,
-            width: 75, 
+            height: 500,
+            width: 100, 
             child: ListView(
             children: <Widget>[
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
               SizedBox(
-                height: 30,
+                height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
-                  'What was your Sleep Quality?',
+                  'Please select from 1-10',
                   style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
@@ -64,12 +66,13 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
+                Text("Did you have a Dream?", style: TextStyle(fontSize: 18, color: Colors.black)),
                 SizedBox(
-                height: 30,
+                height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
-                  'Did you have a Dream?',
+                  'Please select true or false',
                   style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
@@ -84,19 +87,20 @@ class MainScreen extends State<HomeScreen>{
                   items: [
                     const DropdownMenuItem<bool>(
                       value: null,
-                      child: Text('Please select either true or false'),
+                      child: Text('Please select true or false'),
                     ),
                     ...boolvals.map(
                       (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
                     ),
                   ],
                 ),),
+                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18, color: Colors.black)),
                 SizedBox(
-                height: 30,
+                height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
-                  'If you had a dream, was it a nightmare?',
+                  'Please select true or false',
                   style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
@@ -111,7 +115,7 @@ class MainScreen extends State<HomeScreen>{
                   items: [
                     const DropdownMenuItem<bool>(
                       value: null,
-                      child: Text('Please select either true or false'),
+                      child: Text('Please select true or false'),
                     ),
                     ...boolvals.map(
                       (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
@@ -123,19 +127,20 @@ class MainScreen extends State<HomeScreen>{
                 autofocus:  true,
                 decoration: 
                 const InputDecoration(
-                  hintText: 'Please describe What your dream was like?',
+                  hintText: 'Please describe your dream',
                   contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
                 ),
                 onChanged: (value){
                 dreamDescription = value;
                 }
               ),
+              Text("How did you feel waking up?", style: TextStyle(fontSize: 18, color: Colors.black)),
               SizedBox(
-                height: 30,
+                height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
-                  'How did you feel waking up?',
+                  'Please select from 1-10',
                   style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
@@ -181,9 +186,9 @@ class MainScreen extends State<HomeScreen>{
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('Bedtime',
+        title: Text('Bedtime:',
           style: TextStyle(
-          fontSize: 24.0, 
+          fontSize: 30.0, 
           fontWeight: FontWeight.bold,)
         ),
         automaticallyImplyLeading: false,
@@ -192,10 +197,14 @@ class MainScreen extends State<HomeScreen>{
       padding: const EdgeInsets.all(24.0),
       child: ListView(
         children: [
+          //This is where relevant data will appear
+          SizedBox(height: 300),
+          Divider(color: Colors.black, indent: 12, endIndent: 12,),
+          SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () => _AddSleepRecord(),
-            icon: const Icon(Icons.add),
-            label: const Text('Add a Sleep Record'), 
+            icon: const Icon(Icons.add, color: Colors.black, size: 20),
+            label: const Text('Add a Sleep Record', style: TextStyle(color: Colors.black, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.purple,
             ),
