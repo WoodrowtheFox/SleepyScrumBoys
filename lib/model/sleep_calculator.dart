@@ -12,11 +12,23 @@ class SleepCalculator{
       required this.desiredSleepDuration,
     });
 
+    int gaugeRecordSleepQuality(Record record){
+      int quality = record.sleepQuality;
+      
+      if(record.hadDream){
+        quality += 1;
+        if(record.wasNightmare){
+          quality -= 2;
+        }
+      }
+      return quality;
+    }
+
     DateTime optimalSleepTime(){
       if(sleepRecords.isNotEmpty){
-        // Sort sleep records by wakeup time and return the most recent sleep time 
+        // Sort sleep records by sleep quality and return the sleep time that matches
         // based on the desired wake up time and sleep duration
-        sleepRecords.sort((a, b) => a.wakeupTime.compareTo(b.wakeupTime));
+        sleepRecords.sort((a, b) => gaugeRecordSleepQuality(a).compareTo(gaugeRecordSleepQuality(b)));
         return sleepRecords.last.wakeupTime.subtract(Duration(hours: desiredSleepDuration.toInt()));
       }
       else {
@@ -27,10 +39,10 @@ class SleepCalculator{
 
     DateTime optimalWakeUpTime(){
       if(sleepRecords.isNotEmpty){
-        // Sort sleep records by sleep time and return the most recent wake up time 
-        // if the most recent sleep time is before the desired sleep time,
+        // Sort sleep records by sleep quality and return the wake up time.
+        // If the wake up time is after the desired sleep time and before the desired wake up time, return that wake up time
         // otherwise return the calculated wake up time based on desired sleep duration
-        sleepRecords.sort((a, b) => a.wakeupTime.compareTo(b.wakeupTime));
+        sleepRecords.sort((a, b) => gaugeRecordSleepQuality(a).compareTo(gaugeRecordSleepQuality(b)));
         if(sleepRecords.last.wakeupTime.isAfter(desiredSleepTime) && (sleepRecords.last.wakeupTime.subtract(Duration(hours: desiredSleepDuration.toInt()))).isBefore(desiredSleepTime)){
           return sleepRecords.last.wakeupTime;
         }
