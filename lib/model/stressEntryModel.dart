@@ -11,7 +11,7 @@ class StressEntry{
 
     factory StressEntry.fromMap(Map<String, dynamic> map){
         return StressEntry(
-            stressLevel: map['stressLevel'],
+            stressLevel: map['stresslevel'],
             date: (map['date'] as Timestamp).toDate(),
         );
     }
@@ -20,8 +20,7 @@ class StressEntry{
 
     static final _firestore = FirebaseFirestore.instance;
     static final _auth = FirebaseAuth.instance;
-
-
+    
     static Future<List<StressEntry>> fetchEntries() async {
     final userID = _auth.currentUser?.uid;
     
@@ -36,7 +35,7 @@ class StressEntry{
       return snapshot.docs.map((doc) {
         final data = doc.data();
         return StressEntry(
-          stressLevel: data['stressLevel'],
+          stressLevel: data['stresslevel'],
           date: data['date'],
         );
       }).toList();
@@ -45,14 +44,14 @@ class StressEntry{
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
 
-    await _firestore.collection('profile').doc(userId).set({
+    await _firestore.collection('stressentry').doc(userId).set({
       'userID' : userId,
       'date': DateTime.now(),
       'stresslevel': stress.stressLevel,
     });
   }
-  static Future<void> deleteCourse(String courseId) async {
-    await _firestore.collection('courses').doc(courseId).delete();
+  static Future<void> deleteentry(String entryID) async {
+    await _firestore.collection('stressentry').doc(entryID).delete();
   }
 
 
