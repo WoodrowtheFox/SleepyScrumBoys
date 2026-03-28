@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart';
 
 class StressEntry{
     final double stressLevel; //variable for recording level of stress in day up to this point
@@ -16,8 +15,6 @@ class StressEntry{
         );
     }
 
-
-
     static final _firestore = FirebaseFirestore.instance;
     static final _auth = FirebaseAuth.instance;
     
@@ -28,9 +25,8 @@ class StressEntry{
 
     final snapshot = await _firestore
         .collection('stressentry')
-        .where('userId', isEqualTo: userID)
+        .where('userID', isEqualTo: userID)
         .get();
-        debugPrint('Fetching Stress Entry for user: $snapshot');
 
       return snapshot.docs.map((doc) {
         final data = doc.data();

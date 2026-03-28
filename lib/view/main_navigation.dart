@@ -13,24 +13,31 @@ class MainNavigationScreen extends StatefulWidget{
 
 class _MainNavigationScreenState extends State<MainNavigationScreen>{
   int _selectedIndex = 0;
+  static int _refreshCounter = 0;
 
-  final List<Widget> _screens = [
-    HomeScreen(),
-    SleepRecordView(),
-    StressEntryView(),
-    ProfileScreen(),
-  ];
   void _onItemTapped(int index){
     setState(() {
+       if (_selectedIndex == index && index == 1) { 
+        _refreshCounter++; 
+      }
       _selectedIndex = index;
     });
   }
+
   @override
   Widget build(BuildContext context){
+
+    final List<Widget> screens = [
+    HomeScreen(),
+    SleepRecordView(key: ValueKey('$_refreshCounter')),
+    StressEntryView(),
+    ProfileScreen(),
+  ];
+
     return Scaffold(
       body: IndexedStack(
         index: _selectedIndex,
-        children: _screens,),
+        children: screens,),
       bottomNavigationBar: BottomNavigationBar(
         selectedItemColor: Colors.purple,
         unselectedItemColor: Colors.grey,

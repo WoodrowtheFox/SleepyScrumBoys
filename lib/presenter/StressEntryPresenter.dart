@@ -1,11 +1,9 @@
 import 'package:flutter/foundation.dart';
 import '../model/stressEntryModel.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class StressEntryPresenter {
   static final _firestore = FirebaseFirestore.instance;
-  static final _auth = FirebaseAuth.instance;
 
   final List<StressEntry> _entries = [];
 

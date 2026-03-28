@@ -21,12 +21,8 @@ class _Entries extends State<StressEntryView> {
   @override
   void initState() {
     super.initState();
-    FirebaseAuth.instance.authStateChanges().listen((user) {
-    if (user != null) {
-      _loadEntries();
-      }
-    else {_isLoading = false;}
-    });
+    FirebaseAuth.instance.authStateChanges().firstWhere((user) => user != null); 
+    _loadEntries();
   }
 
   Future<void> _loadEntries() async {

@@ -1,8 +1,10 @@
 import '../model/sleepRecord.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 final List<Record> _records = [];
 
 class RecordPresenter {
+  static final _firestore = FirebaseFirestore.instance;
 
   List<Record> get records => _records;
 
@@ -23,6 +25,18 @@ class RecordPresenter {
         dreamDescription: dreamDescription,
         wakeupFeeling: wakeupFeeling,
         ));
+  }
+
+  Future<void> deleteentry(String date) async {
+    var result = await _firestore
+    .collection('records')
+    .where('wakeupTime', isEqualTo: date)
+    .limit(1)
+    .get();
+
+    for (var doc in result.docs) {
+      await doc.reference.delete();
+    }
   }
 
   int get totalRecords => _records.length;
