@@ -202,8 +202,6 @@ class MainScreen extends State<HomeScreen>{
       padding: const EdgeInsets.all(24.0),
       child: ListView(
         children: [
-          Text('Optimal Sleep Time: ' + calc.optimalSleepTime().toString()),
-          Text('Optimal Wake-Up Time: ' + calc.optimalWakeUpTime().toString()),
           //This is where relevant data will appear
           SizedBox(height: 300),
           Divider(color: Colors.black, indent: 12, endIndent: 12,),

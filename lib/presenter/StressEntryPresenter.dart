@@ -1,9 +1,6 @@
-import 'package:flutter/foundation.dart';
 import '../model/stressEntryModel.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 class StressEntryPresenter {
-  static final _firestore = FirebaseFirestore.instance;
 
   final List<StressEntry> _entries = [];
 
@@ -25,15 +22,7 @@ class StressEntryPresenter {
     _entries.add(entry);
   }
 
-  Future<void> deleteentry(String date) async {
-    var result = await _firestore
-    .collection('stressentry')
-    .where('date', isEqualTo: date)
-    .limit(1)
-    .get();
-
-    for (var doc in result.docs) {
-      await doc.reference.delete();
-    }
+  Future<void> deleteentry(StressEntry entry) async {
+    await StressEntry.deleteentry(entry);
   }
 }

@@ -19,6 +19,7 @@ class RecordLists extends State<SleepRecordView> {
 
   final delete = TextEditingController();
 
+  Record? delete_index;
   DateTime wakeupTime = DateTime.now(); 
   int? sleepQuality; 
   bool? hadDream; 
@@ -212,34 +213,50 @@ class RecordLists extends State<SleepRecordView> {
         return AlertDialog(
           title: const Text('Delete Stress Record'),
           content: SizedBox(
-            height: 100,
-            width: 75, 
+            height: 200,
+            width: 100, 
             child: ListView(
             children: <Widget>[
+              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18, color: Colors.black)),
               SizedBox(
-                height: 30,
+                height: 40,
                 width: 75,
-                child : TextField(
-              controller: delete,
-              decoration: const InputDecoration(labelText: 'Which Date to Delete'),
-              ),),
+                child : DropdownButton<Record>(
+                hint: const Text(
+                  'Please select one to delete',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: delete_index,
+                  onChanged: (value){
+                    setDialogState(() {
+                      delete_index = value;
+                    });
+                  },
+                  items: [
+                      DropdownMenuItem<Record>(
+                      value: Record(wakeupTime: DateTime.now(), sleepQuality: 0, dreamDescription: '', wakeupFeeling: 0),
+                      child: Text('Please select one to delete'),
+                    ),
+                    ...recordPresenter.records.map(
+                      (Record) => DropdownMenuItem(value: Record, child: Text(Record.wakeupTime.toString())),
+                    ),
+                  ],
+                ),),
               TextButton(
               onPressed: () async{
-                  await recordPresenter.deleteentry(delete.text.trim());
-                  setState((){});
+                  await recordPresenter.deleteentry(delete_index ?? Record(wakeupTime: DateTime.now(), sleepQuality: 0, dreamDescription: '', wakeupFeeling: 0));
+                  setState((){recordPresenter.records.remove(delete_index);});
                   Navigator.pop(context);
               },
               child: const Text('Delete Entry'),
-            ),
-            ],
-          ),
         ),
-        );
-      },
-    );
-  });
-}
-
+        ])));
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context){

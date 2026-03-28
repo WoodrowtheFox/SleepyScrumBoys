@@ -61,4 +61,16 @@ class Record{
       );
     }).toList();
   }
+
+  static Future<void> deleteentry(Record record) async {
+    var result = await _firestore
+    .collection('records')
+    .where('wakeupTime', isEqualTo: record.wakeupTime)
+    .limit(1)
+    .get();
+
+    for (var doc in result.docs) {
+      await doc.reference.delete();
+    }
+  }
 }

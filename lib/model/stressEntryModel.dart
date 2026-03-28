@@ -46,11 +46,15 @@ class StressEntry{
       'stresslevel': stress.stressLevel,
     });
   }
-  static Future<void> deleteentry(String entryID) async {
-    await _firestore.collection('stressentry').doc(entryID).delete();
+  static Future<void> deleteentry(StressEntry entry) async {
+    var result = await _firestore
+    .collection('stressentry')
+    .where('date', isEqualTo: entry.date)
+    .limit(1)
+    .get();
+
+    for (var doc in result.docs) {
+      await doc.reference.delete();
+    }
   }
-
-
-    
-
 }

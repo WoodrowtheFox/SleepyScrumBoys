@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../model/sleepRecord.dart';
+import 'package:flutter_application_1/model/stressEntryModel.dart';
 import '../presenter/StressEntryPresenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -14,6 +14,8 @@ final StressEntryPresenter stressEntryPresenter = StressEntryPresenter();
 
 class _Entries extends State<StressEntryView> {
   bool _isLoading = true;
+
+  StressEntry? delete_index;
   double? stresslevel;
 
   List<double> levels = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0];
@@ -97,7 +99,7 @@ class _Entries extends State<StressEntryView> {
 
 final stresscont = TextEditingController();
 
-void delete(){
+void _delete(){
     showDialog(
       context: context,
       builder: (context) {
@@ -106,33 +108,50 @@ void delete(){
         return AlertDialog(
           title: const Text('Delete Stress Entry'),
           content: SizedBox(
-            height: 100,
-            width: 75, 
+            height: 200,
+            width: 100, 
             child: ListView(
             children: <Widget>[
+              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18, color: Colors.black)),
               SizedBox(
-                height: 30,
+                height: 40,
                 width: 75,
-                child : TextField(
-              controller: stresscont,
-              decoration: const InputDecoration(labelText: 'Which Date to Delete'),
-              ),),
+                child : DropdownButton<StressEntry>(
+                hint: const Text(
+                  'Please select one to delete',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: delete_index,
+                  onChanged: (value){
+                    setDialogState(() {
+                      delete_index = value;
+                    });
+                  },
+                  items: [
+                      DropdownMenuItem<StressEntry>(
+                      value: StressEntry(stressLevel: -1.0),
+                      child: Text('Please select one to delete'),
+                    ),
+                    ...stressEntryPresenter.entries.map(
+                      (Entry) => DropdownMenuItem(value: Entry, child: Text(Entry.stressLevel.toString())),
+                    ),
+                  ],
+                ),),
               TextButton(
               onPressed: () async{
-                  await stressEntryPresenter.deleteentry(stresscont.text.trim());
-                  setState((){});
+                  await stressEntryPresenter.deleteentry(delete_index ?? StressEntry(stressLevel: 0.0));
+                  setState((){stressEntryPresenter.entries.remove(delete_index);});
                   Navigator.pop(context);
               },
               child: const Text('Delete Entry'),
-            ),
-            ],
-          ),
         ),
-        );
-      },
-    );
-  });
-}
+        ])));
+      });
+    });
+  }
 
   @override
   Widget build(BuildContext context){
@@ -151,7 +170,7 @@ void delete(){
           icon: const Icon(
             Icons.delete
           ),
-          onPressed: () => delete(),
+          onPressed: () => _delete(),
           ),
         IconButton(
           icon: const Icon(
