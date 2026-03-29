@@ -18,6 +18,7 @@ class MainScreen extends State<HomeScreen>{
   desiredWakeUpTime: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().add(const Duration(days: 1)).day, TimeOfDay(hour: 6, minute: 0).hour, TimeOfDay(hour: 22, minute: 0).minute), desiredSleepDuration: 8);
 
   final dream = TextEditingController();
+  final time = TextEditingController();
 
   List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -43,6 +44,19 @@ class MainScreen extends State<HomeScreen>{
             width: 100, 
             child: ListView(
             children: <Widget>[
+              Text("Enter time you woke up at, \nUse 24hr clock \n(mm-dd-yyyy 00:00)", style: TextStyle(fontSize: 18, color: Colors.black)),
+              TextField(
+                  controller: time,
+                  autofocus:  true,
+                  decoration: 
+                  const InputDecoration(
+                    hintText: 'Please Enter Time',
+                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                  ),
+                  onChanged: (value){
+                  wakeupTime = DateTime.parse(value);
+                  }
+                ),
               Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
               SizedBox(
                 height: 40,

@@ -60,7 +60,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Hello, ' + name_var,
+        title: Text('Hello, $name_var',
           style: TextStyle(
           fontSize: 24.0, 
           fontWeight: FontWeight.bold,)
@@ -75,7 +75,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               controller: name,
               decoration: const InputDecoration(labelText: 'Update Name?'),
             ),
-          Text('Age: ' + age_var,
+          Text('Age: $age_var',
           style: TextStyle(
           fontSize: 24.0, 
           fontWeight: FontWeight.bold,)),
@@ -83,7 +83,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               controller: age,
               decoration: const InputDecoration(labelText: 'Update Age?'),
             ),
-          Text('Weight: ' + weight_var,
+          Text('Weight: $weight_var',
           style: TextStyle(
           fontSize: 24.0, 
           fontWeight: FontWeight.bold,)),
@@ -91,7 +91,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               controller: weight,
               decoration: const InputDecoration(labelText: 'Update Weight?'),
             ),
-          Text('Height: ' + height_var,
+          Text('Height: $height_var',
           style: TextStyle(
           fontSize: 24.0, 
           fontWeight: FontWeight.bold,)),
