@@ -29,7 +29,8 @@ class Record{
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
     
-    await _firestore.collection('records').doc(userId).set({
+    await _firestore.collection('records').add({
+      'userID' :userId,
       'wakeupTime': wakeupTime,
       'sleepQuality': sleepQuality,
       'hadDream': hadDream,
@@ -40,27 +41,36 @@ class Record{
   }
 
   static Future<List<Record>> fetchRecords() async {
-  final userId = _auth.currentUser?.uid;
-  if (userId == null) return [];
+    final userId = _auth.currentUser?.uid;
+    if (userId == null) return [];
 
-  final doc = await _firestore.collection('records').doc(userId).get();
-  final List<Record> records = [];
+    final snapshot = await _firestore
+      .collection('records')
+      .where('userID', isEqualTo: userId)
+      .get();
 
-  if (doc.exists) {
-    final data = doc.data();
-    if (data == null) return records;
-
-    return [
-      Record(
+    return snapshot.docs.map((doc) {
+      final data = doc.data();
+      return Record(
         wakeupTime: (data['wakeupTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
         sleepQuality: data['sleepQuality'] as int? ?? 0,
         hadDream: data['hadDream'] as bool? ?? false,
         wasNightmare: data['wasNightmare'] as bool? ?? false,
         dreamDescription: data['dreamDescription'] as String? ?? '',
         wakeupFeeling: data['wakeupFeeling'] as int? ?? 0,
-      )
-    ];
+      );
+    }).toList();
   }
-  return records;
-}
+
+  static Future<void> deleteentry(Record record) async {
+    var result = await _firestore
+    .collection('records')
+    .where('wakeupTime', isEqualTo: record.wakeupTime)
+    .limit(1)
+    .get();
+
+    for (var doc in result.docs) {
+      await doc.reference.delete();
+    }
+  }
 }

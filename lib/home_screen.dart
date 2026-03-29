@@ -1,6 +1,8 @@
 import 'dart:ffi';
+import '../view/sleepRecord_view.dart';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
+import '../model/sleep_calculator.dart';
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -11,6 +13,9 @@ class HomeScreen extends StatefulWidget{
 
 class MainScreen extends State<HomeScreen>{
   final RecordPresenter  recordPresenter = RecordPresenter();
+
+  final SleepCalculator calc = SleepCalculator(desiredSleepTime: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, TimeOfDay(hour: 22, minute: 0).hour, TimeOfDay(hour: 22, minute: 0).minute), 
+  desiredWakeUpTime: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().add(const Duration(days: 1)).day, TimeOfDay(hour: 6, minute: 0).hour, TimeOfDay(hour: 22, minute: 0).minute), desiredSleepDuration: 8);
 
   final dream = TextEditingController();
   final time = TextEditingController();

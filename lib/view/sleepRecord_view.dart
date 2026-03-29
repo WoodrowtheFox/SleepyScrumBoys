@@ -4,33 +4,41 @@ import '../presenter/sleepRecord_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class SleepRecordView extends StatefulWidget{
-  const SleepRecordView({super.key});
+  const SleepRecordView({super.key}); 
 
   @override
-  State<SleepRecordView> createState() => _RecordLists();
+  State<SleepRecordView> createState() => RecordLists();
 }
 
 final RecordPresenter recordPresenter = RecordPresenter();
 
-class _RecordLists extends State<SleepRecordView> {
+class RecordLists extends State<SleepRecordView> {
   bool _isLoading = true;
+
+  final dream = TextEditingController();
+
+  final delete = TextEditingController();
+
+  Record? delete_index;
+  DateTime wakeupTime = DateTime.now(); 
+  int? sleepQuality; 
+  bool? hadDream; 
+  bool? wasNightmare; 
+  String? dreamDescription; 
+  int? wakeupFeeling;
+
+  List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  List<bool> boolvals = [false, true];
 
   @override
   void initState() {
     super.initState();
-    FirebaseAuth.instance.authStateChanges().listen((user) {
-    if (user != null) {
-      _loadRecords();
-      }
-    else {
-      
-      setState(() {
-        _isLoading = false;
-      });
-    }});
+    FirebaseAuth.instance.authStateChanges().firstWhere((user) => user != null);
+    loadRecords();
   }
 
-  Future<void> _loadRecords() async {
+  Future<void> loadRecords() async {
     try {
     await recordPresenter.loadRecords();
   } finally {
@@ -42,6 +50,213 @@ class _RecordLists extends State<SleepRecordView> {
   }
   }
 
+  void _AddSleepRecord() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+        return AlertDialog(
+          title: const Text('Enter your sleep record'),
+          content: SizedBox(
+            height: 500,
+            width: 100, 
+            child: ListView(
+            children: <Widget>[
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<int>(
+                hint: const Text(
+                  'Please select from 1-10',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: sleepQuality,
+                  onChanged: (value){
+                    setDialogState(() {
+                      sleepQuality = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<int>(
+                      value: 0,
+                      child: Text('Please select from 1-10'),
+                    ),
+                    ...rating.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+                Text("Did you have a Dream?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: hadDream,
+                  onChanged: (value){
+                    setDialogState(() {
+                      hadDream = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...boolvals.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: wasNightmare,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wasNightmare = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...boolvals.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+              TextField(
+                controller: dream,
+                autofocus:  true,
+                decoration: 
+                const InputDecoration(
+                  hintText: 'Please describe your dream',
+                  contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
+                ),
+                onChanged: (value){
+                dreamDescription = value;
+                }
+              ),
+              Text("How did you feel waking up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<int>(
+                hint: const Text(
+                  'Please select from 1-10',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: wakeupFeeling,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wakeupFeeling = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<int>(
+                      value: 0,
+                      child: Text('Please select from 1-10'),
+                    ),
+                    ...rating.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+              TextButton(
+              onPressed: () async{
+                  await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  setState((){});
+                  Navigator.pop(context);
+              },
+              child: const Text('Add Your Sleep Record'),
+            ),
+            ],
+          ),
+        ),
+        );
+      },
+    );
+  });
+}
+  void _delete(){
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+        return AlertDialog(
+          title: const Text('Delete Stress Record'),
+          content: SizedBox(
+            height: 200,
+            width: 100, 
+            child: ListView(
+            children: <Widget>[
+              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<Record>(
+                hint: const Text(
+                  'Please select one to delete',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: delete_index,
+                  onChanged: (value){
+                    setDialogState(() {
+                      delete_index = value;
+                    });
+                  },
+                  items: [
+                      DropdownMenuItem<Record>(
+                      value: Record(wakeupTime: DateTime.now(), sleepQuality: 0, dreamDescription: '', wakeupFeeling: 0),
+                      child: Text('Please select one to delete'),
+                    ),
+                    ...recordPresenter.records.map(
+                      (Record) => DropdownMenuItem(value: Record, child: Text(Record.wakeupTime.toString())),
+                    ),
+                  ],
+                ),),
+              TextButton(
+              onPressed: () async{
+                  await recordPresenter.deleteentry(delete_index ?? Record(wakeupTime: DateTime.now(), sleepQuality: 0, dreamDescription: '', wakeupFeeling: 0));
+                  setState((){recordPresenter.records.remove(delete_index);});
+                  Navigator.pop(context);
+              },
+              child: const Text('Delete Entry'),
+        ),
+        ])));
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context){
     final records = recordPresenter.records;
@@ -49,6 +264,18 @@ class _RecordLists extends State<SleepRecordView> {
     return Scaffold(
       appBar: AppBar(title: const Text('Sleep Records'),
       actions: [
+        IconButton(
+          icon: const Icon(
+            Icons.add
+          ),
+          onPressed: () => _AddSleepRecord(),
+          ),
+        IconButton(
+          icon: const Icon(
+            Icons.delete
+          ),
+          onPressed: () => _delete(),
+          ),
         IconButton(
           icon: const Icon(
             Icons.search
