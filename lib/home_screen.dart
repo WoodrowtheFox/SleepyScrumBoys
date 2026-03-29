@@ -44,17 +44,21 @@ class MainScreen extends State<HomeScreen>{
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Enter time you woke up at, \nUse 24hr clock \n(mm-dd-yyyy 00:00)", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18, color: Colors.black)),
               TextField(
                   controller: time,
                   autofocus:  true,
                   decoration: 
                   const InputDecoration(
-                    hintText: 'Please Enter Time',
+                    hintText: 'e.g. 2026-03-28 07:30',
                     contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
                   ),
                   onChanged: (value){
-                  wakeupTime = DateTime.parse(value);
+                    try {
+                      wakeupTime = DateTime.parse(value);
+                    } catch (e) {
+                      // Ignore invalid/incomplete input while user is still typing
+                    }
                   }
                 ),
               Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
