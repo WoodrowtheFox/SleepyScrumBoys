@@ -17,7 +17,7 @@ class _Entries extends State<StressEntryView> {
   final time = TextEditingController();
 
   StressEntry? delete_index;
-  DateTime? date;
+  DateTime date = DateTime.now();
   double? stresslevel;
 
   List<double> levels = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0];
@@ -54,23 +54,6 @@ class _Entries extends State<StressEntryView> {
             width: 75, 
             child: ListView(
             children: <Widget>[
-              Text("Enter the time of this stress entry, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18, color: Colors.black)),
-              TextField(
-                  controller: time,
-                  autofocus:  true,
-                  decoration: 
-                  const InputDecoration(
-                    hintText: 'e.g. 2026-03-28 07:30',
-                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                  ),
-                  onChanged: (value){
-                    try {
-                      date = DateTime.parse(value);
-                    } catch (e) {
-                      // Ignore invalid/incomplete input while user is still typing
-                    }
-                  }
-                ),
               SizedBox(
                 height: 30,
                 width: 75,
@@ -100,7 +83,7 @@ class _Entries extends State<StressEntryView> {
                 ),),
               TextButton(
               onPressed: () async{
-                  await stressEntryPresenter.addEntry(date ?? DateTime.now(), stresslevel ?? 0.0);
+                  await stressEntryPresenter.addEntry(date, stresslevel ?? 0.0);
                   setState((){});
                   Navigator.pop(context);
               },
@@ -150,7 +133,6 @@ void _delete(){
                   },
                   items: [
                       DropdownMenuItem<StressEntry>(
-                      value: StressEntry(stressLevel: -1.0),
                       child: Text('Please select one to delete'),
                     ),
                     ...stressEntryPresenter.entries.map(
