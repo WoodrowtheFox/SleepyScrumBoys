@@ -13,10 +13,10 @@ class StressEntryPresenter {
       ..addAll(fetched);
   }
 
-  Future<void> addEntry(double stressLevel) async {
+  Future<void> addEntry(DateTime date, double stressLevel) async {
     final entry = StressEntry(
       stressLevel: stressLevel,
-      date: DateTime.now(),
+      date: date,
     );
     await StressEntry.addEntry(entry);
     _entries.add(entry);

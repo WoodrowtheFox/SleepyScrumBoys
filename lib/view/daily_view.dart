@@ -19,6 +19,7 @@ class DailyList extends State<DailyView> {
   final meal_name = TextEditingController();
   final caffiene_amount_cont = TextEditingController();
   final caffiene_last = TextEditingController();
+  final time = TextEditingController();
   final delete = TextEditingController();
 
   String? mealtemp;
@@ -324,18 +325,23 @@ class DailyList extends State<DailyView> {
                 caffeine_amount = int.tryParse(value);
                 }
               ),
-            TextField(
-                controller: caffiene_last,
-                autofocus:  true,
-                decoration: 
-                const InputDecoration(
-                  hintText: 'When did you last have caffiene?(Enter as time ex. 2024-03-28 14:00)',
-                  contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
+            Text("Enter time you last had caffiene at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18, color: Colors.black)),
+              TextField(
+                  controller: time,
+                  autofocus:  true,
+                  decoration: 
+                  const InputDecoration(
+                    hintText: 'e.g. 2026-03-28 07:30',
+                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                  ),
+                  onChanged: (value){
+                    try {
+                      caffeine_last_consumed = DateTime.parse(value);
+                    } catch (e) {
+                      // Ignore invalid/incomplete input while user is still typing
+                    }
+                  }
                 ),
-                onChanged: (value){
-                caffeine_last_consumed = DateTime.tryParse(value);
-                }
-              ),
             TextButton(
               onPressed: () async{
                   await dailyPresenter.updateDaily(date, total_nap_time ?? 0, mealtemp ?? 'None', DateTime.now(), quality ?? 0, caffeine_amount ?? 0, caffeine_last_consumed ?? date);
