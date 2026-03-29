@@ -154,7 +154,7 @@ void _delete(){
                       child: Text('Please select one to delete'),
                     ),
                     ...stressEntryPresenter.entries.map(
-                      (Entry) => DropdownMenuItem(value: Entry, child: Text(Entry.stressLevel.toString())),
+                      (Entry) => DropdownMenuItem(value: Entry, child: Text(Entry.date.toString())),
                     ),
                   ],
                 ),),
