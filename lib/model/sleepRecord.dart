@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_database/firebase_database.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class Record{
   DateTime wakeupTime;
@@ -18,7 +18,7 @@ class Record{
     required this.wakeupFeeling,
   });
 
-  static final _db = FirebaseDatabase.instance.ref();
+  static final _firestore = FirebaseFirestore.instance;
   static final _auth = FirebaseAuth.instance;
 
   static DateTime setDateTime(int year, int month, int day, int hour, int minute){
@@ -29,8 +29,8 @@ class Record{
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
     
-    final newRef = _db.child('records/$userId').push();
-    await newRef.set({
+    await _firestore.collection('records').add({
+      'userID' :userId,
       'wakeupTime': wakeupTime,
       'sleepQuality': sleepQuality,
       'hadDream': hadDream,
@@ -44,22 +44,33 @@ class Record{
     final userId = _auth.currentUser?.uid;
     if (userId == null) return [];
 
-    final snapshot = await _db.child('records/$userId').get();
-    final List<Record> records = [];
+    final snapshot = await _firestore
+      .collection('records')
+      .where('userID', isEqualTo: userId)
+      .get();
 
-    if (snapshot.exists) {
-      final data = Map<String, dynamic>.from(snapshot.value as Map);
-      data.forEach((key, value) {
-        records.add(Record(
-          wakeupTime: value['wakeupTime'],
-          sleepQuality: value['sleepQuality'],
-          hadDream: value['hadDream'],
-          wasNightmare: value['wasNightmare'],
-          dreamDescription: value['dreamDescription'],
-          wakeupFeeling: value['wakeupFeeling'],
-        ));
-      });
+    return snapshot.docs.map((doc) {
+      final data = doc.data();
+      return Record(
+        wakeupTime: (data['wakeupTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
+        sleepQuality: data['sleepQuality'] as int? ?? 0,
+        hadDream: data['hadDream'] as bool? ?? false,
+        wasNightmare: data['wasNightmare'] as bool? ?? false,
+        dreamDescription: data['dreamDescription'] as String? ?? '',
+        wakeupFeeling: data['wakeupFeeling'] as int? ?? 0,
+      );
+    }).toList();
+  }
+
+  static Future<void> deleteentry(Record record) async {
+    var result = await _firestore
+    .collection('records')
+    .where('wakeupTime', isEqualTo: record.wakeupTime)
+    .limit(1)
+    .get();
+
+    for (var doc in result.docs) {
+      await doc.reference.delete();
     }
-    return records;
   }
 }

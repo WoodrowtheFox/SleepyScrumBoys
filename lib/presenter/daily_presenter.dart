@@ -1,0 +1,35 @@
+import '../model/daily_model.dart';
+
+final List<DailyModel> _dailys = [];
+
+class DailyPresenter {
+  
+  List<DailyModel> get dailys => _dailys;
+
+  Future<void> loadDaily() async {
+    final fetched = await DailyModel.fetchDailydata();
+    _dailys
+      ..clear()
+      ..addAll(fetched);
+  }
+
+  Future<void> addDaily(DateTime date, int total_nap_time, Map<String, DateTime> meals, int quality, int caffeine_amount, DateTime caffeine_last_consumed) async {
+    await DailyModel.addDaily(date, total_nap_time, meals, quality, caffeine_amount, caffeine_last_consumed);
+    _dailys.add(DailyModel(
+      date: date, 
+      total_nap_time : total_nap_time, 
+      meals : meals, 
+      quality : [quality], 
+      caffeine_amount : caffeine_amount, 
+      caffeine_last_consumed : caffeine_last_consumed,
+    ));
+  }
+
+  Future<void> deleteDaily(DailyModel entry) async {
+    await DailyModel.deletedaily(entry);
+  }
+
+  Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, int addedquality, int addedCaffiene, DateTime caffeine_last_consumed) async {
+    await DailyModel.updateDaily(date, addtonap, mealname, mealtime, addedquality, addedCaffiene, caffeine_last_consumed);
+  }
+}

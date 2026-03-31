@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'profile_screen.dart';
 import '../home_screen.dart';
+import 'sleepRecord_view.dart';
+import 'stressEntryview.dart';
+import 'daily_view.dart';
 
 class MainNavigationScreen extends StatefulWidget{
   const MainNavigationScreen({super.key});
@@ -11,22 +14,32 @@ class MainNavigationScreen extends StatefulWidget{
 
 class _MainNavigationScreenState extends State<MainNavigationScreen>{
   int _selectedIndex = 0;
+  static int _refreshCounter = 0;
 
-  final List<Widget> _screens = [
-    const HomeScreen(),
-    ProfileScreen(),
-  ];
   void _onItemTapped(int index){
     setState(() {
+       if (_selectedIndex == index && index == 1) { 
+        _refreshCounter++; 
+      }
       _selectedIndex = index;
     });
   }
+
   @override
   Widget build(BuildContext context){
+
+    final List<Widget> screens = [
+    HomeScreen(),
+    SleepRecordView(key: ValueKey('$_refreshCounter')),
+    StressEntryView(),
+    DailyView(),
+    ProfileScreen(),
+  ];
+
     return Scaffold(
       body: IndexedStack(
         index: _selectedIndex,
-        children: _screens,),
+        children: screens,),
       bottomNavigationBar: BottomNavigationBar(
         selectedItemColor: Colors.purple,
         unselectedItemColor: Colors.grey,
@@ -36,6 +49,18 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Home'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.list),
+            label: 'Sleep Records'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.list),
+            label: 'Sleep Diary'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.restaurant),
+            label: 'Dailys'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),

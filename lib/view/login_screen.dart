@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import '../presenter/auth_presenter.dart';
 import 'main_navigation.dart';
 import 'signup_screen.dart';
