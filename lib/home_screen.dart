@@ -222,14 +222,14 @@ class MainScreen extends State<HomeScreen>{
         children: [
           //This is where relevant data will appear
           SizedBox(height: 300),
-          Divider(color: Colors.black, indent: 12, endIndent: 12,),
+          Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
           SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () => _AddSleepRecord(),
             icon: const Icon(Icons.add, color: Colors.black, size: 20),
             label: const Text('Add a Sleep Record', style: TextStyle(color: Colors.black, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.purple,
+              backgroundColor: Theme.of(context).primaryColor,
             ),
           ),
         ],
