@@ -48,7 +48,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Calendar"),
-        backgroundColor: Colors.purple,
         actions: [
           IconButton(
             icon: const Icon(Icons.today),
