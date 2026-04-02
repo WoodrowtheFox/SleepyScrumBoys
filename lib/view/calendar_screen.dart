@@ -20,6 +20,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
     _addRecords();
   }
 
+  void _refreshRecords() {
+    _controller.removeWhere((_) => true);
+    _addRecords();
+    setState(() {});
+  }
+
   void _addRecords() {
     final now = DateTime.now();
     
@@ -28,23 +34,22 @@ class _CalendarScreenState extends State<CalendarScreen> {
         _controller.add(
           CalendarEventData(
             title: "Title",
-            date: recordPresenter.getRecordDate(i),
-            startTime: recordPresenter.getRecord(i)?.wakeupTime,
-            endTime: recordPresenter.getRecord(i)?.wakeupTime,
+            date: now,
+            startTime: DateTime(
+              recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
+              recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
+              recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
+            ),
+            endTime: DateTime(
+              recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
+              recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
+              recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
+            ),
             color: Colors.lightBlue
           ),
       );
       }
     }
-    _controller.addAll([
-      CalendarEventData(
-        title: "Team Standup",
-        date: now,
-        startTime: DateTime(now.year, now.month, now.day, 9, 0),
-        endTime: DateTime(now.year, now.month, now.day, 9, 30),
-        color: Colors.blue,
-      ),
-    ]);
   }
 
   @override
@@ -59,6 +64,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
       appBar: AppBar(
         title: const Text("Calendar"),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            onPressed: _refreshRecords,
+          ),
           IconButton(
             icon: const Icon(Icons.today),
             onPressed: () {
