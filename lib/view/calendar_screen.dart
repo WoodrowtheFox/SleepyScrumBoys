@@ -48,6 +48,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Calendar"),
+        backgroundColor: Colors.purple,
         actions: [
           IconButton(
             icon: const Icon(Icons.today),
@@ -60,7 +61,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
       body: MonthView(
         key: _monthViewKey,
         controller: _controller,
-        // ✅ v2.x.x: layout/date config goes into MonthViewStyle
         monthViewStyle: MonthViewStyle(
           minMonth: DateTime(2020),
           maxMonth: DateTime(2030),
@@ -68,7 +68,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
           cellAspectRatio: 0.55,
           startDay: WeekDays.monday,
         ),
-        // ✅ v2.x.x: all callbacks go into MonthViewBuilders
         monthViewBuilders: MonthViewBuilders(
           onCellTap: (List<CalendarEventData> events, DateTime date) {
             _showDayEvents(context, events, date);
