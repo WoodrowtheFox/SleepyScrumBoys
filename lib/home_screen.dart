@@ -3,6 +3,8 @@ import '../view/sleepRecord_view.dart';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
 import '../model/sleep_calculator.dart';
+import'../presenter/screen_time_presenter.dart';
+import 'package:app_usage/app_usage.dart';
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -12,7 +14,10 @@ class HomeScreen extends StatefulWidget{
 }
 
 class MainScreen extends State<HomeScreen>{
+  final ScreenTimePresenter screenTimePresenter = ScreenTimePresenter();
   final RecordPresenter  recordPresenter = RecordPresenter();
+
+  List<AppUsageInfo>? times;
 
   final SleepCalculator calc = SleepCalculator(desiredSleepTime: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, TimeOfDay(hour: 22, minute: 0).hour, TimeOfDay(hour: 22, minute: 0).minute), 
   desiredWakeUpTime: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().add(const Duration(days: 1)).day, TimeOfDay(hour: 6, minute: 0).hour, TimeOfDay(hour: 22, minute: 0).minute), desiredSleepDuration: 8);
@@ -205,7 +210,6 @@ class MainScreen extends State<HomeScreen>{
 
   @override
   Widget build(BuildContext context){
-
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -230,8 +234,7 @@ class MainScreen extends State<HomeScreen>{
             label: const Text('Add a Sleep Record', style: TextStyle(color: Colors.black, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.purple,
-            ),
-          ),
+            ),),
         ],
       ),
     ),

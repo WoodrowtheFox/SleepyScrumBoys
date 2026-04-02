@@ -4,6 +4,8 @@ import '../home_screen.dart';
 import 'sleepRecord_view.dart';
 import 'stressEntryview.dart';
 import 'daily_view.dart';
+import 'screen_time_view.dart';
+import 'sleep_tip_and_relax_view.dart';
 
 class MainNavigationScreen extends StatefulWidget{
   const MainNavigationScreen({super.key});
@@ -33,6 +35,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
     SleepRecordView(key: ValueKey('$_refreshCounter')),
     StressEntryView(),
     DailyView(),
+    ScreenTimeView(),
+    TipandRelaxView(),
     ProfileScreen(),
   ];
 
@@ -61,6 +65,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.restaurant),
             label: 'Dailys'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.remove_red_eye),
+            label: 'Screen Time'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.headphones),
+            label: 'Relaxing Videos'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
