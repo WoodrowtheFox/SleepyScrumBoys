@@ -1,5 +1,6 @@
 import 'package:calendar_view/calendar_view.dart';
 import 'package:flutter/material.dart';
+import '../presenter/sleepRecord_presenter.dart';
 
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key});
@@ -16,11 +17,25 @@ class _CalendarScreenState extends State<CalendarScreen> {
   void initState() {
     super.initState();
     _controller = EventController();
-    _addSampleEvents();
+    _addRecords();
   }
 
-  void _addSampleEvents() {
+  void _addRecords() {
     final now = DateTime.now();
+    
+    for (int i = 0; i < recordPresenter.records.length; i++) {
+      if (recordPresenter.getRecord(i)?.wakeupTime != null){
+        _controller.add(
+          CalendarEventData(
+            title: "Title",
+            date: recordPresenter.getRecordDate(i),
+            startTime: recordPresenter.getRecord(i)?.wakeupTime,
+            endTime: recordPresenter.getRecord(i)?.wakeupTime,
+            color: Colors.lightBlue
+          ),
+      );
+      }
+    }
     _controller.addAll([
       CalendarEventData(
         title: "Team Standup",
@@ -28,11 +43,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
         startTime: DateTime(now.year, now.month, now.day, 9, 0),
         endTime: DateTime(now.year, now.month, now.day, 9, 30),
         color: Colors.blue,
-      ),
-      CalendarEventData(
-        title: "Design Review",
-        date: now.add(const Duration(days: 2)),
-        color: Colors.purple,
       ),
     ]);
   }
@@ -80,7 +90,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => _showAddEventDialog(context, DateTime.now()),
+        onPressed: () => _AddSleepRecord(),
         child: const Icon(Icons.add),
       ),
     );
@@ -100,12 +110,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "${date.day}/${date.month}/${date.year}",
+              "${date.month}/${date.day}/${date.year}",
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
             if (events.isEmpty)
-              const Text("No events for this day.")
+              const Text("No records or diaries for this day.")
             else
               ...events.map(
                 (e) => ListTile(
@@ -139,6 +149,190 @@ class _CalendarScreenState extends State<CalendarScreen> {
     );
   }
 
+final RecordPresenter  recordPresenter = RecordPresenter();
+final dream = TextEditingController();
+  final time = TextEditingController();
+
+  List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+  List<bool> boolvals = [false, true];
+
+  DateTime wakeupTime = DateTime.now(); 
+  int? sleepQuality; 
+  bool? hadDream; 
+  bool? wasNightmare; 
+  String? dreamDescription; 
+  int? wakeupFeeling;
+void _AddSleepRecord() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+        return AlertDialog(
+          title: const Text('Enter your sleep record'),
+          content: SizedBox(
+            height: 500,
+            width: 100, 
+            child: ListView(
+            children: <Widget>[
+              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18, color: Colors.black)),
+              TextField(
+                  controller: time,
+                  autofocus:  true,
+                  decoration: 
+                  const InputDecoration(
+                    hintText: 'e.g. 2026-03-28 07:30',
+                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
+                  ),
+                  onChanged: (value){
+                    try {
+                      wakeupTime = DateTime.parse(value);
+                    } catch (e) {
+                      // Ignore invalid/incomplete input while user is still typing
+                    }
+                  }
+                ),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<int>(
+                hint: const Text(
+                  'Please select from 1-10',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: sleepQuality,
+                  onChanged: (value){
+                    setDialogState(() {
+                      sleepQuality = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<int>(
+                      value: 0,
+                      child: Text('Please select from 1-10'),
+                    ),
+                    ...rating.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+                Text("Did you have a Dream?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: hadDream,
+                  onChanged: (value){
+                    setDialogState(() {
+                      hadDream = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...boolvals.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: wasNightmare,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wasNightmare = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...boolvals.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+              TextField(
+                controller: dream,
+                autofocus:  true,
+                decoration: 
+                const InputDecoration(
+                  hintText: 'Please describe your dream',
+                  contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
+                ),
+                onChanged: (value){
+                dreamDescription = value;
+                }
+              ),
+              Text("How did you feel waking up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<int>(
+                hint: const Text(
+                  'Please select from 1-10',
+                  style: TextStyle(color: Colors.black),
+                  ),
+                  dropdownColor: Colors.blue[100],
+                  isDense: true,
+                  isExpanded: true,
+                  value: wakeupFeeling,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wakeupFeeling = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<int>(
+                      value: 0,
+                      child: Text('Please select from 1-10'),
+                    ),
+                    ...rating.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+              TextButton(
+              onPressed: () async{
+                  await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  setState((){});
+                  Navigator.pop(context);
+              },
+              child: const Text('Add Your Sleep Record'),
+            ),
+            ],
+          ),
+        ),
+        );
+      },
+    );
+  });
+}
   void _showAddEventDialog(BuildContext context, DateTime date) {
     final titleController = TextEditingController();
 
