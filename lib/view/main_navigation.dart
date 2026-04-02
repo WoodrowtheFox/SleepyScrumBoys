@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/view/calendar_screen.dart';
 import 'profile_screen.dart';
 import '../home_screen.dart';
 import 'sleepRecord_view.dart';
@@ -30,6 +31,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
 
     final List<Widget> screens = [
     HomeScreen(),
+    CalendarScreen(),
     SleepRecordView(key: ValueKey('$_refreshCounter')),
     StressEntryView(),
     DailyView(),
@@ -49,6 +51,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Home'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.calendar_month),
+            label: 'Calendar',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.list),
