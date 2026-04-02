@@ -34,7 +34,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
         _controller.add(
           CalendarEventData(
             title: "Title",
-            date: now,
+            date: DateTime(
+              recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
+              recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
+              recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
+            ),
             startTime: DateTime(
               recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
               recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
