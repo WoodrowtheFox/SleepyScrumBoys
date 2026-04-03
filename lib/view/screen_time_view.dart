@@ -34,7 +34,6 @@ class _Times extends State<ScreenTimeView> {
   Future<void> _loadTimes() async {
     try {
       await screenTimePresenter.loadtimes();
-      await screenTimePresenter.loadgoal();
     } finally {
       if (mounted) {
         setState(() {
@@ -45,9 +44,7 @@ class _Times extends State<ScreenTimeView> {
   }
   void showusagetime(int index){
     final time = screenTimePresenter.times[index];
-    String date = time.date.toString();
     final screen_totals = time.appname;
-    final screen_time = time.apptime;
 
     showDialog(
       context: context,
@@ -55,14 +52,14 @@ class _Times extends State<ScreenTimeView> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
         return AlertDialog(
-          title: Text('Screen Time For: ' + date),
+          title: Text('Total Screen Time'),
           content: SizedBox(
-            height: 300,
-            width: 75, 
+            height: 500,
+            width: 100, 
             child: ListView(
             children: <Widget>[
               SizedBox(
-                height: 30,
+                height: 400,
                 width: 75,
                 child : ListView.builder(
                 itemCount: screen_totals.length,
@@ -116,92 +113,39 @@ class _Times extends State<ScreenTimeView> {
   else {
     await UsageTracker.requestPermission();
   }
-  }
-
-  void setgoal(){
-    showDialog(
-      context: context,
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-        return AlertDialog(
-          title: const Text('Stress Entry'),
-          content: SizedBox(
-            height: 100,
-            width: 75, 
-            child: ListView(
-            children: <Widget>[
-              Text('What is your screen time goal?'),
-              SizedBox(
-                height: 30,
-                width: 75,
-                child : TextField(
-                controller: goal_cont,
-                autofocus:  true,
-                decoration: 
-                const InputDecoration(
-                  hintText: 'Enter in hours',
-                  contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
-                ),
-                onChanged: (value){
-                goal = int.tryParse(value);
-                }
-              ),
-                ),
-              TextButton(
-              onPressed: () async{
-                  screenTimePresenter.setscreen_time_goal(goal ?? 0);
-                  setState((){goal = goal;});
-                  Navigator.pop(context);
-              },
-              child: const Text('Set Goal'),
-            ),
-            ],
-          ),
-        ),
-        );
-      },
-    );
-  });
+  _loadTimes();
   }
   @override
   Widget build(BuildContext context){
     final times = screenTimePresenter.times;
 
-    if(screenTimePresenter.goal.isNotEmpty){
-      goal = screenTimePresenter.goal[0].goal_time;
-    }
-    else{goal = 0;}
-
     return Scaffold(
-      appBar: AppBar(title: Text('Screen Time Goal: ' + goal.toString()),
+      appBar: AppBar(title: Text('Screen Time: Refresh --->'),
       actions: [
         IconButton(
           icon: const Icon(
             Icons.energy_savings_leaf
           ),
           onPressed: () => getUsageStats(),
-          ),
-          IconButton(
-          icon: const Icon(
-            Icons.alarm
-          ),
-          onPressed: () => setgoal(),
           ),],),
       body: 
         _isLoading
         ? const Center(child: CircularProgressIndicator())
-        : ListView.builder(
+        : ListView.separated(
         itemCount: times.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 30),
         itemBuilder: (context, index){
           final time = times[index];
-          return ElevatedButton.icon(
+          final date = time.date.year.toInt().toString() + '/' + time.date.month.toInt().toString() + '/' + time.date.day.toInt().toString();
+          return SizedBox(
+          height: 75,
+          child: ElevatedButton.icon(
             onPressed: () => showusagetime(index),
-            icon: const Icon(Icons.add, color: Colors.black, size: 20),
-            label: const Text('See your Screen Time', style: TextStyle(color: Colors.black, fontSize: 20)), 
+            icon: const Icon(Icons.remove_red_eye_outlined, color: Colors.black, size: 20),
+            label: Text('See your Screen Time for: ' + date , style: TextStyle(color: Colors.black, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.blue,
-            ),);
+              backgroundColor: Theme.of(context).primaryColor,
+            ),));
         },
       ),
     );

@@ -1,20 +1,18 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-class TipandRelaxModel {
+class TipModel {
   List<String> relax_ids;
-  List<String>? tip_ids;
   String? userID;
 
-  TipandRelaxModel({
-    this.relax_ids = const [],
-    this.tip_ids,
+  TipModel({
+    this.relax_ids = const ['https://www.youtube.com/watch?v=t0kACis_dJE'],
   });
 
   static final _firestore = FirebaseFirestore.instance;
   static final _auth = FirebaseAuth.instance;
 
-  Future<List<TipandRelaxModel>> loadvideorecords() async {
+  Future<List<TipModel>> loadvideorecords() async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return [];
 
@@ -27,9 +25,8 @@ class TipandRelaxModel {
 
     return snapshot.docs.map((doc) {
       final data = doc.data();
-      return TipandRelaxModel(
-        relax_ids: data['relaxID'],
-        tip_ids: data['tipID'],
+      return TipModel(
+        relax_ids: List<String>.from(data['relaxID'] ?? []),
       );
     }).toList();
   }
@@ -38,41 +35,24 @@ class TipandRelaxModel {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
     
-    await _firestore.collection('youtube_ids').add({
-      'userID' : userId,
-      'relaxID' : relax,
-      'tipID' : tip_ids,
-    });
-  }
-
-  Future<void> updaterelaxingvideo(List<String> relax) async {
-    final userId = _auth.currentUser?.uid;
-    if (userId == null) return;
-    
     await _firestore.collection('youtube_ids').doc(userId).set({
       'userID' : userId,
       'relaxID' : relax,
-      'tipID' : tip_ids,
     });
   }
-  
   Future<void> deleterelaxing(String id) async {
     final userId = _auth.currentUser?.uid;
+    if (userId == null) return;
 
     relax_ids.remove(id);
 
     await _firestore.collection('youtube_ids').doc(userId).set({
       'userID' : userId,
       'relaxID' : relax_ids,
-      'tipID' : tip_ids,
     });
   }
 
   List<String> getrelax() {
     return relax_ids;
-  }
-
-  List<String> gettips() {
-    return tip_ids ?? [];
   }
 }

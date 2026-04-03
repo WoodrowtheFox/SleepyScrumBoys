@@ -1,19 +1,18 @@
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
-import '../model/sleep_tip_and_relax_model.dart';
-import '../presenter/sleep_tip_and_relax_presenter.dart';
+import '../presenter/sleep_tip_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-class TipandRelaxView extends StatefulWidget{
-  const TipandRelaxView({super.key});
+class TipView extends StatefulWidget{
+  const TipView({super.key});
 
   @override
-  State<TipandRelaxView> createState() => _Videos();
+  State<TipView> createState() => _Videos();
 }
 
-final TipAndRelaxPresenter tipAndRelaxPresenter = TipAndRelaxPresenter();
+final TipPresenter tipAndRelaxPresenter = TipPresenter();
 
-class _Videos extends State<TipandRelaxView> {
+class _Videos extends State<TipView> {
   bool _isLoading = true;
 
   final youtube = TextEditingController();
@@ -66,10 +65,8 @@ class _Videos extends State<TipandRelaxView> {
                 ),
               TextButton(
               onPressed: () async{
-                  if(tipAndRelaxPresenter.video.isEmpty){
-                  await tipAndRelaxPresenter.addrelaxingvideo();}
-                  else{await tipAndRelaxPresenter.updaterelaxingvideo(videoid ?? '');}
-                  setState((){});
+                  await tipAndRelaxPresenter.addrelaxingvideo(videoid ?? '');
+                  setState((){loadvideos();});
                   Navigator.pop(context);
               },
               child: const Text('Add Your Video'),
@@ -125,7 +122,7 @@ class _Videos extends State<TipandRelaxView> {
               TextButton(
               onPressed: () async{
                   await tipAndRelaxPresenter.deleterelaxingvideo(deleteid ?? '');
-                  setState((){});
+                  setState((){loadvideos();});
                   Navigator.pop(context);
               },
               child: const Text('Delete Video'),
@@ -148,7 +145,7 @@ class _Videos extends State<TipandRelaxView> {
     else{builder = [];}
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Relaxing Videos'),
+      appBar: AppBar(title: const Text('Sleep Tips'),
       actions: [
         IconButton(
           icon: const Icon(
@@ -171,12 +168,12 @@ class _Videos extends State<TipandRelaxView> {
         itemCount: builder.length,
         itemBuilder: (context, index){
           final video_url = videos[0].getrelax()[index];
-
+          final thumbID = YoutubePlayer.convertUrlToId(video_url);
           return InkWell(
             onTap: () {
               Navigator.of(context).push(MaterialPageRoute(builder: (context) => YoutubePlay(video_url: video_url)));
             },
-            child: Image.network(YoutubePlayer.getThumbnail(videoId: video_url)));
+            child: Image.network(YoutubePlayer.getThumbnail(videoId: thumbID ?? '')));
           
         },
       ),
@@ -194,13 +191,28 @@ class YoutubePlay extends StatefulWidget {
 }
 
 class Player extends State<YoutubePlay> {
-  late final YoutubePlayerController _controller = YoutubePlayerController(
-    initialVideoId: widget.video_url,
+  late YoutubePlayerController _controller;
+
+  @override
+  void initState(){
+    super.initState();
+
+    final String? videoid = YoutubePlayer.convertUrlToId(widget.video_url);
+  
+  _controller = YoutubePlayerController(
+    initialVideoId: videoid ?? '',
     flags: YoutubePlayerFlags(
         autoPlay: true,
         mute: false,
     ),
   );
+  }
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context){
     return Scaffold(

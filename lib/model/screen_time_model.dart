@@ -6,12 +6,12 @@ class ScreenTime {
   
   List<String> appname;
   List<String> apptime;
-  DateTime? date;
+  DateTime date;
 
   ScreenTime({
     required this.appname,
     required this.apptime,
-    this.date,
+    required this.date,
   });
 
   static final _firestore = FirebaseFirestore.instance;
@@ -29,9 +29,9 @@ class ScreenTime {
     return snapshot.docs.map((doc) {
       final data = doc.data();
       return ScreenTime(
-        appname: data['screen_totals'],
-        apptime: data['screen_names'],
-        date: data['date'],
+        appname: List<String>.from(data['screen_totals']),
+        apptime: List<String>.from(data['screen_names']),
+        date: (data['date'] as Timestamp).toDate(),
       );
     }).toList();
   }
