@@ -44,7 +44,7 @@ class MainScreen extends State<HomeScreen>{
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18)),
               TextField(
                   controller: time,
                   autofocus:  true,
@@ -61,14 +61,13 @@ class MainScreen extends State<HomeScreen>{
                     }
                   }
                 ),
-              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
@@ -89,14 +88,13 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
-                Text("Did you have a Dream?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("Did you have a Dream?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
@@ -117,14 +115,13 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
-                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
@@ -157,14 +154,13 @@ class MainScreen extends State<HomeScreen>{
                 dreamDescription = value;
                 }
               ),
-              Text("How did you feel waking up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("How did you feel waking up?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
@@ -226,10 +222,10 @@ class MainScreen extends State<HomeScreen>{
           SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () => _AddSleepRecord(),
-            icon: const Icon(Icons.add, color: Colors.black, size: 20),
-            label: const Text('Add a Sleep Record', style: TextStyle(color: Colors.black, fontSize: 20)), 
+            icon: Icon(Icons.add, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Add a Sleep Record', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).primaryColor,
+              backgroundColor: Theme.of(context).colorScheme.primary,
             ),
           ),
         ],

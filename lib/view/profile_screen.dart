@@ -113,7 +113,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               ),
             CircleAvatar(
             radius: 50,
-            backgroundColor: Theme.of(context).primaryColor,
+            backgroundColor: Theme.of(context).colorScheme.primary,
             child: Icon(Icons.person, size: 50, color: Colors.white,),
           ),
         const SizedBox(height: 24),

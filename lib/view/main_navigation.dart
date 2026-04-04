@@ -41,7 +41,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
         index: _selectedIndex,
         children: screens,),
       bottomNavigationBar: BottomNavigationBar(
-        selectedItemColor: Theme.of(context).primaryColor,
+        selectedItemColor: Theme.of(context).colorScheme.primary,
         unselectedItemColor: Colors.grey,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,

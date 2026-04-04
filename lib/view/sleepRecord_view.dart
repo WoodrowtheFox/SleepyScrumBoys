@@ -63,14 +63,13 @@ class RecordLists extends State<SleepRecordView> {
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<Record>(
                 hint: const Text(
                   'Please select one to delete',
-                  style: TextStyle(color: Colors.black),
                   ),
                   dropdownColor: Colors.blue[100],
                   isDense: true,
