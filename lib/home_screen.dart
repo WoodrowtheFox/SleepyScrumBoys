@@ -69,7 +69,6 @@ class MainScreen extends State<HomeScreen>{
                 hint: const Text(
                   'Please select from 1-10',
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: sleepQuality,
@@ -96,7 +95,6 @@ class MainScreen extends State<HomeScreen>{
                 hint: const Text(
                   'Please select true or false',
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: hadDream,
@@ -123,7 +121,6 @@ class MainScreen extends State<HomeScreen>{
                 hint: const Text(
                   'Please select true or false',
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wasNightmare,
@@ -162,7 +159,6 @@ class MainScreen extends State<HomeScreen>{
                 hint: const Text(
                   'Please select from 1-10',
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wakeupFeeling,

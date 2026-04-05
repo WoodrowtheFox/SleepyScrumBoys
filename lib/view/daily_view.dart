@@ -76,7 +76,6 @@ class DailyList extends State<DailyView> {
                 hint: const Text(
                   'Please select from 1-8',
                   ),
-                  dropdownColor: Colors.deepPurple[100],
                   isDense: true,
                   isExpanded: true,
                   value: total_nap_time,
@@ -115,7 +114,6 @@ class DailyList extends State<DailyView> {
                 hint: const Text(
                   'Please select from 0-10',
                   ),
-                  dropdownColor: Colors.deepPurple[100],
                   isDense: true,
                   isExpanded: true,
                   value: quality,
@@ -202,7 +200,6 @@ class DailyList extends State<DailyView> {
                 hint: const Text(
                   'Please select one to delete',
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: delete_index,
@@ -255,7 +252,6 @@ class DailyList extends State<DailyView> {
                 hint: const Text(
                   'Please select from 1-8',
                   ),
-                  dropdownColor: Colors.deepPurple[100],
                   isDense: true,
                   isExpanded: true,
                   value: total_nap_time,
@@ -294,7 +290,6 @@ class DailyList extends State<DailyView> {
                 hint: const Text(
                   'Please select from 0-10',
                   ),
-                  dropdownColor: Colors.deepPurple[100],
                   isDense: true,
                   isExpanded: true,
                   value: quality,

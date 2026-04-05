@@ -61,7 +61,6 @@ class _Entries extends State<StressEntryView> {
                 hint: const Text(
                   'How stressed are you?',
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: stresslevel,
@@ -120,7 +119,6 @@ void _delete(){
                 hint: const Text(
                   'Please select one to delete',
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: delete_index,
