@@ -6,6 +6,7 @@ import 'stressEntryview.dart';
 import 'daily_view.dart';
 import 'screen_time_view.dart';
 import 'sleep_tip_view.dart';
+import 'leaderboard_view.dart';
 
 class MainNavigationScreen extends StatefulWidget{
   const MainNavigationScreen({super.key});
@@ -37,6 +38,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
     DailyView(),
     ScreenTimeView(),
     TipView(),
+    LeaderboardView(),
     ProfileScreen(),
   ];
 
@@ -73,6 +75,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.headphones),
             label: 'Tip Videos'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.leaderboard),
+            label: 'Sleep Leaderboard'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),

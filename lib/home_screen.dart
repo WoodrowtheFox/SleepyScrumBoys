@@ -7,6 +7,7 @@ import '../presenter/sleepRecord_presenter.dart';
 import '../model/sleep_calculator.dart';
 import'../presenter/screen_time_presenter.dart';
 import 'package:app_usage/app_usage.dart';
+import '../presenter/level_presenter.dart';
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -18,6 +19,7 @@ class HomeScreen extends StatefulWidget{
 class MainScreen extends State<HomeScreen>{
   final ScreenTimePresenter screenTimePresenter = ScreenTimePresenter();
   final RecordPresenter  recordPresenter = RecordPresenter();
+  final LevelPresenter levelPresenter = LevelPresenter();
   final InfoModel model = InfoModel();
 
   List<AppUsageInfo>? times;
@@ -196,6 +198,8 @@ class MainScreen extends State<HomeScreen>{
               TextButton(
               onPressed: () async{
                   await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  //For added to a users level
+                  await levelPresenter.updatelevel(250);
                   setState((){});
                   Navigator.pop(context);
               },
