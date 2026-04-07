@@ -7,6 +7,7 @@ import '../presenter/sleepRecord_presenter.dart';
 import '../model/sleep_calculator.dart';
 import'../presenter/screen_time_presenter.dart';
 import 'package:app_usage/app_usage.dart';
+import 'package:fl_chart/fl_chart.dart';
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -38,6 +39,14 @@ class MainScreen extends State<HomeScreen>{
   bool? wasNightmare; 
   String? dreamDescription; 
   int? wakeupFeeling;
+  
+  /*
+  Widget _buildSleepChart{
+    return FutureBuilder<List<Record>>(
+      future: recordPresenter.loadRecords(),
+    );
+  }
+  */
 
   void _AddSleepRecord() {
     showDialog(
