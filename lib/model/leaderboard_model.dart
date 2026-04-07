@@ -19,7 +19,8 @@ class LeaderboardModel {
     return snapshot.docs.map((doc) {
       final data = doc.data();
       return LevelModel(
-        level: data['curr_level'] ?? 0
+        level: data['curr_level'] ?? 0,
+        rank: data['rank']
       );
     }).toList();
   }
