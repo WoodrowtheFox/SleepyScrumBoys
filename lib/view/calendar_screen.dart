@@ -334,6 +334,7 @@ void _AddSleepRecord() {
               onPressed: () async{
                   await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   setState((){});
+                  _refreshRecords();
                   Navigator.pop(context);
               },
               child: const Text('Add Your Sleep Record'),
