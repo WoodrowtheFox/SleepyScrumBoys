@@ -18,6 +18,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     super.initState();
     _controller = EventController();
     _addRecords();
+    _refreshRecords();
   }
 
   void _refreshRecords() {
@@ -27,34 +28,29 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   void _addRecords() {
-    final now = DateTime.now();
-    
     for (int i = 0; i < recordPresenter.records.length; i++) {
-      if (recordPresenter.getRecord(i)?.wakeupTime != null){
-        _controller.add(
-          CalendarEventData(
-            title: "Title",
-            date: DateTime(
-              recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
-              recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
-              recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
-            ),
-            startTime: DateTime(
-              recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
-              recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
-              recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
-            ),
-            endTime: DateTime(
-              recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
-              recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
-              recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
-            ),
-            color: Colors.lightBlue
-          ),
+      final record = recordPresenter.getRecord(i);
+      final wakeupTime = record?.wakeupTime;
+      final sleepQuality = record?.sleepQuality;
+      final hadDream = record?.hadDream;
+      final wasNightmare = record?.wasNightmare;
+      final dreamDescription = record?.dreamDescription;
+      final wakeupFeeling = record?.wakeupFeeling;
+
+      if (wakeupTime == null) continue;
+
+      _controller.add(
+        CalendarEventData(
+          title: "Wake Up",
+          description: "Bedtime: Placeholder\nWakeup Time: ${wakeupTime.hour}:${wakeupTime.minute}\nSleep Quality: ${sleepQuality}\nDream Status: ${hadDream}\nNightmare Status: ${wasNightmare}\nDream Description: ${dreamDescription}\nWakeup Feeling: ${wakeupFeeling}",
+          date: wakeupTime,
+          startTime: wakeupTime,
+          endTime: wakeupTime.add(const Duration(hours: 1)),
+          color: Colors.lightBlue,
+        ),
       );
-      }
     }
-  }
+  } 
 
   @override
   void dispose() {
