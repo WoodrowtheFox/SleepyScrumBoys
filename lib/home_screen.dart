@@ -1,8 +1,12 @@
 import 'dart:ffi';
+import '../model/info_model.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import '../view/sleepRecord_view.dart';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
 import '../model/sleep_calculator.dart';
+import'../presenter/screen_time_presenter.dart';
+import 'package:app_usage/app_usage.dart';
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -12,7 +16,11 @@ class HomeScreen extends StatefulWidget{
 }
 
 class MainScreen extends State<HomeScreen>{
+  final ScreenTimePresenter screenTimePresenter = ScreenTimePresenter();
   final RecordPresenter  recordPresenter = RecordPresenter();
+  final InfoModel model = InfoModel();
+
+  List<AppUsageInfo>? times;
 
   final SleepCalculator calc = SleepCalculator(desiredSleepTime: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, TimeOfDay(hour: 22, minute: 0).hour, TimeOfDay(hour: 22, minute: 0).minute), 
   desiredWakeUpTime: DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().add(const Duration(days: 1)).day, TimeOfDay(hour: 6, minute: 0).hour, TimeOfDay(hour: 22, minute: 0).minute), desiredSleepDuration: 8);
@@ -201,11 +209,49 @@ class MainScreen extends State<HomeScreen>{
     );
   });
 }
+  void displayinfo(){
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+        return AlertDialog(
+          title: Text('Helpful Sleep Info'),
+          content: SizedBox(
+            height: 500,
+            width: 100, 
+            child: ListView(
+            children: <Widget>[
+              SizedBox(
+                height: 400,
+                width: 75,
+                child : ListView.builder(
+                itemCount: model.info.length,
+                itemBuilder: (context, index){
+                  return ListTile(
+                    title: Text(model.info[index]),
+          );
+        },
+      ),),
+              TextButton(
+              onPressed: () {
+                  setState((){});
+                  Navigator.pop(context);
+              },
+              child: const Text('Close'),
+            ),
+            ],
+          ),
+        ),
+        );
+      },
+    );
+  });
+}
 
 
   @override
   Widget build(BuildContext context){
-
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -230,8 +276,14 @@ class MainScreen extends State<HomeScreen>{
             label: const Text('Add a Sleep Record', style: TextStyle(color: Colors.black, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.purple,
-            ),
-          ),
+            ),),
+          ElevatedButton.icon(
+            onPressed: () => displayinfo(),
+            icon: const Icon(Icons.bed, color: Colors.black, size: 20),
+            label: const Text('Sleep Info', style: TextStyle(color: Colors.black, fontSize: 20)), 
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).primaryColor,
+            ),),
         ],
       ),
     ),
