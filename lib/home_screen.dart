@@ -272,10 +272,12 @@ class MainScreen extends State<HomeScreen>{
           ),
           ElevatedButton.icon(
             onPressed: () => displayinfo(),
-            icon: const Icon(Icons.bed, color: Colors.black, size: 20),
-            label: const Text('Sleep Info', style: TextStyle(color: Colors.black, fontSize: 20)), 
+            icon: Icon(Icons.bed, color: Colors.black, size: 20),
+            label: Text('Sleep Info', style: TextStyle(color: Colors.black, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).primaryColor,
+            ),
+          ),
         ],
       ),
     ),
