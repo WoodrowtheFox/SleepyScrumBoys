@@ -24,8 +24,8 @@ class MusicPage{
     return ['Song A', 'Song B'];
   }
 
-  static Future<List<String>> fetchFavoriteSongs(dynamic auth) async {
-    final userID = auth.currentUser?.uid;
+  static Future<List<String>> fetchFavoriteSongs() async {
+    final userID = _auth.currentUser?.uid;
     if (userID == null) return [];
     final snapshot = await _db.child('favoriteSongs/$userID').get();
     final List<String> favoriteSongs = [];
