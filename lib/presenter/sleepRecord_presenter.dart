@@ -25,6 +25,20 @@ class RecordPresenter {
         ));
   }
 
+  Record? getRecord(int index) {
+  if (index < 0 || index >= _records.length) return null;
+  return _records[index];
+  }
+
+  DateTime getRecordDate(int index) {
+    final record = getRecord(index);
+    return DateTime(
+      record!.wakeupTime.year,
+      record.wakeupTime.month,
+      record.wakeupTime.day,
+    );
+  }
+
   Future<void> deleteentry(Record record) async {
     await Record.deleteentry(record);
   }
