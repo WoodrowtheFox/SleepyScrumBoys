@@ -2,6 +2,7 @@ import '../model/daily_model.dart';
 import '../presenter/daily_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../presenter/level_presenter.dart';
 
 class DailyView extends StatefulWidget{
   const DailyView({super.key});
@@ -11,6 +12,7 @@ class DailyView extends StatefulWidget{
 }
 
 final DailyPresenter dailyPresenter = DailyPresenter();
+final LevelPresenter levelPresenter = LevelPresenter();
 
 class DailyList extends State<DailyView> {
   
@@ -169,6 +171,8 @@ class DailyList extends State<DailyView> {
               onPressed: () async{
                   meals[mealtemp ?? 'None'] = DateTime.now();
                   await dailyPresenter.addDaily(date, total_nap_time ?? 0, meals, quality ?? 0, caffeine_amount ?? 0, caffeine_last_consumed ?? date);
+                  //For adding to the users level points
+                  await levelPresenter.updatelevel(50);
                   setState((){});
                   Navigator.pop(context);
               },
@@ -227,6 +231,8 @@ class DailyList extends State<DailyView> {
               TextButton(
               onPressed: () async{
                   await dailyPresenter.deleteDaily(delete_index ?? DailyModel(date: date, total_nap_time: 0, quality: [0], caffeine_amount: 0, caffeine_last_consumed: caffeine_last_consumed, meals: meals));
+                  //For added to a users level
+                  await levelPresenter.updatelevel(-50);
                   setState((){dailyPresenter.dailys.remove(delete_index);});
                   Navigator.pop(context);
               },
@@ -350,6 +356,8 @@ class DailyList extends State<DailyView> {
             TextButton(
               onPressed: () async{
                   await dailyPresenter.updateDaily(date, total_nap_time ?? 0, mealtemp ?? 'None', DateTime.now(), quality ?? 0, caffeine_amount ?? 0, caffeine_last_consumed ?? date);
+                  //For adding to the users level points
+                  await levelPresenter.updatelevel(150);
                   setState((){loadDailies();});
                   Navigator.pop(context);
               },
