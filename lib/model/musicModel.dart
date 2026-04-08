@@ -1,5 +1,4 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_database/firebase_database.dart';
 
 class MusicPage{
@@ -21,7 +20,9 @@ class MusicPage{
 
   static Future<List<String>> fetchMusicList() async {
     //This is a placeholder for fetching music list from an API or database.
-    return ['Song A', 'Song B'];
+    return ['3 hour rainforest SFX: https://www.youtube.com/watch?v=SnUBb-FAlCY',
+     '3.5 hour rainy jazz cafe: https://www.youtube.com/watch?v=NJuSStkIZBg&list=RDNJuSStkIZBg&start_radio=1',
+     '3 hour Hawaii beach SFX: https://www.youtube.com/watch?v=98eocq2InR8',];
   }
 
   static Future<List<String>> fetchFavoriteSongs() async {
