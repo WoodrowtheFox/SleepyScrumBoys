@@ -1,6 +1,8 @@
 import 'package:calendar_view/calendar_view.dart';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
+import '../model/sleepRecord.dart' as sleep_model;
+
 
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key});
@@ -12,6 +14,8 @@ class CalendarScreen extends StatefulWidget {
 class _CalendarScreenState extends State<CalendarScreen> {
   final GlobalKey<MonthViewState> _monthViewKey = GlobalKey<MonthViewState>();
   late EventController _controller;
+  final delete = TextEditingController();
+  Record? delete_index;
 
   @override
   void initState() {
@@ -41,7 +45,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
       _controller.add(
         CalendarEventData(
-          title: "Wake Up",
+          title: "Record",
           description: "Bedtime: Placeholder\nWakeup Time: ${wakeupTime.hour}:${wakeupTime.minute}\nSleep Quality: ${sleepQuality}\nDream Status: ${hadDream}\nNightmare Status: ${wasNightmare}\nDream Description: ${dreamDescription}\nWakeup Feeling: ${wakeupFeeling}",
           date: wakeupTime,
           startTime: wakeupTime,
@@ -51,6 +55,80 @@ class _CalendarScreenState extends State<CalendarScreen> {
       );
     }
   } 
+
+ void _delete() {
+  sleep_model.Record? localDeleteIndex;
+
+  showDialog(
+    context: context,
+    builder: (context) {
+      return StatefulBuilder(
+        builder: (context, setDialogState) {
+          return AlertDialog(
+            title: const Text('Delete Sleep Record'),
+            content: SizedBox(
+              height: 160,
+              width: 300,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    "Which entry should be deleted?",
+                    style: TextStyle(fontSize: 16, color: Colors.black),
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButton<sleep_model.Record>(
+                    hint: const Text('Select a record to delete'),
+                    dropdownColor: Colors.blue[100],
+                    isDense: true,
+                    isExpanded: true,
+                    value: localDeleteIndex,
+                    onChanged: (value) {
+                      setDialogState(() {
+                        localDeleteIndex = value;
+                      });
+                    },
+                    items: recordPresenter.records
+                        .map(
+                          (record) => DropdownMenuItem<sleep_model.Record>(
+                            value: record,
+                            child: Text(record.wakeupTime.toString()),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Cancel'),
+              ),
+              TextButton(
+                onPressed: localDeleteIndex == null
+                    ? null
+                    : () async {
+                        final toDelete = localDeleteIndex!;
+                        await recordPresenter.deleteentry(toDelete);
+                        setState(() {
+                          recordPresenter.records.remove(toDelete);
+                        });
+                        _refreshRecords();
+                        Navigator.pop(context);
+                      },
+                child: const Text(
+                  'Delete Entry',
+                  style: TextStyle(color: Colors.red),
+                ),
+              ),
+            ],
+          );
+        },
+      );
+    },
+  );
+}
 
   @override
   void dispose() {
@@ -64,6 +142,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
       appBar: AppBar(
         title: const Text("Calendar"),
         actions: [
+          IconButton(
+          icon: const Icon(
+            Icons.delete
+          ),
+          onPressed: () => _delete(),
+          ),
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: _refreshRecords,
