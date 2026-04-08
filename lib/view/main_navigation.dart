@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/view/badge_view.dart';
 import 'profile_screen.dart';
 import '../home_screen.dart';
 import 'sleepRecord_view.dart';
@@ -39,6 +40,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
     ScreenTimeView(),
     TipView(),
     LeaderboardView(),
+    BadgeView(),
     ProfileScreen(),
   ];
 
@@ -79,6 +81,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.leaderboard),
             label: 'Sleep Leaderboard'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.badge),
+            label: 'Badges'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),
