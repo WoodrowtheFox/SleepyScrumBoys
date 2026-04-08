@@ -178,7 +178,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             _showEventDetails(context, event);
           },
           onDateLongPress: (DateTime date) {
-            _showAddEventDialog(context, date);
+            _AddSleepRecord();
           },
         ),
       ),
@@ -244,7 +244,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
 final RecordPresenter  recordPresenter = RecordPresenter();
 final dream = TextEditingController();
-  final time = TextEditingController();
+final time = TextEditingController();
 
   List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -427,39 +427,4 @@ void _AddSleepRecord() {
     );
   });
 }
-  void _showAddEventDialog(BuildContext context, DateTime date) {
-    final titleController = TextEditingController();
-
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text("Add Event"),
-        content: TextField(
-          controller: titleController,
-          decoration: const InputDecoration(hintText: "Event title"),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text("Cancel"),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              if (titleController.text.isNotEmpty) {
-                _controller.add(
-                  CalendarEventData(
-                    title: titleController.text,
-                    date: date,
-                    color: Colors.teal,
-                  ),
-                );
-                Navigator.pop(context);
-              }
-            },
-            child: const Text("Add"),
-          ),
-        ],
-      ),
-    );
-  }
 }
