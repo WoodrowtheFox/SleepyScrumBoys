@@ -19,7 +19,6 @@ class RecordLists extends State<SleepRecordView> {
 
   final dream = TextEditingController();
   final time = TextEditingController();
-
   final delete = TextEditingController();
 
   Record? delete_index;
