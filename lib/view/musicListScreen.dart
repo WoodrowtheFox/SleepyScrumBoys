@@ -77,20 +77,24 @@ class MusicListScreen extends StatefulWidget{
       Widget build(BuildContext context) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Music List')),
+            title: const Text('Music List'),
             actions: [
               IconButton(
                 icon: const Icon(Icons.refresh),
                 onPressed: () => _loadMusic(),
               )
             ],
+          ),
             body:
-            _isLoading
+            isLoading
             ? const Center(child: CircularProgressIndicator())
             : Column(
               children: [
-                
-              ]
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text('Your Favorite Songs: ${favoriteSongs.join(', ')}'),
+
+                ),
             ListView.builder(
               itemCount: musicList.length,
               itemBuilder: (context, index) {
@@ -106,6 +110,8 @@ class MusicListScreen extends StatefulWidget{
                 );
               },
             )
+              ],
         )
+        );
       }
   }
