@@ -1,21 +1,21 @@
 import '../model/sleepRecord.dart';
 
-final List<Record> _records = [];
+final List<SleepRecord> _records = [];
 
 class RecordPresenter {
 
-  List<Record> get records => _records;
+  List<SleepRecord> get records => _records;
 
   Future<void> loadRecords() async {
-    final fetched = await Record.fetchRecords();
+    final fetched = await SleepRecord.fetchRecords();
     _records
       ..clear()
       ..addAll(fetched);
   }
 
   Future<void> addRecord(DateTime wakeupTime, int sleepQuality, bool hadDream, bool wasNightmare, String dreamDescription, int wakeupFeeling) async {
-      await Record.addRecord(wakeupTime, sleepQuality, hadDream, wasNightmare, dreamDescription, wakeupFeeling);
-      _records.add(Record(
+      await SleepRecord.addRecord(wakeupTime, sleepQuality, hadDream, wasNightmare, dreamDescription, wakeupFeeling);
+      _records.add(SleepRecord(
         wakeupTime: wakeupTime, 
         sleepQuality: sleepQuality,
         hadDream: hadDream,
@@ -25,7 +25,7 @@ class RecordPresenter {
         ));
   }
 
-  Record? getRecord(int index) {
+  SleepRecord? getRecord(int index) {
   if (index < 0 || index >= _records.length) return null;
   return _records[index];
   }
@@ -39,8 +39,8 @@ class RecordPresenter {
     );
   }
 
-  Future<void> deleteentry(Record record) async {
-    await Record.deleteentry(record);
+  Future<void> deleteentry(SleepRecord record) async {
+    await SleepRecord.deleteentry(record);
   }
 
   int get totalRecords => _records.length;

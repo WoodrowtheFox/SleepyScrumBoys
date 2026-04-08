@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-class Record{
+class SleepRecord{
   DateTime wakeupTime;
   int sleepQuality;
   bool hadDream;
@@ -9,7 +9,7 @@ class Record{
   String dreamDescription;
   int wakeupFeeling;
   
-  Record({
+  SleepRecord({
     required this.wakeupTime,
     required this.sleepQuality,
     this.hadDream = false,
@@ -40,7 +40,7 @@ class Record{
     });
   }
 
-  static Future<List<Record>> fetchRecords() async {
+  static Future<List<SleepRecord>> fetchRecords() async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return [];
 
@@ -51,7 +51,7 @@ class Record{
 
     return snapshot.docs.map((doc) {
       final data = doc.data();
-      return Record(
+      return SleepRecord(
         wakeupTime: (data['wakeupTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
         sleepQuality: data['sleepQuality'] as int? ?? 0,
         hadDream: data['hadDream'] as bool? ?? false,
@@ -62,7 +62,7 @@ class Record{
     }).toList();
   }
 
-  static Future<void> deleteentry(Record record) async {
+  static Future<void> deleteentry(SleepRecord record) async {
     var result = await _firestore
     .collection('records')
     .where('wakeupTime', isEqualTo: record.wakeupTime)

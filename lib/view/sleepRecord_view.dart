@@ -20,7 +20,7 @@ class RecordLists extends State<SleepRecordView> {
 
   final delete = TextEditingController();
 
-  Record? delete_index;
+  SleepRecord? delete_index;
   DateTime wakeupTime = DateTime.now(); 
   int? sleepQuality; 
   bool? hadDream; 
@@ -67,7 +67,7 @@ class RecordLists extends State<SleepRecordView> {
               SizedBox(
                 height: 40,
                 width: 75,
-                child : DropdownButton<Record>(
+                child : DropdownButton<SleepRecord>(
                 hint: const Text(
                   'Please select one to delete',
                   style: TextStyle(color: Colors.black),
@@ -82,18 +82,18 @@ class RecordLists extends State<SleepRecordView> {
                     });
                   },
                   items: [
-                      DropdownMenuItem<Record>(
-                      value: Record(wakeupTime: DateTime.now(), sleepQuality: 0, dreamDescription: '', wakeupFeeling: 0),
+                      DropdownMenuItem<SleepRecord>(
+                      value: SleepRecord(wakeupTime: DateTime.now(), sleepQuality: 0, dreamDescription: '', wakeupFeeling: 0),
                       child: Text('Please select one to delete'),
                     ),
                     ...recordPresenter.records.map(
-                      (Record) => DropdownMenuItem(value: Record, child: Text(Record.wakeupTime.toString())),
+                      (SleepRecord) => DropdownMenuItem(value: SleepRecord, child: Text(SleepRecord.wakeupTime.toString())),
                     ),
                   ],
                 ),),
               TextButton(
               onPressed: () async{
-                  await recordPresenter.deleteentry(delete_index ?? Record(wakeupTime: DateTime.now(), sleepQuality: 0, dreamDescription: '', wakeupFeeling: 0));
+                  await recordPresenter.deleteentry(delete_index ?? SleepRecord(wakeupTime: DateTime.now(), sleepQuality: 0, dreamDescription: '', wakeupFeeling: 0));
                   setState((){recordPresenter.records.remove(delete_index);});
                   Navigator.pop(context);
               },
