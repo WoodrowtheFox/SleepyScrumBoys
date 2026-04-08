@@ -51,7 +51,7 @@ class RecordLists extends State<SleepRecordView> {
       });
     }
   }
-  }
+}
   void _delete(){
     showDialog(
       context: context,
