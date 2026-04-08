@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/presenter/level_presenter.dart';
 import '../model/sleepRecord.dart';
 import '../presenter/sleepRecord_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -11,6 +12,7 @@ class SleepRecordView extends StatefulWidget{
 }
 
 final RecordPresenter recordPresenter = RecordPresenter();
+final LevelPresenter levelPresenter = LevelPresenter();
 
 class RecordLists extends State<SleepRecordView> {
   bool _isLoading = true;
@@ -93,6 +95,8 @@ class RecordLists extends State<SleepRecordView> {
               TextButton(
               onPressed: () async{
                   await recordPresenter.deleteentry(delete_index ?? Record(wakeupTime: DateTime.now(), sleepQuality: 0, dreamDescription: '', wakeupFeeling: 0));
+                  //For added to a users level
+                  await levelPresenter.updatelevel(-200);
                   setState((){recordPresenter.records.remove(delete_index);});
                   Navigator.pop(context);
               },
