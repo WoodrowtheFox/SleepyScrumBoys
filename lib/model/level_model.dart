@@ -39,7 +39,7 @@ class LevelModel {
     await _firestore.collection('level').add({
       'userID' : userID,
       'curr_level': 0.0,
-      'rank' : 0
+      'rank' : 0.0
   });
   }
 

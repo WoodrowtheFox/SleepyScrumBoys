@@ -45,7 +45,7 @@ class Badges extends State<BadgeView> {
   Widget build(BuildContext context){
     final badges = badgePresenter.badges;
     return Scaffold(
-      appBar: AppBar(title: Text('Sleep Leaderboard'),),
+      appBar: AppBar(title: Text('Your Badges'),),
       body: 
         _isLoading
         ? const Center(child: CircularProgressIndicator())
