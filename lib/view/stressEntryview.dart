@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/model/stressEntryModel.dart';
 import '../presenter/StressEntryPresenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '../presenter/level_presenter.dart';
 
 class StressEntryView extends StatefulWidget{
   const StressEntryView({super.key});
@@ -11,6 +12,7 @@ class StressEntryView extends StatefulWidget{
 }
 
 final StressEntryPresenter stressEntryPresenter = StressEntryPresenter();
+final LevelPresenter levelPresenter = LevelPresenter();
 
 class _Entries extends State<StressEntryView> {
   bool _isLoading = true;
@@ -84,6 +86,8 @@ class _Entries extends State<StressEntryView> {
               TextButton(
               onPressed: () async{
                   await stressEntryPresenter.addEntry(date, stresslevel ?? 0.0);
+                  //For added to a users level
+                  await levelPresenter.updatelevel(25);
                   setState((){});
                   Navigator.pop(context);
               },
@@ -143,6 +147,8 @@ void _delete(){
               TextButton(
               onPressed: () async{
                   await stressEntryPresenter.deleteentry(delete_index ?? StressEntry(stressLevel: 0.0));
+                  //For added to a users level
+                  await levelPresenter.updatelevel(-25);
                   setState((){stressEntryPresenter.entries.remove(delete_index);});
                   Navigator.pop(context);
               },
