@@ -1,4 +1,3 @@
-import 'package:flutter_application_1/model/musicModel.dart';
 import 'package:flutter/material.dart';
 import '../presenter/musicPresenter.dart';
 
@@ -21,7 +20,7 @@ class MusicListScreen extends StatefulWidget{
     super.initState();
     _loadData();
     _loadMusic();
-    }
+  }
 
   Future<void> _loadData() async {
     await musicPresenter.loadMusic();
@@ -31,10 +30,10 @@ class MusicListScreen extends StatefulWidget{
   Future<void> _loadMusic() async {
     final fetchedMusicList = await musicPresenter.fetchMusicList();
     final fetchedFavoriteSongs = await musicPresenter.fetchFavoriteSongs();
-    setState() {
+    setState(() {
       musicList = fetchedMusicList;
       favoriteSongs = fetchedFavoriteSongs;
-    }
+    });
   }
 
   Future<void> _toggleFavorite(String songName) async {
@@ -44,7 +43,7 @@ class MusicListScreen extends StatefulWidget{
       await musicPresenter.addToFavorites(songName);
     }
     _loadMusic();
-    }
+  }
 
     void _showToggleFavoriteDialog(String songName) {
       showDialog(
@@ -110,8 +109,8 @@ class MusicListScreen extends StatefulWidget{
                 );
               },
             )
-              ],
+          ],
         )
-        );
-      }
+      );
+    }
   }
