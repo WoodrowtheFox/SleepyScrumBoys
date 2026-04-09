@@ -13,7 +13,7 @@ final List<ScreenTime> _time = [];
 
 final List<DailyModel> _dailys = [];
 
-final List<Record> _records = [];
+final List<SleepRecord> _records = [];
 
 class BadgePresenter {
 
@@ -27,7 +27,7 @@ class BadgePresenter {
 
   List<DailyModel> get daily => _dailys;
 
-  List<Record> get record => _records;
+  List<SleepRecord> get record => _records;
 
   Future<void> loadlevels() async {
     final level = await LeaderboardModel.fetchlevels();
@@ -58,7 +58,7 @@ class BadgePresenter {
   }
 
   Future<void> loadrecords() async {
-    final record = await Record.fetchRecords();
+    final record = await SleepRecord.fetchRecords();
     _records
     ..clear()
     ..addAll(record);
