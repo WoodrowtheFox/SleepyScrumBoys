@@ -123,7 +123,7 @@ class MainScreen extends State<HomeScreen>{
                     return Text("${value.toStringAsFixed(1)}h", style: const TextStyle(fontSize: 10));
                   } else {
                     // Only show whole numbers for quality. 
-                    // We check if value is an integer so we don't draw labels between steps.
+                    // check if value is an integer so we don't draw labels between steps.
                     if (value % 1 != 0) return const SizedBox.shrink(); 
                     return Text(value.toInt().toString(), style: const TextStyle(fontSize: 10));
                   }
@@ -421,7 +421,7 @@ class MainScreen extends State<HomeScreen>{
           _buildSleepChart(),
           const Divider(color: Colors.black, indent: 12, endIndent: 12,),
 
-          SizedBox(height: 300),
+          SizedBox(height: 50),
           Divider(color: Colors.black, indent: 12, endIndent: 12,),
           SizedBox(height: 20),
           ElevatedButton.icon(
