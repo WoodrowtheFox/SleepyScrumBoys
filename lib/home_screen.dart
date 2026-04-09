@@ -81,6 +81,7 @@ class MainScreen extends State<HomeScreen>{
     }
   }
   
+  // Build the line chart widget:
   Widget _buildSleepChart() {
     List<SleepRecord> data = _getFilteredRecords();
 
@@ -97,6 +98,8 @@ class MainScreen extends State<HomeScreen>{
         LineChartData(
           gridData: FlGridData(show: false),
           titlesData: FlTitlesData(
+            topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
             bottomTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
@@ -113,10 +116,17 @@ class MainScreen extends State<HomeScreen>{
             leftTitles: AxisTitles(
               sideTitles: SideTitles(
                 showTitles: true,
-                reservedSize: 40,
+                reservedSize: 45,
                 getTitlesWidget: (value, meta) {
-                  if (_selectedMetric == ChartMetric.wakeupTime) return Text("${value.toInt()}h");
-                  return Text(value.toInt().toString());
+                  if (_selectedMetric == ChartMetric.wakeupTime) {
+                    // Show one decimal place for wake-up time precision (e.g., 7.5h)
+                    return Text("${value.toStringAsFixed(1)}h", style: const TextStyle(fontSize: 10));
+                  } else {
+                    // Only show whole numbers for quality. 
+                    // We check if value is an integer so we don't draw labels between steps.
+                    if (value % 1 != 0) return const SizedBox.shrink(); 
+                    return Text(value.toInt().toString(), style: const TextStyle(fontSize: 10));
+                  }
                 },
               ),
             ),
@@ -137,6 +147,7 @@ class MainScreen extends State<HomeScreen>{
     );
   }
 
+  // Build the metric and time frame selection controls:
   Widget _buildControls() {
     return Column(
       children: [
