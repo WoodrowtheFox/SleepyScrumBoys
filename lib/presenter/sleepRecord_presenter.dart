@@ -41,6 +41,7 @@ class RecordPresenter {
 
   Future<void> deleteentry(Record record) async {
     await Record.deleteentry(record);
+    records.remove(record);
   }
 
   int get totalRecords => _records.length;

@@ -17,6 +17,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
   final delete = TextEditingController();
   Record? delete_index;
 
+  TimeOfDay waketime = TimeOfDay.now();
+
   @override
   void initState() {
     super.initState();
@@ -269,23 +271,19 @@ void _AddSleepRecord() {
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18, color: Colors.black)),
-              TextField(
-                  controller: time,
-                  autofocus:  true,
-                  decoration: 
-                  const InputDecoration(
-                    hintText: 'e.g. 2026-03-28 07:30',
-                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                  ),
-                  onChanged: (value){
-                    try {
-                      wakeupTime = DateTime.parse(value);
-                    } catch (e) {
-                      // Ignore invalid/incomplete input while user is still typing
-                    }
-                  }
-                ),
+              Text("When did you wake up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
               Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
               SizedBox(
                 height: 40,
@@ -412,6 +410,7 @@ void _AddSleepRecord() {
                 ),),
               TextButton(
               onPressed: () async{
+                  wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
                   await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   setState((){});
                   _refreshRecords();

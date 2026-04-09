@@ -27,6 +27,7 @@ class DailyPresenter {
 
   Future<void> deleteDaily(DailyModel entry) async {
     await DailyModel.deletedaily(entry);
+    dailys.remove(entry);
   }
 
   Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, int addedquality, int addedCaffiene, DateTime caffeine_last_consumed) async {

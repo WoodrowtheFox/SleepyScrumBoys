@@ -150,6 +150,7 @@ void _delete(){
                   //For added to a users level
                   await levelPresenter.updatelevel(-25);
                   setState((){stressEntryPresenter.entries.remove(delete_index);});
+                  delete_index = null;
                   Navigator.pop(context);
               },
               child: const Text('Delete Entry'),

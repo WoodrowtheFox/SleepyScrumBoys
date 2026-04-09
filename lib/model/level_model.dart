@@ -5,10 +5,12 @@ class LevelModel {
   
   double? level;
   double rank;
+  String userID;
 
   LevelModel({
     required this.level,
     this.rank = 0,
+    this.userID = '',
   });
 
   static final _firestore = FirebaseFirestore.instance;
@@ -27,7 +29,8 @@ class LevelModel {
       final data = doc.data();
       return LevelModel(
         level: data['curr_level'] ?? 0,
-        rank: data['rank']
+        rank: data['rank'],
+        userID: data['userID'] ?? '',
       );
     }).toList();
   }
@@ -45,11 +48,8 @@ class LevelModel {
 
   Future<void> updatelevel(double points) async {
     double total = level ?? 0;
-    total = total + points;
 
-    rank = (total / 1000).floorToDouble();
-
-    level = total;    
+    rank = (total / 1000).floorToDouble(); 
 
     final userID = _auth.currentUser?.uid;
     if (userID == null ) return;

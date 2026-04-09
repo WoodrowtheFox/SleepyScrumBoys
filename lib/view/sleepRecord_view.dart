@@ -50,7 +50,7 @@ class RecordLists extends State<SleepRecordView> {
       });
     }
   }
-  }
+}
   void _delete(){
     showDialog(
       context: context,
@@ -98,6 +98,7 @@ class RecordLists extends State<SleepRecordView> {
                   //For added to a users level
                   await levelPresenter.updatelevel(-200);
                   setState((){recordPresenter.records.remove(delete_index);});
+                  delete_index = null;
                   Navigator.pop(context);
               },
               child: const Text('Delete Entry'),
