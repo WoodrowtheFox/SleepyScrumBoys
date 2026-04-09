@@ -7,6 +7,8 @@ import '../presenter/sleepRecord_presenter.dart';
 import '../model/sleep_calculator.dart';
 import'../presenter/screen_time_presenter.dart';
 import 'package:app_usage/app_usage.dart';
+import '../presenter/level_presenter.dart';
+import 'package:time_picker_spinner/time_picker_spinner.dart';
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -18,6 +20,7 @@ class HomeScreen extends StatefulWidget{
 class MainScreen extends State<HomeScreen>{
   final ScreenTimePresenter screenTimePresenter = ScreenTimePresenter();
   final RecordPresenter  recordPresenter = RecordPresenter();
+  final LevelPresenter levelPresenter = LevelPresenter();
   final InfoModel model = InfoModel();
 
   List<AppUsageInfo>? times;
@@ -27,6 +30,8 @@ class MainScreen extends State<HomeScreen>{
 
   final dream = TextEditingController();
   final time = TextEditingController();
+
+  TimeOfDay waketime = TimeOfDay.now();
 
   List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -52,24 +57,20 @@ class MainScreen extends State<HomeScreen>{
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18)),
-              TextField(
-                  controller: time,
-                  autofocus:  true,
-                  decoration: 
-                  const InputDecoration(
-                    hintText: 'e.g. 2026-03-28 07:30',
-                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                  ),
-                  onChanged: (value){
-                    try {
-                      wakeupTime = DateTime.parse(value);
-                    } catch (e) {
-                      // Ignore invalid/incomplete input while user is still typing
-                    }
-                  }
-                ),
-              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
+              Text("When did you wake up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
               SizedBox(
                 height: 40,
                 width: 75,
@@ -187,7 +188,10 @@ class MainScreen extends State<HomeScreen>{
                 ),),
               TextButton(
               onPressed: () async{
+                  wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
                   await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  //For added to a users level
+                  await levelPresenter.updatelevel(250);
                   setState((){});
                   Navigator.pop(context);
               },

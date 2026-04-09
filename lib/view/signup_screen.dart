@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/presenter/level_presenter.dart';
 import '../presenter/auth_presenter.dart';
 import 'login_screen.dart';
 import 'main_navigation.dart'; 
@@ -17,6 +18,7 @@ class _SignupScreenState extends State<SignupScreen> {
   final _confirmPasswordcontroller = TextEditingController();
   final _presenter = AuthPresenter();
   final _profilepresenter = ProfilePresenter();
+  final _levelpresenter = LevelPresenter();
 
   String? _errorMessage;
 
@@ -34,6 +36,7 @@ class _SignupScreenState extends State<SignupScreen> {
       setState(() => _errorMessage = error);
     } else{
       await _profilepresenter.addProfile(' ', ' ', ' ', ' ');
+      await _levelpresenter.initlevel();
       Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const MainNavigationScreen()));

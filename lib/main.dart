@@ -46,14 +46,14 @@ class SplashScreen extends StatelessWidget {
                 'Sleep Scrum Boys',
                 style: TextStyle(
                   fontSize: 28,
-                  color: Colors.white,
+                  color: Colors.black,
                   fontWeight: FontWeight.bold,
                 ),
                 ),
               ), 
             );
           }
-        if(snapshot.hasData){
+        if (snapshot.hasData && snapshot.data != null) {
           return const MainNavigationScreen();
         }
         return const LoginScreen();

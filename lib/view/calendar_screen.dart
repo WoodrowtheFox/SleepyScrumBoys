@@ -1,6 +1,8 @@
 import 'package:calendar_view/calendar_view.dart';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
+import '../model/sleepRecord.dart' as sleep_model;
+
 
 class CalendarScreen extends StatefulWidget {
   const CalendarScreen({super.key});
@@ -12,12 +14,17 @@ class CalendarScreen extends StatefulWidget {
 class _CalendarScreenState extends State<CalendarScreen> {
   final GlobalKey<MonthViewState> _monthViewKey = GlobalKey<MonthViewState>();
   late EventController _controller;
+  final delete = TextEditingController();
+  Record? delete_index;
+
+  TimeOfDay waketime = TimeOfDay.now();
 
   @override
   void initState() {
     super.initState();
     _controller = EventController();
     _addRecords();
+    _refreshRecords();
   }
 
   void _refreshRecords() {
@@ -27,34 +34,103 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
   void _addRecords() {
-    final now = DateTime.now();
-    
     for (int i = 0; i < recordPresenter.records.length; i++) {
-      if (recordPresenter.getRecord(i)?.wakeupTime != null){
-        _controller.add(
-          CalendarEventData(
-            title: "Title",
-            date: DateTime(
-              recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
-              recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
-              recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
-            ),
-            startTime: DateTime(
-              recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
-              recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
-              recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
-            ),
-            endTime: DateTime(
-              recordPresenter.getRecord(i)?.wakeupTime.year ?? DateTime.now().year,
-              recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
-              recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
-            ),
-            color: Theme.of(context).colorScheme.primary
-          ),
+      final record = recordPresenter.getRecord(i);
+      final wakeupTime = record?.wakeupTime;
+      final sleepQuality = record?.sleepQuality;
+      final hadDream = record?.hadDream;
+      final wasNightmare = record?.wasNightmare;
+      final dreamDescription = record?.dreamDescription;
+      final wakeupFeeling = record?.wakeupFeeling;
+
+      if (wakeupTime == null) continue;
+
+      _controller.add(
+        CalendarEventData(
+          title: "Record",
+          description: "Bedtime: Placeholder\nWakeup Time: ${wakeupTime.hour}:${wakeupTime.minute}\nSleep Quality: ${sleepQuality}\nDream Status: ${hadDream}\nNightmare Status: ${wasNightmare}\nDream Description: ${dreamDescription}\nWakeup Feeling: ${wakeupFeeling}",
+          date: wakeupTime,
+          startTime: wakeupTime,
+          endTime: wakeupTime.add(const Duration(hours: 1)),
+          color: Theme.of(context).colorScheme.primary,
+        ),
       );
-      }
     }
-  }
+  } 
+
+ void _delete() {
+  sleep_model.Record? localDeleteIndex;
+
+  showDialog(
+    context: context,
+    builder: (context) {
+      return StatefulBuilder(
+        builder: (context, setDialogState) {
+          return AlertDialog(
+            title: const Text('Delete Sleep Record'),
+            content: SizedBox(
+              height: 160,
+              width: 300,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    "Which entry should be deleted?",
+                    style: TextStyle(fontSize: 16, color: Colors.black),
+                  ),
+                  const SizedBox(height: 12),
+                  DropdownButton<sleep_model.Record>(
+                    hint: const Text('Select a record to delete'),
+                    dropdownColor: Colors.blue[100],
+                    isDense: true,
+                    isExpanded: true,
+                    value: localDeleteIndex,
+                    onChanged: (value) {
+                      setDialogState(() {
+                        localDeleteIndex = value;
+                      });
+                    },
+                    items: recordPresenter.records
+                        .map(
+                          (record) => DropdownMenuItem<sleep_model.Record>(
+                            value: record,
+                            child: Text(record.wakeupTime.toString()),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Cancel'),
+              ),
+              TextButton(
+                onPressed: localDeleteIndex == null
+                    ? null
+                    : () async {
+                        final toDelete = localDeleteIndex!;
+                        await recordPresenter.deleteentry(toDelete);
+                        setState(() {
+                          recordPresenter.records.remove(toDelete);
+                        });
+                        _refreshRecords();
+                        Navigator.pop(context);
+                      },
+                child: const Text(
+                  'Delete Entry',
+                  style: TextStyle(color: Colors.red),
+                ),
+              ),
+            ],
+          );
+        },
+      );
+    },
+  );
+}
 
   @override
   void dispose() {
@@ -68,6 +144,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
       appBar: AppBar(
         title: const Text("Calendar"),
         actions: [
+          IconButton(
+          icon: const Icon(
+            Icons.delete
+          ),
+          onPressed: () => _delete(),
+          ),
           IconButton(
             icon: const Icon(Icons.refresh),
             onPressed: _refreshRecords,
@@ -120,7 +202,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             _showEventDetails(context, event);
           },
           onDateLongPress: (DateTime date) {
-            _showAddEventDialog(context, date);
+            _AddSleepRecord();
           },
         ),
         monthViewThemeSettings: MonthViewThemeSettings(
@@ -198,7 +280,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
 final RecordPresenter  recordPresenter = RecordPresenter();
 final dream = TextEditingController();
-  final time = TextEditingController();
+final time = TextEditingController();
 
   List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -223,24 +305,20 @@ final dream = TextEditingController();
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18)),
-              TextField(
-                  controller: time,
-                  autofocus:  true,
-                  decoration: 
-                  const InputDecoration(
-                    hintText: 'e.g. 2026-03-28 07:30',
-                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                  ),
-                  onChanged: (value){
-                    try {
-                      wakeupTime = DateTime.parse(value);
-                    } catch (e) {
-                      // Ignore invalid/incomplete input while user is still typing
-                    }
-                  }
-                ),
-              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
+              Text("When did you wake up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
               SizedBox(
                 height: 40,
                 width: 75,
@@ -358,6 +436,7 @@ final dream = TextEditingController();
                 ),),
               TextButton(
               onPressed: () async{
+                  wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
                   await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   setState((){});
                   _refreshRecords();
@@ -373,39 +452,4 @@ final dream = TextEditingController();
     );
   });
 }
-  void _showAddEventDialog(BuildContext context, DateTime date) {
-    final titleController = TextEditingController();
-
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text("Add Event"),
-        content: TextField(
-          controller: titleController,
-          decoration: const InputDecoration(hintText: "Event title"),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text("Cancel"),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              if (titleController.text.isNotEmpty) {
-                _controller.add(
-                  CalendarEventData(
-                    title: titleController.text,
-                    date: date,
-                    color: Colors.teal,
-                  ),
-                );
-                Navigator.pop(context);
-              }
-            },
-            child: const Text("Add"),
-          ),
-        ],
-      ),
-    );
-  }
 }

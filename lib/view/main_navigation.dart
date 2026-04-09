@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/view/calendar_screen.dart';
+import 'package:flutter_application_1/view/badge_view.dart';
 import 'profile_screen.dart';
 import '../home_screen.dart';
 import 'sleepRecord_view.dart';
@@ -7,6 +8,7 @@ import 'stressEntryview.dart';
 import 'daily_view.dart';
 import 'screen_time_view.dart';
 import 'sleep_tip_view.dart';
+import 'leaderboard_view.dart';
 
 class MainNavigationScreen extends StatefulWidget{
   const MainNavigationScreen({super.key});
@@ -39,6 +41,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
     DailyView(),
     ScreenTimeView(),
     TipView(),
+    LeaderboardView(),
+    BadgeView(),
     ProfileScreen(),
   ];
 
@@ -79,6 +83,14 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.headphones),
             label: 'Tip Videos'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.leaderboard),
+            label: 'Sleep Leaderboard'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.badge),
+            label: 'Badges'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),

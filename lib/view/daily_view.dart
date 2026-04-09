@@ -2,6 +2,8 @@ import '../model/daily_model.dart';
 import '../presenter/daily_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../presenter/level_presenter.dart';
+import 'package:time_picker_spinner/time_picker_spinner.dart';
 
 class DailyView extends StatefulWidget{
   const DailyView({super.key});
@@ -11,6 +13,7 @@ class DailyView extends StatefulWidget{
 }
 
 final DailyPresenter dailyPresenter = DailyPresenter();
+final LevelPresenter levelPresenter = LevelPresenter();
 
 class DailyList extends State<DailyView> {
   
@@ -24,6 +27,7 @@ class DailyList extends State<DailyView> {
 
   String? mealtemp;
   DailyModel? delete_index;
+  TimeOfDay last_caffiene = TimeOfDay.now();
 
   DateTime date = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
   int? total_nap_time;
@@ -144,27 +148,26 @@ class DailyList extends State<DailyView> {
                 caffeine_amount = int.tryParse(value);
                 }
               ),
-            Text("Enter time you last had caffiene at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18)),
-              TextField(
-                  controller: time,
-                  autofocus:  true,
-                  decoration: 
-                  const InputDecoration(
-                    hintText: 'e.g. 2026-03-28 07:30',
-                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                  ),
-                  onChanged: (value){
-                    try {
-                      caffeine_last_consumed = DateTime.parse(value);
-                    } catch (e) {
-                      // Ignore invalid/incomplete input while user is still typing
-                    }
-                  }
-                ),
+            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: last_caffiene,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {last_caffiene = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
             TextButton(
               onPressed: () async{
+                  caffeine_last_consumed = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, last_caffiene.hour, last_caffiene.minute);
                   meals[mealtemp ?? 'None'] = DateTime.now();
                   await dailyPresenter.addDaily(date, total_nap_time ?? 0, meals, quality ?? 0, caffeine_amount ?? 0, caffeine_last_consumed ?? date);
+                  //For adding to the users level points
+                  await levelPresenter.updatelevel(50);
                   setState((){});
                   Navigator.pop(context);
               },
@@ -221,7 +224,10 @@ class DailyList extends State<DailyView> {
               TextButton(
               onPressed: () async{
                   await dailyPresenter.deleteDaily(delete_index ?? DailyModel(date: date, total_nap_time: 0, quality: [0], caffeine_amount: 0, caffeine_last_consumed: caffeine_last_consumed, meals: meals));
+                  //For added to a users level
+                  await levelPresenter.updatelevel(-50);
                   setState((){dailyPresenter.dailys.remove(delete_index);});
+                  delete_index = null;
                   Navigator.pop(context);
               },
               child: const Text('Delete Entry'),
@@ -320,30 +326,29 @@ class DailyList extends State<DailyView> {
                 caffeine_amount = int.tryParse(value);
                 }
               ),
-            Text("Enter time you last had caffiene at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18)),
-              TextField(
-                  controller: time,
-                  autofocus:  true,
-                  decoration: 
-                  const InputDecoration(
-                    hintText: 'e.g. 2026-03-28 07:30',
-                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                  ),
-                  onChanged: (value){
-                    try {
-                      caffeine_last_consumed = DateTime.parse(value);
-                    } catch (e) {
-                      // Ignore invalid/incomplete input while user is still typing
-                    }
-                  }
-                ),
+            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: last_caffiene,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {last_caffiene = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
             TextButton(
               onPressed: () async{
+                  caffeine_last_consumed = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, last_caffiene.hour, last_caffiene.minute);
                   await dailyPresenter.updateDaily(date, total_nap_time ?? 0, mealtemp ?? 'None', DateTime.now(), quality ?? 0, caffeine_amount ?? 0, caffeine_last_consumed ?? date);
+                  //For adding to the users level points
+                  await levelPresenter.updatelevel(150);
                   setState((){loadDailies();});
                   Navigator.pop(context);
               },
-              child: const Text('Add Daily Entry'),
+              child: const Text('Update Daily Entry'),
             ),
             ],
           ),
