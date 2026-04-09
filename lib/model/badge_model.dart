@@ -87,7 +87,7 @@ class BadgeModel {
     }).toList();
 }
 
-  static Future<List<Record>> fetchRecords() async {
+  static Future<List<SleepRecord>> fetchRecords() async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return [];
 
@@ -98,7 +98,7 @@ class BadgeModel {
 
     return snapshot.docs.map((doc) {
       final data = doc.data();
-      return Record(
+      return SleepRecord(
         wakeupTime: (data['wakeupTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
         sleepQuality: data['sleepQuality'] as int? ?? 0,
         hadDream: data['hadDream'] as bool? ?? false,

@@ -15,7 +15,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   final GlobalKey<MonthViewState> _monthViewKey = GlobalKey<MonthViewState>();
   late EventController _controller;
   final delete = TextEditingController();
-  Record? delete_index;
+  sleep_model.SleepRecord? delete_index;
 
   TimeOfDay waketime = TimeOfDay.now();
 
@@ -59,7 +59,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   } 
 
  void _delete() {
-  sleep_model.Record? localDeleteIndex;
+  sleep_model.SleepRecord? localDeleteIndex;
 
   showDialog(
     context: context,
@@ -79,7 +79,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     style: TextStyle(fontSize: 16),
                   ),
                   const SizedBox(height: 12),
-                  DropdownButton<sleep_model.Record>(
+                  DropdownButton<sleep_model.SleepRecord>(
                     hint: const Text('Select a record to delete'),
                     isDense: true,
                     isExpanded: true,
@@ -91,7 +91,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     },
                     items: recordPresenter.records
                         .map(
-                          (record) => DropdownMenuItem<sleep_model.Record>(
+                          (record) => DropdownMenuItem<sleep_model.SleepRecord>(
                             value: record,
                             child: Text(record.wakeupTime.toString()),
                           ),
