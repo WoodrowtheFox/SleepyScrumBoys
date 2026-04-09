@@ -49,7 +49,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               recordPresenter.getRecord(i)?.wakeupTime.month ?? DateTime.now().month,
               recordPresenter.getRecord(i)?.wakeupTime.day ?? DateTime.now().day,
             ),
-            color: Colors.lightBlue
+            color: Theme.of(context).colorScheme.primary
           ),
       );
       }
@@ -84,6 +84,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         key: _monthViewKey,
         controller: _controller,
         monthViewStyle: MonthViewStyle(
+          borderColor: Theme.of(context).colorScheme.onSecondary,
           minMonth: DateTime(2020),
           maxMonth: DateTime(2030),
           initialMonth: DateTime.now(),
@@ -91,6 +92,27 @@ class _CalendarScreenState extends State<CalendarScreen> {
           startDay: WeekDays.monday,
         ),
         monthViewBuilders: MonthViewBuilders(
+          cellBuilder: (DateTime date, List<CalendarEventData> events, bool isToday, bool isInMonth, bool hideDaysNotInMonth) {
+            return Container(
+              decoration: BoxDecoration(
+                color: isInMonth ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.secondary,
+              ),
+              child: Column(
+                children: [Text(
+                  date.day.toString(), 
+                  style: isInMonth ? 
+                    TextStyle(
+                    color: isToday ? Theme.of(context).colorScheme.primary : Theme.of(context).textTheme.bodyMedium?.color,
+                    fontWeight: isToday ? FontWeight.bold : FontWeight.normal
+                    ) : 
+                    TextStyle(
+                      color: Theme.of(context).colorScheme.onSecondary
+                    )
+                  ),
+                  ]
+                )
+            );
+          },
           onCellTap: (List<CalendarEventData> events, DateTime date) {
             _showDayEvents(context, events, date);
           },
@@ -101,10 +123,22 @@ class _CalendarScreenState extends State<CalendarScreen> {
             _showAddEventDialog(context, date);
           },
         ),
+        monthViewThemeSettings: MonthViewThemeSettings(
+          weekDayBorderColor: Theme.of(context).colorScheme.onSecondary,
+          weekDayBackgroundColor: Theme.of(context).colorScheme.secondary, 
+          weekDayTextStyle: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+          headerStyle: HeaderStyle(
+            headerTextStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color, fontWeight: FontWeight.bold),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surface,
+            )
+            )
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _AddSleepRecord(),
-        child: const Icon(Icons.add),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        child: Icon(Icons.add),
       ),
     );
   }
@@ -176,7 +210,7 @@ final dream = TextEditingController();
   bool? wasNightmare; 
   String? dreamDescription; 
   int? wakeupFeeling;
-void _AddSleepRecord() {
+  void _AddSleepRecord() {
     showDialog(
       context: context,
       builder: (context) {
@@ -189,7 +223,7 @@ void _AddSleepRecord() {
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18)),
               TextField(
                   controller: time,
                   autofocus:  true,
@@ -206,16 +240,14 @@ void _AddSleepRecord() {
                     }
                   }
                 ),
-              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: sleepQuality,
@@ -234,16 +266,14 @@ void _AddSleepRecord() {
                     ),
                   ],
                 ),),
-                Text("Did you have a Dream?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("Did you have a Dream?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: hadDream,
@@ -262,16 +292,14 @@ void _AddSleepRecord() {
                     ),
                   ],
                 ),),
-                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wasNightmare,
@@ -302,16 +330,14 @@ void _AddSleepRecord() {
                 dreamDescription = value;
                 }
               ),
-              Text("How did you feel waking up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("How did you feel waking up?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wakeupFeeling,

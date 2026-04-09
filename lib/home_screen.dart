@@ -267,15 +267,15 @@ class MainScreen extends State<HomeScreen>{
             icon: Icon(Icons.add, color: Theme.of(context).colorScheme.onPrimary, size: 20),
             label: Text('Add a Sleep Record', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.purple,
+              backgroundColor: Theme.of(context).colorScheme.primary,
             ),
           ),
           ElevatedButton.icon(
             onPressed: () => displayinfo(),
-            icon: Icon(Icons.bed, color: Colors.black, size: 20),
-            label: Text('Sleep Info', style: TextStyle(color: Colors.black, fontSize: 20)), 
+            icon: Icon(Icons.bed, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Sleep Info', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).primaryColor,
+              backgroundColor: Theme.of(context).colorScheme.primary,
             ),
           ),
         ],
