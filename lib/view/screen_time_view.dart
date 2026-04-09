@@ -5,6 +5,7 @@ import '../presenter/screen_time_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:usage_tracker/usage_tracker.dart';
+import '../presenter/level_presenter.dart';
 
 class ScreenTimeView extends StatefulWidget {
   const ScreenTimeView({super.key});
@@ -14,6 +15,7 @@ class ScreenTimeView extends StatefulWidget {
 }
 
 final ScreenTimePresenter screenTimePresenter = ScreenTimePresenter();
+final LevelPresenter levelPresenter = LevelPresenter();
 
 class _Times extends State<ScreenTimeView> {
   bool _isLoading = true;
@@ -71,8 +73,10 @@ class _Times extends State<ScreenTimeView> {
         },
       ),),
               TextButton(
-              onPressed: () {
+              onPressed: () async {
                   setState((){});
+                  //For added to a users level
+                  await levelPresenter.updatelevel(15);
                   Navigator.pop(context);
               },
               child: const Text('Close'),
@@ -89,6 +93,8 @@ class _Times extends State<ScreenTimeView> {
     final hasPermission = await UsageTracker.hasPermission();
 
     if (hasPermission) {
+    //For added to a users level
+    await levelPresenter.updatelevel(150);
     try {
       final DateTime endDate = DateTime.now();
       final DateTime startDate = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
@@ -141,8 +147,8 @@ class _Times extends State<ScreenTimeView> {
           height: 75,
           child: ElevatedButton.icon(
             onPressed: () => showusagetime(index),
-            icon: const Icon(Icons.remove_red_eye_outlined, color: Colors.black, size: 20),
-            label: Text('See your Screen Time for: ' + date , style: TextStyle(color: Colors.black, fontSize: 20)), 
+            icon: const Icon(Icons.remove_red_eye_outlined, size: 20),
+            label: Text('See your Screen Time for: ' + date , style: TextStyle(fontSize: 20)), 
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),));

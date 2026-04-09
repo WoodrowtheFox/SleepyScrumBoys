@@ -17,7 +17,14 @@ class SleepApp extends StatelessWidget{
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Sleep App',
-      theme: ThemeData(primarySwatch: Colors.purple),
+      theme: ThemeData(
+       colorScheme: ColorScheme.dark().copyWith(
+        primary: Colors.lightBlue,
+        secondary: Colors.lightBlue[100],
+        onPrimary: Colors.black,
+        onSecondary: Color(0xff555555)
+       )
+      ),
       home: const SplashScreen(),
     );
   }
@@ -39,14 +46,14 @@ class SplashScreen extends StatelessWidget {
                 'Sleep Scrum Boys',
                 style: TextStyle(
                   fontSize: 28,
-                  color: Colors.white,
+                  color: Colors.black,
                   fontWeight: FontWeight.bold,
                 ),
                 ),
               ), 
             );
           }
-        if(snapshot.hasData){
+        if (snapshot.hasData && snapshot.data != null) {
           return const MainNavigationScreen();
         }
         return const LoginScreen();

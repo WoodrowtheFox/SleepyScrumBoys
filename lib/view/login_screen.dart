@@ -45,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen>{
         child: Column(
           children: [
             if(_errorMessage != null)
-              Text(_errorMessage!, style: const TextStyle(color: Colors.purple)),
+              Text(_errorMessage!, style: TextStyle(color: Theme.of(context).colorScheme.primary)),
             TextField(
               controller: _emailcontroller,
               decoration: const InputDecoration(labelText: 'Enter Email'),
