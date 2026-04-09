@@ -72,7 +72,6 @@ class RecordLists extends State<SleepRecordView> {
                 hint: const Text(
                   'Please select one to delete',
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: delete_index,

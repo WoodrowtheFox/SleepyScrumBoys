@@ -76,12 +76,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 children: [
                   const Text(
                     "Which entry should be deleted?",
-                    style: TextStyle(fontSize: 16, color: Colors.black),
+                    style: TextStyle(fontSize: 16),
                   ),
                   const SizedBox(height: 12),
                   DropdownButton<sleep_model.Record>(
                     hint: const Text('Select a record to delete'),
-                    dropdownColor: Colors.blue[100],
                     isDense: true,
                     isExpanded: true,
                     value: localDeleteIndex,
@@ -180,7 +179,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 color: isInMonth ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.secondary,
               ),
               child: Column(
-                children: [Text(
+                children: [
+                  Text(
                   date.day.toString(), 
                   style: isInMonth ? 
                     TextStyle(
@@ -305,8 +305,8 @@ final time = TextEditingController();
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("When did you wake up?", style: TextStyle(fontSize: 18, color: Colors.black)),
-              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("When did you wake up?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
               TextButton(
               onPressed: () async {
                 final TimeOfDay? timeOfDay = await showTimePicker(
@@ -318,7 +318,7 @@ final time = TextEditingController();
               },
               child: const Text('Enter Time'),
               ),
-              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,

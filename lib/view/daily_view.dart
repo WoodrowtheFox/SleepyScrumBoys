@@ -148,8 +148,8 @@ class DailyList extends State<DailyView> {
                 caffeine_amount = int.tryParse(value);
                 }
               ),
-            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18, color: Colors.black)),
-              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18)),
               TextButton(
               onPressed: () async {
                 final TimeOfDay? timeOfDay = await showTimePicker(
@@ -326,8 +326,8 @@ class DailyList extends State<DailyView> {
                 caffeine_amount = int.tryParse(value);
                 }
               ),
-            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18, color: Colors.black)),
-              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18)),
               TextButton(
               onPressed: () async {
                 final TimeOfDay? timeOfDay = await showTimePicker(

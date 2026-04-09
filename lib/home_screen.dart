@@ -57,8 +57,8 @@ class MainScreen extends State<HomeScreen>{
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("When did you wake up?", style: TextStyle(fontSize: 18, color: Colors.black)),
-              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("When did you wake up?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
               TextButton(
               onPressed: () async {
                 final TimeOfDay? timeOfDay = await showTimePicker(
@@ -70,7 +70,7 @@ class MainScreen extends State<HomeScreen>{
               },
               child: const Text('Enter Time'),
               ),
-              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
