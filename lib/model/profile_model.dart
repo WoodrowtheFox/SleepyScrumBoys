@@ -6,12 +6,14 @@ class ProfileModel {
   String age;
   String weight;
   String height;
+  String userID;
 
   ProfileModel({
     this.name = ' ',
     this.age = ' ',
     this.height = ' ',
     this.weight = ' ',
+    this.userID = ' ',
   });
 
   static final _firestore = FirebaseFirestore.instance;
@@ -31,6 +33,7 @@ class ProfileModel {
         age: data['age'] ?? '',
         weight: data['weight'] ?? '',
         height: data['height'] ?? '',
+        userID: data['userID'] ?? '',
       )
     ];
   }

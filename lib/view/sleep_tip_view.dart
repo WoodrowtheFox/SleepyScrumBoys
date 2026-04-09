@@ -114,7 +114,7 @@ class _Videos extends State<TipView> {
                       value: ' ',
                       child: Text('Please select the video URL'),
                     ),
-                    ...tipAndRelaxPresenter.video[0].getrelax().map(
+                    ...tipAndRelaxPresenter.video[0].relax_ids.map(
                       (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
                     ),
                   ],
@@ -123,6 +123,7 @@ class _Videos extends State<TipView> {
               onPressed: () async{
                   await tipAndRelaxPresenter.deleterelaxingvideo(deleteid ?? '');
                   setState((){loadvideos();});
+                  deleteid = null;
                   Navigator.pop(context);
               },
               child: const Text('Delete Video'),
@@ -141,7 +142,7 @@ class _Videos extends State<TipView> {
     final videos = tipAndRelaxPresenter.video;
 
     List<String> builder;
-    if(videos.isNotEmpty){builder = videos[0].getrelax();}
+    if(videos.isNotEmpty){builder = videos[0].relax_ids;}
     else{builder = [];}
 
     return Scaffold(
@@ -167,13 +168,21 @@ class _Videos extends State<TipView> {
         : ListView.builder(
         itemCount: builder.length,
         itemBuilder: (context, index){
-          final video_url = videos[0].getrelax()[index];
-          final thumbID = YoutubePlayer.convertUrlToId(video_url);
+          final video_url = videos[0].relax_ids[index];
+
+          final String? thumbID = YoutubePlayer.convertUrlToId(video_url);
+
+          if (thumbID == null || thumbID.isEmpty) {
+            return const ListTile(
+            leading: Icon(Icons.error),
+            title: Text("Invalid Video URL"),
+            );
+          }
           return InkWell(
             onTap: () {
               Navigator.of(context).push(MaterialPageRoute(builder: (context) => YoutubePlay(video_url: video_url)));
             },
-            child: Image.network(YoutubePlayer.getThumbnail(videoId: thumbID ?? '')));
+            child: Image.network(YoutubePlayer.getThumbnail(videoId: thumbID)));
           
         },
       ),

@@ -5,10 +5,12 @@ class LevelModel {
   
   double? level;
   double rank;
+  String userID;
 
   LevelModel({
     required this.level,
     this.rank = 0,
+    this.userID = '',
   });
 
   static final _firestore = FirebaseFirestore.instance;
@@ -27,7 +29,8 @@ class LevelModel {
       final data = doc.data();
       return LevelModel(
         level: data['curr_level'] ?? 0,
-        rank: data['rank']
+        rank: data['rank'],
+        userID: data['userID'] ?? '',
       );
     }).toList();
   }
