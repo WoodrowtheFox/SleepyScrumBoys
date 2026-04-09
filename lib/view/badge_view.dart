@@ -42,6 +42,8 @@ class Badges extends State<BadgeView> {
     }
   }
   Future<void> reload() async {
+    badgePresenter.badges.clear();
+    badgePresenter.badges.add("Created an account");
     setState(() {
           _isLoading = true;
         });
@@ -58,6 +60,10 @@ class Badges extends State<BadgeView> {
         });
       }
     }
+    badgePresenter.dailycheck();
+    badgePresenter.recordcheck();
+    badgePresenter.rankcheck();
+    badgePresenter.screencheck();
   }
   @override
   Widget build(BuildContext context){

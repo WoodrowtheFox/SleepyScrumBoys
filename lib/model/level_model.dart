@@ -48,11 +48,8 @@ class LevelModel {
 
   Future<void> updatelevel(double points) async {
     double total = level ?? 0;
-    total = total + points;
 
-    rank = (total / 1000).floorToDouble();
-
-    level = total;    
+    rank = (total / 1000).floorToDouble(); 
 
     final userID = _auth.currentUser?.uid;
     if (userID == null ) return;
