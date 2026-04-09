@@ -147,9 +147,9 @@ class _ProfileScreenState extends State<ProfileScreen>{
               },
               child: const Text('Update Level'),
               ),
-          const CircleAvatar(
+          CircleAvatar(
             radius: 50,
-            backgroundColor: Colors.purple,
+            backgroundColor: Theme.of(context).colorScheme.primary,
             child: Icon(Icons.person, size: 50, color: Colors.white,),
           ),
         const SizedBox(height: 24),

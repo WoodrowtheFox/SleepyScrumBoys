@@ -57,8 +57,8 @@ class MainScreen extends State<HomeScreen>{
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("When did you wake up?", style: TextStyle(fontSize: 18, color: Colors.black)),
-              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("When did you wake up?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
               TextButton(
               onPressed: () async {
                 final TimeOfDay? timeOfDay = await showTimePicker(
@@ -70,16 +70,14 @@ class MainScreen extends State<HomeScreen>{
               },
               child: const Text('Enter Time'),
               ),
-              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: sleepQuality,
@@ -98,16 +96,14 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
-                Text("Did you have a Dream?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("Did you have a Dream?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: hadDream,
@@ -126,16 +122,14 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
-                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wasNightmare,
@@ -166,16 +160,14 @@ class MainScreen extends State<HomeScreen>{
                 dreamDescription = value;
                 }
               ),
-              Text("How did you feel waking up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("How did you feel waking up?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wakeupFeeling,
@@ -272,22 +264,24 @@ class MainScreen extends State<HomeScreen>{
         children: [
           //This is where relevant data will appear
           SizedBox(height: 300),
-          Divider(color: Colors.black, indent: 12, endIndent: 12,),
+          Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
           SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () => _AddSleepRecord(),
-            icon: const Icon(Icons.add, color: Colors.black, size: 20),
-            label: const Text('Add a Sleep Record', style: TextStyle(color: Colors.black, fontSize: 20)), 
+            icon: Icon(Icons.add, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Add a Sleep Record', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.purple,
-            ),),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+            ),
+          ),
           ElevatedButton.icon(
             onPressed: () => displayinfo(),
-            icon: const Icon(Icons.bed, color: Colors.black, size: 20),
-            label: const Text('Sleep Info', style: TextStyle(color: Colors.black, fontSize: 20)), 
+            icon: Icon(Icons.bed, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Sleep Info', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).primaryColor,
-            ),),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+            ),
+          ),
         ],
       ),
     ),

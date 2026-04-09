@@ -72,16 +72,14 @@ class DailyList extends State<DailyView> {
             width: 100,
             child: ListView(
             children: <Widget>[
-              Text("How long was your nap(round to the nearest hour)?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("How long was your nap(round to the nearest hour)?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-8',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.deepPurple[100],
                   isDense: true,
                   isExpanded: true,
                   value: total_nap_time,
@@ -112,16 +110,14 @@ class DailyList extends State<DailyView> {
                 mealtemp = value;
                 }
               ),
-            Text("How was the quality of the meal?", style: TextStyle(fontSize: 18, color: Colors.black)),
+            Text("How was the quality of the meal?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 0-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.deepPurple[100],
                   isDense: true,
                   isExpanded: true,
                   value: quality,
@@ -152,8 +148,8 @@ class DailyList extends State<DailyView> {
                 caffeine_amount = int.tryParse(value);
                 }
               ),
-            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18, color: Colors.black)),
-              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18)),
               TextButton(
               onPressed: () async {
                 final TimeOfDay? timeOfDay = await showTimePicker(
@@ -199,16 +195,14 @@ class DailyList extends State<DailyView> {
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<DailyModel>(
                 hint: const Text(
                   'Please select one to delete',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: delete_index,
@@ -256,16 +250,14 @@ class DailyList extends State<DailyView> {
             width: 100,
             child: ListView(
             children: <Widget>[
-              Text("How long was your next nap(round to the nearest hour)?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("How long was your next nap(round to the nearest hour)?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-8',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.deepPurple[100],
                   isDense: true,
                   isExpanded: true,
                   value: total_nap_time,
@@ -296,16 +288,14 @@ class DailyList extends State<DailyView> {
                   mealtemp = value;
                 }
               ),
-            Text("How was the quality of the meal?(if no new meal dont enter anything)", style: TextStyle(fontSize: 18, color: Colors.black)),
+            Text("How was the quality of the meal?(if no new meal dont enter anything)", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 0-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.deepPurple[100],
                   isDense: true,
                   isExpanded: true,
                   value: quality,
@@ -336,8 +326,8 @@ class DailyList extends State<DailyView> {
                 caffeine_amount = int.tryParse(value);
                 }
               ),
-            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18, color: Colors.black)),
-              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18, color: Colors.black)),
+            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18)),
               TextButton(
               onPressed: () async {
                 final TimeOfDay? timeOfDay = await showTimePicker(

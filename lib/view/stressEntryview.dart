@@ -62,9 +62,7 @@ class _Entries extends State<StressEntryView> {
                 child : DropdownButton<double>(
                 hint: const Text(
                   'How stressed are you?',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: stresslevel,
@@ -117,16 +115,14 @@ void _delete(){
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<StressEntry>(
                 hint: const Text(
                   'Please select one to delete',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: delete_index,

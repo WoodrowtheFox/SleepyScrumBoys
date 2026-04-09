@@ -98,9 +98,7 @@ class _Videos extends State<TipView> {
                 child : DropdownButton<String>(
                 hint: const Text(
                   'Which Video do you want to Remove?',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: deleteid,

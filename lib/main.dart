@@ -17,7 +17,14 @@ class SleepApp extends StatelessWidget{
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Sleep App',
-      theme: ThemeData(primarySwatch: Colors.purple),
+      theme: ThemeData(
+       colorScheme: ColorScheme.dark().copyWith(
+        primary: Colors.lightBlue,
+        secondary: Colors.lightBlue[100],
+        onPrimary: Colors.black,
+        onSecondary: Color(0xff555555)
+       )
+      ),
       home: const SplashScreen(),
     );
   }
