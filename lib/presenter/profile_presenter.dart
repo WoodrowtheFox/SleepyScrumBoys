@@ -34,6 +34,7 @@ class ProfilePresenter {
       'age': age,
       'weight': weight,
       'height': height,
+      'userID' : userID,
       });
 
       _profile[0].name = name;

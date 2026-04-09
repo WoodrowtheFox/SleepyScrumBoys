@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import '../presenter/auth_presenter.dart';
 import '../presenter/profile_presenter.dart';
 import 'login_screen.dart';
+import '../presenter/level_presenter.dart';
 
 final AuthPresenter _presenter = AuthPresenter();
 final ProfilePresenter _profilePresenter = ProfilePresenter();
+final LevelPresenter _levelPresenter = LevelPresenter();
 
 void _logout(BuildContext context) async {
   await _presenter.logout();
@@ -28,10 +30,15 @@ class _ProfileScreenState extends State<ProfileScreen>{
   final height = TextEditingController();
   final weight = TextEditingController();
 
+  bool _isLoading = false;
+
   String name_var = '';
   String age_var = '';
   String weight_var = '';
   String height_var = '';
+  double level_var = 0;
+  double rank_var = 0;
+  double points_to_next = 0;
 
   @override
   void initState(){
@@ -40,18 +47,30 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   Future<void> _loadProfile() async {
-    await _profilePresenter.loadProfile();
-    setState(() {
-    name_var = _profilePresenter.getname();
-    age_var = _profilePresenter.getage();
-    weight_var = _profilePresenter.getweight();
-    height_var = _profilePresenter.getheight();
+    try {
+      await _profilePresenter.loadProfile();
+      await _levelPresenter.loadlevels();
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          name_var = _profilePresenter.getname();
+          age_var = _profilePresenter.getage();
+          weight_var = _profilePresenter.getweight();
+          height_var = _profilePresenter.getheight();
+          if(_levelPresenter.level.isNotEmpty){
+            level_var = _levelPresenter.level[0].level ?? 0.0;
+            rank_var = _levelPresenter.level[0].rank;
+            points_to_next = level_var - (rank_var * 1000);
+          }
 
-    name.text = name_var;
-    age.text = age_var;
-    weight.text = weight_var;
-    height.text = height_var;
-  });
+          name.text = name_var;
+          age.text = age_var;
+          weight.text = weight_var;
+          height.text = height_var;
+        });
+      }
+    }
   }
 
   @override
@@ -60,7 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Hello, $name_var',
+        title: Text('Hello, $name_var -> Current Rank $rank_var',
           style: TextStyle(
           fontSize: 24.0, 
           fontWeight: FontWeight.bold,)
@@ -71,6 +90,10 @@ class _ProfileScreenState extends State<ProfileScreen>{
       padding: const EdgeInsets.all(24.0),
       child: ListView(
         children: [
+          Text('Points to next Rank: $points_to_next',
+          style: TextStyle(
+          fontSize: 24.0, 
+          fontWeight: FontWeight.bold,)),
           TextField(
               controller: name,
               decoration: const InputDecoration(labelText: 'Update Name?'),
@@ -111,9 +134,22 @@ class _ProfileScreenState extends State<ProfileScreen>{
               },
               child: const Text('Update Features'),
               ),
-          const CircleAvatar(
+          TextButton(
+              onPressed: () async {
+                await _levelPresenter.loadlevels();
+                setState(() {
+                  if(_levelPresenter.level.isNotEmpty){
+                    level_var = _levelPresenter.level[0].level ?? 0.0;
+                    rank_var = _levelPresenter.level[0].rank;
+                    points_to_next = level_var - (rank_var * 1000);
+                  }
+                });
+              },
+              child: const Text('Update Level'),
+              ),
+          CircleAvatar(
             radius: 50,
-            backgroundColor: Colors.purple,
+            backgroundColor: Theme.of(context).colorScheme.primary,
             child: Icon(Icons.person, size: 50, color: Colors.white,),
           ),
         const SizedBox(height: 24),

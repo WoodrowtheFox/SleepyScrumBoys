@@ -4,14 +4,17 @@ import 'package:firebase_auth/firebase_auth.dart';
 class TipPresenter {
   static final _auth = FirebaseAuth.instance;
 
-  TipModel model = TipModel();
-
   final List<TipModel> _videos = [];
 
   List<TipModel> get video => _videos;
 
   Future<void> loadvideos() async {
-    final videos = await model.loadvideorecords();
+    final videos = await TipModel.loadvideorecords();
+
+    //For videos that should in all Users videos
+    if(videos.isEmpty){
+      videos.add(TipModel(relax_ids: ['https://www.youtube.com/watch?v=t0kACis_dJE']));
+    }
     _videos
     ..clear()
     ..addAll(videos);
@@ -19,13 +22,13 @@ class TipPresenter {
 
   Future<void> addrelaxingvideo(String videoid) async {
     if (_videos.isEmpty) {
-    await model.addrelaxingvideo([videoid]);
+    await TipModel.addrelaxingvideo([videoid]);
   } else {
     _videos[0].relax_ids.add(videoid);
-    await model.addrelaxingvideo(_videos[0].relax_ids);
+    await TipModel.addrelaxingvideo(_videos[0].relax_ids);
   }}
 
   Future<void> deleterelaxingvideo(String id) async {
-    await model.deleterelaxing(id);
+    await video[0].deleterelaxing(id);
   }
 }

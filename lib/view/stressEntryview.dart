@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/model/stressEntryModel.dart';
 import '../presenter/StressEntryPresenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import '../presenter/level_presenter.dart';
 
 class StressEntryView extends StatefulWidget{
   const StressEntryView({super.key});
@@ -11,6 +12,7 @@ class StressEntryView extends StatefulWidget{
 }
 
 final StressEntryPresenter stressEntryPresenter = StressEntryPresenter();
+final LevelPresenter levelPresenter = LevelPresenter();
 
 class _Entries extends State<StressEntryView> {
   bool _isLoading = true;
@@ -60,9 +62,7 @@ class _Entries extends State<StressEntryView> {
                 child : DropdownButton<double>(
                 hint: const Text(
                   'How stressed are you?',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: stresslevel,
@@ -84,6 +84,8 @@ class _Entries extends State<StressEntryView> {
               TextButton(
               onPressed: () async{
                   await stressEntryPresenter.addEntry(date, stresslevel ?? 0.0);
+                  //For added to a users level
+                  await levelPresenter.updatelevel(25);
                   setState((){});
                   Navigator.pop(context);
               },
@@ -113,16 +115,14 @@ void _delete(){
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("Which entry should be deleted?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<StressEntry>(
                 hint: const Text(
                   'Please select one to delete',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: delete_index,
@@ -143,7 +143,10 @@ void _delete(){
               TextButton(
               onPressed: () async{
                   await stressEntryPresenter.deleteentry(delete_index ?? StressEntry(stressLevel: 0.0));
+                  //For added to a users level
+                  await levelPresenter.updatelevel(-25);
                   setState((){stressEntryPresenter.entries.remove(delete_index);});
+                  delete_index = null;
                   Navigator.pop(context);
               },
               child: const Text('Delete Entry'),
