@@ -11,6 +11,7 @@ import 'package:app_usage/app_usage.dart';
 import '../presenter/level_presenter.dart';
 import 'package:time_picker_spinner/time_picker_spinner.dart';
 import 'package:fl_chart/fl_chart.dart';
+import '../presenter/notification_presenter.dart';
 
 enum ChartMetric { quality, wakeupTime }
 enum TimeFrame { week, month }
