@@ -5,11 +5,15 @@ import '../view/sleepRecord_view.dart';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
 import '../model/sleep_calculator.dart';
+import '../model/sleepRecord.dart';
 import'../presenter/screen_time_presenter.dart';
 import 'package:app_usage/app_usage.dart';
 import '../presenter/level_presenter.dart';
 import 'package:time_picker_spinner/time_picker_spinner.dart';
-import '../presenter/notification_presenter.dart';
+import 'package:fl_chart/fl_chart.dart';
+
+enum ChartMetric { quality, wakeupTime }
+enum TimeFrame { week, month }
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -24,6 +28,10 @@ class MainScreen extends State<HomeScreen>{
   final LevelPresenter levelPresenter = LevelPresenter();
   final InfoModel model = InfoModel();
   final NotificationPresenter notificationPresenter = NotificationPresenter();
+
+  // State variables for chart metric and time frame selection:
+  ChartMetric _selectedMetric = ChartMetric.quality;
+  TimeFrame _selectedTimeFrame = TimeFrame.week;
 
   List<AppUsageInfo>? times;
 
@@ -45,6 +53,142 @@ class MainScreen extends State<HomeScreen>{
   bool? wasNightmare; 
   String? dreamDescription; 
   int? wakeupFeeling;
+
+  @override
+  void initState() {
+    super.initState();
+    // This triggers the data fetch from Firestore immediately
+    recordPresenter.loadRecords().then((_) {
+      if (mounted) {
+        setState(() {}); // Refresh the UI once data arrives
+      }
+    });
+  }
+
+  // Filter records based on selected time frame:
+  List<SleepRecord> _getFilteredRecords() {
+    final now = DateTime.now();
+    final daysLimit = _selectedTimeFrame == TimeFrame.week ? 7 : 30;
+    
+    // Filter records within the time range and sort by date
+    List<SleepRecord> filtered = recordPresenter.records.where((r) {return r.wakeupTime.isAfter(now.subtract(Duration(days: daysLimit)));}).toList();
+    
+    filtered.sort((a, b) => a.wakeupTime.compareTo(b.wakeupTime));
+    return filtered;
+  }
+
+  // Get Y value for chart based on selected metric:
+  double _getYValue(SleepRecord record) {
+    if (_selectedMetric == ChartMetric.quality) {
+      return record.sleepQuality.toDouble();
+    } else {
+      // Convert wakeup time to "hours since midnight" (e.g., 7:30 AM = 7.5)
+      return record.wakeupTime.hour + (record.wakeupTime.minute / 60.0);
+    }
+  }
+  
+  // Build the line chart widget:
+  Widget _buildSleepChart() {
+    List<SleepRecord> data = _getFilteredRecords();
+
+    if (data.isEmpty) {
+      return const SizedBox(
+        height: 300,
+        child: Center(child: Text("No data for this period")),
+      );
+    }
+
+    return SizedBox(
+      height: 300,
+      child: LineChart(
+        LineChartData(
+          gridData: FlGridData(show: false),
+          titlesData: FlTitlesData(
+            topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            bottomTitles: AxisTitles(
+              sideTitles: SideTitles(
+                showTitles: true,
+                getTitlesWidget: (value, meta) {
+                  // Show day/month on the X axis
+                  if (value.toInt() >= 0 && value.toInt() < data.length) {
+                    DateTime date = data[value.toInt()].wakeupTime;
+                    return Text("${date.month}/${date.day}", style: const TextStyle(fontSize: 10));
+                  }
+                  return const Text("");
+                },
+              ),
+            ),
+            leftTitles: AxisTitles(
+              sideTitles: SideTitles(
+                showTitles: true,
+                reservedSize: 45,
+                getTitlesWidget: (value, meta) {
+                  if (_selectedMetric == ChartMetric.wakeupTime) {
+                    // Show one decimal place for wake-up time precision (e.g., 7.5h)
+                    return Text("${value.toStringAsFixed(1)}h", style: const TextStyle(fontSize: 10));
+                  } else {
+                    // Only show whole numbers for quality. 
+                    // check if value is an integer so we don't draw labels between steps.
+                    if (value % 1 != 0) return const SizedBox.shrink(); 
+                    return Text(value.toInt().toString(), style: const TextStyle(fontSize: 10));
+                  }
+                },
+              ),
+            ),
+          ),
+          lineBarsData: [
+            LineChartBarData(
+              spots: data.asMap().entries.map((e) {
+                return FlSpot(e.key.toDouble(), _getYValue(e.value));
+              }).toList(),
+              isCurved: true,
+              color: Colors.purple,
+              barWidth: 4,
+              belowBarData: BarAreaData(show: true, color: Colors.purple.withAlpha((0.2 * 255).round())),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // Build the metric and time frame selection controls:
+  Widget _buildControls() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ChoiceChip(
+              label: const Text("Quality"),
+              selected: _selectedMetric == ChartMetric.quality,
+              onSelected: (s) => setState(() => _selectedMetric = ChartMetric.quality),
+            ),
+            const SizedBox(width: 10),
+            ChoiceChip(
+              label: const Text("Wake Time"),
+              selected: _selectedMetric == ChartMetric.wakeupTime,
+              onSelected: (s) => setState(() => _selectedMetric = ChartMetric.wakeupTime),
+            ),
+          ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextButton(
+              onPressed: () => setState(() => _selectedTimeFrame = TimeFrame.week),
+              child: Text("7 Days", style: TextStyle(fontWeight: _selectedTimeFrame == TimeFrame.week ? FontWeight.bold : FontWeight.normal)),
+            ),
+            TextButton(
+              onPressed: () => setState(() => _selectedTimeFrame = TimeFrame.month),
+              child: Text("30 Days", style: TextStyle(fontWeight: _selectedTimeFrame == TimeFrame.month ? FontWeight.bold : FontWeight.normal)),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 
   void _AddSleepRecord() {
     showDialog(
@@ -272,6 +416,17 @@ class MainScreen extends State<HomeScreen>{
           //This is where relevant data will appear
           SizedBox(height: 300),
           Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
+
+          //Graph
+          const Text("Sleep Trends", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 10),
+          _buildControls(),
+          const SizedBox(height: 20),
+          _buildSleepChart(),
+          const Divider(color: Colors.black, indent: 12, endIndent: 12,),
+
+          SizedBox(height: 50),
+          Divider(color: Colors.black, indent: 12, endIndent: 12,),
           SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () => _AddSleepRecord(),

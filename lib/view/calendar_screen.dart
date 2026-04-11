@@ -15,7 +15,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   final GlobalKey<MonthViewState> _monthViewKey = GlobalKey<MonthViewState>();
   late EventController _controller;
   final delete = TextEditingController();
-  Record? delete_index;
+  sleep_model.SleepRecord? delete_index;
 
   TimeOfDay waketime = TimeOfDay.now();
 
@@ -59,7 +59,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   } 
 
  void _delete() {
-  sleep_model.Record? localDeleteIndex;
+  sleep_model.SleepRecord? localDeleteIndex;
 
   showDialog(
     context: context,
@@ -79,7 +79,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     style: TextStyle(fontSize: 16),
                   ),
                   const SizedBox(height: 12),
-                  DropdownButton<sleep_model.Record>(
+                  DropdownButton<sleep_model.SleepRecord>(
                     hint: const Text('Select a record to delete'),
                     isDense: true,
                     isExpanded: true,
@@ -91,7 +91,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     },
                     items: recordPresenter.records
                         .map(
-                          (record) => DropdownMenuItem<sleep_model.Record>(
+                          (record) => DropdownMenuItem<sleep_model.SleepRecord>(
                             value: record,
                             child: Text(record.wakeupTime.toString()),
                           ),
@@ -174,27 +174,50 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
         monthViewBuilders: MonthViewBuilders(
           cellBuilder: (DateTime date, List<CalendarEventData> events, bool isToday, bool isInMonth, bool hideDaysNotInMonth) {
-            return Container(
-              decoration: BoxDecoration(
-                color: isInMonth ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.secondary,
-              ),
-              child: Column(
-                children: [
-                  Text(
-                  date.day.toString(), 
-                  style: isInMonth ? 
-                    TextStyle(
-                    color: isToday ? Theme.of(context).colorScheme.primary : Theme.of(context).textTheme.bodyMedium?.color,
-                    fontWeight: isToday ? FontWeight.bold : FontWeight.normal
-                    ) : 
-                    TextStyle(
-                      color: Theme.of(context).colorScheme.onSecondary
+          return Container(
+            decoration: BoxDecoration(
+            color: isInMonth 
+              ? Theme.of(context).colorScheme.surface 
+              : Theme.of(context).colorScheme.secondary,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                date.day.toString(),
+                style: isInMonth
+                  ? TextStyle(
+                      color: isToday 
+                        ? Theme.of(context).colorScheme.primary 
+                        : Theme.of(context).textTheme.bodyMedium?.color,
+                      fontWeight: isToday ? FontWeight.bold : FontWeight.normal,
                     )
+                  : TextStyle(color: Theme.of(context).colorScheme.onSecondary),
+              ),
+              // ADD THIS: render each event as a small colored label
+              ...events.map(
+                (event) => Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: event.color,
+                    borderRadius: BorderRadius.circular(4),
                   ),
-                  ]
-                )
-            );
-          },
+                  child: Text(
+                    event.title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    maxLines: 1,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
           onCellTap: (List<CalendarEventData> events, DateTime date) {
             _showDayEvents(context, events, date);
           },

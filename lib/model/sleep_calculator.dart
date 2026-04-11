@@ -4,7 +4,7 @@ class SleepCalculator{
     DateTime desiredSleepTime;
     DateTime desiredWakeUpTime;
     double desiredSleepDuration;
-    List<Record> sleepRecords = [];
+    List<SleepRecord> sleepRecords = [];
 
     SleepCalculator({
       required this.desiredSleepTime,
@@ -12,7 +12,7 @@ class SleepCalculator{
       required this.desiredSleepDuration,
     });
 
-    int gaugeRecordSleepQuality(Record record){
+    int gaugeRecordSleepQuality(SleepRecord record){
       int quality = record.sleepQuality;
       
       if(record.hadDream){
