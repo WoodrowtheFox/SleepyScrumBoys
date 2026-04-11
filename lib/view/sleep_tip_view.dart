@@ -144,7 +144,7 @@ class _Videos extends State<TipView> {
     else{builder = [];}
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Sleep Tips'),
+      appBar: AppBar(title: const Text('Sleep Tips and Relaxing Videos'),
       actions: [
         IconButton(
           icon: const Icon(

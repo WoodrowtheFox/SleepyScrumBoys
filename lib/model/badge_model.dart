@@ -80,9 +80,10 @@ class BadgeModel {
         date: (data['date'] as Timestamp?)?.toDate(),
         total_nap_time: data['total_nap_time'] ?? 0,
         meals: (data['meals'] as Map<String, dynamic>?)?.map((key,value) => MapEntry(key, (value as Timestamp).toDate())),
-        quality: (data['quality'] as List<dynamic>?)?.map((e) => e as int).toList(),
+        quality: (data['quality'] as List<dynamic>?)?.map((e) => e as double).toList(),
         caffeine_amount: data['caffeine_amount'] ?? 0,
         caffeine_last_consumed: (data['caffeine_last'] as Timestamp?)?.toDate(),
+        stressLevel: data['stresslevel'] ?? 0.0,
       );
     }).toList();
 }

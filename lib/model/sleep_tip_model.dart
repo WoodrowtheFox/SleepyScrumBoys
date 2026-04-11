@@ -36,6 +36,7 @@ class TipModel {
     if (userId == null) return;
     
     relax.add('https://www.youtube.com/watch?v=t0kACis_dJE');
+    relax.add('https://www.youtube.com/watch?v=aSbz27tynn8');
     await _firestore.collection('youtube_ids').doc(userId).set({
       'userID' : userId,
       'relaxID' : relax,
