@@ -415,8 +415,6 @@ class MainScreen extends State<HomeScreen>{
       child: ListView(
         children: [
           //This is where relevant data will appear
-          SizedBox(height: 300),
-          Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
 
           //Graph
           const Text("Sleep Trends", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),

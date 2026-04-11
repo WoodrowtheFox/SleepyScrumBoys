@@ -148,7 +148,7 @@ class _Times extends State<ScreenTimeView> {
           child: ElevatedButton.icon(
             onPressed: () => showusagetime(index),
             icon: const Icon(Icons.remove_red_eye_outlined, size: 20),
-            label: Text('See your Screen Time for: ' + date , style: TextStyle(fontSize: 20)), 
+            label: Text('See your Screen Time for: ' + date , style: TextStyle(fontSize: 20, color: Colors.black)), 
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),));

@@ -90,7 +90,7 @@ class DailyList extends State<DailyView> {
                   },
                   items: [
                     const DropdownMenuItem<int>(
-                      value: 0,
+                      value: -1,
                       child: Text('Please select from 0-10'),
                     ),
                     ...naptimes.map(
