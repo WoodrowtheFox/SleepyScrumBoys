@@ -9,6 +9,7 @@ import'../presenter/screen_time_presenter.dart';
 import 'package:app_usage/app_usage.dart';
 import '../presenter/level_presenter.dart';
 import 'package:time_picker_spinner/time_picker_spinner.dart';
+import '../presenter/notification_presenter.dart';
 
 class HomeScreen extends StatefulWidget{
   const HomeScreen({super.key});
@@ -22,6 +23,7 @@ class MainScreen extends State<HomeScreen>{
   final RecordPresenter  recordPresenter = RecordPresenter();
   final LevelPresenter levelPresenter = LevelPresenter();
   final InfoModel model = InfoModel();
+  final NotificationPresenter notificationPresenter = NotificationPresenter();
 
   List<AppUsageInfo>? times;
 
@@ -192,6 +194,11 @@ class MainScreen extends State<HomeScreen>{
                   await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   //For added to a users level
                   await levelPresenter.updatelevel(250);
+
+                  final bedtime = calc.optimalSleepTime(); // Calculate optimal bedtime based on the new sleep record
+                  final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds
+
+                  await notificationPresenter.scheduleBedtimeNotification(demoTime);// schedule bedtime notification based on the new sleep record 
                   setState((){});
                   Navigator.pop(context);
               },

@@ -3,10 +3,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'view/main_navigation.dart';
 import 'view/login_screen.dart';
+import 'model/notification_model.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  await NotificationModel.initialize();
   runApp(const SleepApp());
 }
 
