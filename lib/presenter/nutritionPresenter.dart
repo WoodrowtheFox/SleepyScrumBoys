@@ -25,4 +25,7 @@ class NutritionRecordPresenter {
     ..clear()
     ..addAll(nutrition);
   }
+  Future<void> deleteNutritionRecord(NutritionRecord record) async {
+    await NutritionRecord.deleteNutritionRecord(record);
+  }
 }
