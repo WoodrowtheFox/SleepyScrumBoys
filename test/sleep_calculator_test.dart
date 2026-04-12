@@ -58,7 +58,7 @@ void main() {
   });
 
   test('Adding to Sleep Records', () {
-    Record record = Record(
+    SleepRecord record = SleepRecord(
       wakeupTime: DateTime(2023, 1, 2, 6, 0),
       sleepQuality: 4,
       hadDream: true,
@@ -79,7 +79,7 @@ void main() {
   });
 
   test('Optimal Sleep Time and Wake Up Time with Records', () {
-    Record record1 = Record(
+    SleepRecord record1 = SleepRecord(
       wakeupTime: DateTime(2023, 1, 2, 6, 0),
       sleepQuality: 4,
       hadDream: true,
@@ -88,7 +88,7 @@ void main() {
       wakeupFeeling: 5,
     );
 
-    Record record2 = Record(
+    SleepRecord record2 = SleepRecord(
       wakeupTime: DateTime(2023, 1, 3, 6, 0),
       sleepQuality: 3,
       hadDream: false,
