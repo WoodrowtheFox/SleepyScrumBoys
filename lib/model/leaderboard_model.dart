@@ -20,7 +20,8 @@ class LeaderboardModel {
       final data = doc.data();
       return LevelModel(
         level: data['curr_level'] ?? 0,
-        rank: data['rank']
+        rank: data['rank'],
+        userID: data['userID'] ?? '',
       );
     }).toList();
   }
@@ -40,6 +41,7 @@ class LeaderboardModel {
         age: data['age'] ?? '',
         weight: data['weight'] ?? '',
         height: data['height'] ?? '',
+        userID: data['userID'] ?? '',
       );
     }).toList();
 }

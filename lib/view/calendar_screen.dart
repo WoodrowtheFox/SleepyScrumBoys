@@ -15,7 +15,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
   final GlobalKey<MonthViewState> _monthViewKey = GlobalKey<MonthViewState>();
   late EventController _controller;
   final delete = TextEditingController();
-  Record? delete_index;
+  sleep_model.SleepRecord? delete_index;
+
+  TimeOfDay waketime = TimeOfDay.now();
 
   @override
   void initState() {
@@ -50,14 +52,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
           date: wakeupTime,
           startTime: wakeupTime,
           endTime: wakeupTime.add(const Duration(hours: 1)),
-          color: Colors.lightBlue,
+          color: Theme.of(context).colorScheme.primary,
         ),
       );
     }
   } 
 
  void _delete() {
-  sleep_model.Record? localDeleteIndex;
+  sleep_model.SleepRecord? localDeleteIndex;
 
   showDialog(
     context: context,
@@ -74,12 +76,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 children: [
                   const Text(
                     "Which entry should be deleted?",
-                    style: TextStyle(fontSize: 16, color: Colors.black),
+                    style: TextStyle(fontSize: 16),
                   ),
                   const SizedBox(height: 12),
-                  DropdownButton<sleep_model.Record>(
+                  DropdownButton<sleep_model.SleepRecord>(
                     hint: const Text('Select a record to delete'),
-                    dropdownColor: Colors.blue[100],
                     isDense: true,
                     isExpanded: true,
                     value: localDeleteIndex,
@@ -90,7 +91,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     },
                     items: recordPresenter.records
                         .map(
-                          (record) => DropdownMenuItem<sleep_model.Record>(
+                          (record) => DropdownMenuItem<sleep_model.SleepRecord>(
                             value: record,
                             child: Text(record.wakeupTime.toString()),
                           ),
@@ -164,6 +165,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         key: _monthViewKey,
         controller: _controller,
         monthViewStyle: MonthViewStyle(
+          borderColor: Theme.of(context).colorScheme.onSecondary,
           minMonth: DateTime(2020),
           maxMonth: DateTime(2030),
           initialMonth: DateTime.now(),
@@ -171,6 +173,51 @@ class _CalendarScreenState extends State<CalendarScreen> {
           startDay: WeekDays.monday,
         ),
         monthViewBuilders: MonthViewBuilders(
+          cellBuilder: (DateTime date, List<CalendarEventData> events, bool isToday, bool isInMonth, bool hideDaysNotInMonth) {
+          return Container(
+            decoration: BoxDecoration(
+            color: isInMonth 
+              ? Theme.of(context).colorScheme.surface 
+              : Theme.of(context).colorScheme.secondary,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                date.day.toString(),
+                style: isInMonth
+                  ? TextStyle(
+                      color: isToday 
+                        ? Theme.of(context).colorScheme.primary 
+                        : Theme.of(context).textTheme.bodyMedium?.color,
+                      fontWeight: isToday ? FontWeight.bold : FontWeight.normal,
+                    )
+                  : TextStyle(color: Theme.of(context).colorScheme.onSecondary),
+              ),
+              // ADD THIS: render each event as a small colored label
+              ...events.map(
+                (event) => Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: event.color,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Text(
+                    event.title,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    maxLines: 1,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
           onCellTap: (List<CalendarEventData> events, DateTime date) {
             _showDayEvents(context, events, date);
           },
@@ -181,10 +228,22 @@ class _CalendarScreenState extends State<CalendarScreen> {
             _AddSleepRecord();
           },
         ),
+        monthViewThemeSettings: MonthViewThemeSettings(
+          weekDayBorderColor: Theme.of(context).colorScheme.onSecondary,
+          weekDayBackgroundColor: Theme.of(context).colorScheme.secondary, 
+          weekDayTextStyle: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
+          headerStyle: HeaderStyle(
+            headerTextStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color, fontWeight: FontWeight.bold),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surface,
+            )
+            )
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _AddSleepRecord(),
-        child: const Icon(Icons.add),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        child: Icon(Icons.add),
       ),
     );
   }
@@ -256,7 +315,7 @@ final time = TextEditingController();
   bool? wasNightmare; 
   String? dreamDescription; 
   int? wakeupFeeling;
-void _AddSleepRecord() {
+  void _AddSleepRecord() {
     showDialog(
       context: context,
       builder: (context) {
@@ -269,33 +328,27 @@ void _AddSleepRecord() {
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18, color: Colors.black)),
-              TextField(
-                  controller: time,
-                  autofocus:  true,
-                  decoration: 
-                  const InputDecoration(
-                    hintText: 'e.g. 2026-03-28 07:30',
-                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                  ),
-                  onChanged: (value){
-                    try {
-                      wakeupTime = DateTime.parse(value);
-                    } catch (e) {
-                      // Ignore invalid/incomplete input while user is still typing
-                    }
-                  }
-                ),
-              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("When did you wake up?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: sleepQuality,
@@ -314,16 +367,14 @@ void _AddSleepRecord() {
                     ),
                   ],
                 ),),
-                Text("Did you have a Dream?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("Did you have a Dream?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: hadDream,
@@ -342,16 +393,14 @@ void _AddSleepRecord() {
                     ),
                   ],
                 ),),
-                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wasNightmare,
@@ -382,16 +431,14 @@ void _AddSleepRecord() {
                 dreamDescription = value;
                 }
               ),
-              Text("How did you feel waking up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("How did you feel waking up?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wakeupFeeling,
@@ -412,6 +459,7 @@ void _AddSleepRecord() {
                 ),),
               TextButton(
               onPressed: () async{
+                  wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
                   await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   setState((){});
                   _refreshRecords();

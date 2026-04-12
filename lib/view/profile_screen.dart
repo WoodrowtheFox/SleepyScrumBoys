@@ -30,6 +30,8 @@ class _ProfileScreenState extends State<ProfileScreen>{
   final height = TextEditingController();
   final weight = TextEditingController();
 
+  bool _isLoading = false;
+
   String name_var = '';
   String age_var = '';
   String weight_var = '';
@@ -45,24 +47,30 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   Future<void> _loadProfile() async {
-    await _profilePresenter.loadProfile();
-    await _levelPresenter.loadlevels();
-    setState(() {
-    name_var = _profilePresenter.getname();
-    age_var = _profilePresenter.getage();
-    weight_var = _profilePresenter.getweight();
-    height_var = _profilePresenter.getheight();
-    if(_levelPresenter.level.isNotEmpty){
-      level_var = _levelPresenter.level[0].level ?? 0.0;
-      rank_var = _levelPresenter.level[0].rank;
-      points_to_next = level_var - (rank_var * 1000);
-    }
+    try {
+      await _profilePresenter.loadProfile();
+      await _levelPresenter.loadlevels();
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          name_var = _profilePresenter.getname();
+          age_var = _profilePresenter.getage();
+          weight_var = _profilePresenter.getweight();
+          height_var = _profilePresenter.getheight();
+          if(_levelPresenter.level.isNotEmpty){
+            level_var = _levelPresenter.level[0].level ?? 0.0;
+            rank_var = _levelPresenter.level[0].rank;
+            points_to_next = level_var - (rank_var * 1000);
+          }
 
-    name.text = name_var;
-    age.text = age_var;
-    weight.text = weight_var;
-    height.text = height_var;
-  });
+          name.text = name_var;
+          age.text = age_var;
+          weight.text = weight_var;
+          height.text = height_var;
+        });
+      }
+    }
   }
 
   @override
@@ -139,9 +147,9 @@ class _ProfileScreenState extends State<ProfileScreen>{
               },
               child: const Text('Update Level'),
               ),
-          const CircleAvatar(
+          CircleAvatar(
             radius: 50,
-            backgroundColor: Colors.purple,
+            backgroundColor: Theme.of(context).colorScheme.primary,
             child: Icon(Icons.person, size: 50, color: Colors.white,),
           ),
         const SizedBox(height: 24),

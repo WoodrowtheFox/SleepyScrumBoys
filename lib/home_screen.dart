@@ -8,8 +8,10 @@ import '../model/sleep_calculator.dart';
 import '../model/sleepRecord.dart';
 import'../presenter/screen_time_presenter.dart';
 import 'package:app_usage/app_usage.dart';
-import 'package:fl_chart/fl_chart.dart';
 import '../presenter/level_presenter.dart';
+import 'package:time_picker_spinner/time_picker_spinner.dart';
+import 'package:fl_chart/fl_chart.dart';
+import '../presenter/notification_presenter.dart';
 
 enum ChartMetric { quality, wakeupTime }
 enum TimeFrame { week, month }
@@ -26,6 +28,7 @@ class MainScreen extends State<HomeScreen>{
   final RecordPresenter  recordPresenter = RecordPresenter();
   final LevelPresenter levelPresenter = LevelPresenter();
   final InfoModel model = InfoModel();
+  final NotificationPresenter notificationPresenter = NotificationPresenter();
 
   // State variables for chart metric and time frame selection:
   ChartMetric _selectedMetric = ChartMetric.quality;
@@ -38,6 +41,8 @@ class MainScreen extends State<HomeScreen>{
 
   final dream = TextEditingController();
   final time = TextEditingController();
+
+  TimeOfDay waketime = TimeOfDay.now();
 
   List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -199,33 +204,27 @@ class MainScreen extends State<HomeScreen>{
             width: 100, 
             child: ListView(
             children: <Widget>[
-              Text("Enter time you woke up at, \nUse 24hr clock \n(yyyy-MM-dd HH:mm)", style: TextStyle(fontSize: 18, color: Colors.black)),
-              TextField(
-                  controller: time,
-                  autofocus:  true,
-                  decoration: 
-                  const InputDecoration(
-                    hintText: 'e.g. 2026-03-28 07:30',
-                    contentPadding: EdgeInsets.symmetric(vertical: 20.0, horizontal: 10.0),
-                  ),
-                  onChanged: (value){
-                    try {
-                      wakeupTime = DateTime.parse(value);
-                    } catch (e) {
-                      // Ignore invalid/incomplete input while user is still typing
-                    }
-                  }
-                ),
-              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("When did you wake up?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
+              Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: sleepQuality,
@@ -244,16 +243,14 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
-                Text("Did you have a Dream?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("Did you have a Dream?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: hadDream,
@@ -272,16 +269,14 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
-                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18, color: Colors.black)),
+                Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<bool>(
                 hint: const Text(
                   'Please select true or false',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wasNightmare,
@@ -312,16 +307,14 @@ class MainScreen extends State<HomeScreen>{
                 dreamDescription = value;
                 }
               ),
-              Text("How did you feel waking up?", style: TextStyle(fontSize: 18, color: Colors.black)),
+              Text("How did you feel waking up?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<int>(
                 hint: const Text(
                   'Please select from 1-10',
-                  style: TextStyle(color: Colors.black),
                   ),
-                  dropdownColor: Colors.blue[100],
                   isDense: true,
                   isExpanded: true,
                   value: wakeupFeeling,
@@ -342,9 +335,15 @@ class MainScreen extends State<HomeScreen>{
                 ),),
               TextButton(
               onPressed: () async{
+                  wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
                   await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   //For added to a users level
                   await levelPresenter.updatelevel(250);
+
+                  final bedtime = calc.optimalSleepTime(); // Calculate optimal bedtime based on the new sleep record
+                  final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds
+
+                  await notificationPresenter.scheduleBedtimeNotification(demoTime);// schedule bedtime notification based on the new sleep record 
                   setState((){});
                   Navigator.pop(context);
               },
@@ -430,18 +429,20 @@ class MainScreen extends State<HomeScreen>{
           SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () => _AddSleepRecord(),
-            icon: const Icon(Icons.add, color: Colors.black, size: 20),
-            label: const Text('Add a Sleep Record', style: TextStyle(color: Colors.black, fontSize: 20)), 
+            icon: Icon(Icons.add, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Add a Sleep Record', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.purple,
-            ),),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+            ),
+          ),
           ElevatedButton.icon(
             onPressed: () => displayinfo(),
-            icon: const Icon(Icons.bed, color: Colors.black, size: 20),
-            label: const Text('Sleep Info', style: TextStyle(color: Colors.black, fontSize: 20)), 
+            icon: Icon(Icons.bed, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Sleep Info', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).primaryColor,
-            ),),
+              backgroundColor: Theme.of(context).colorScheme.primary,
+            ),
+          ),
         ],
       ),
     ),

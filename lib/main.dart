@@ -3,10 +3,12 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'view/main_navigation.dart';
 import 'view/login_screen.dart';
+import 'model/notification_model.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  await NotificationModel.initialize();
   runApp(const SleepApp());
 }
 
@@ -17,7 +19,14 @@ class SleepApp extends StatelessWidget{
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Sleep App',
-      theme: ThemeData(primarySwatch: Colors.purple),
+      theme: ThemeData(
+       colorScheme: ColorScheme.dark().copyWith(
+        primary: Colors.lightBlue,
+        secondary: Colors.lightBlue[100],
+        onPrimary: Colors.black,
+        onSecondary: Color(0xff555555)
+       )
+      ),
       home: const SplashScreen(),
     );
   }

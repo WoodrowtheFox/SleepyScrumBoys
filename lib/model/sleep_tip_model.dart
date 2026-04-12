@@ -6,17 +6,16 @@ class TipModel {
   String? userID;
 
   TipModel({
-    this.relax_ids = const ['https://www.youtube.com/watch?v=t0kACis_dJE'],
+    required this.relax_ids,
+    this.userID,
   });
 
   static final _firestore = FirebaseFirestore.instance;
   static final _auth = FirebaseAuth.instance;
 
-  Future<List<TipModel>> loadvideorecords() async {
+  static Future<List<TipModel>> loadvideorecords() async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return [];
-
-    userID = userId;
 
     final snapshot = await _firestore
       .collection('youtube_ids')
@@ -27,14 +26,16 @@ class TipModel {
       final data = doc.data();
       return TipModel(
         relax_ids: List<String>.from(data['relaxID'] ?? []),
+        userID: data['userID'] ?? '',
       );
     }).toList();
   }
 
-  Future<void> addrelaxingvideo(List<String> relax) async {
+  static Future<void> addrelaxingvideo(List<String> relax) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
     
+    relax.add('https://www.youtube.com/watch?v=t0kACis_dJE');
     await _firestore.collection('youtube_ids').doc(userId).set({
       'userID' : userId,
       'relaxID' : relax,
@@ -50,9 +51,5 @@ class TipModel {
       'userID' : userId,
       'relaxID' : relax_ids,
     });
-  }
-
-  List<String> getrelax() {
-    return relax_ids;
   }
 }
