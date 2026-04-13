@@ -1,3 +1,5 @@
+import 'package:flutter_application_1/presenter/nutritionPresenter.dart';
+
 import '../model/daily_model.dart';
 import '../presenter/daily_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -13,6 +15,7 @@ class DailyView extends StatefulWidget{
 }
 
 final DailyPresenter dailyPresenter = DailyPresenter();
+final NutritionRecordPresenter nutritionRecordPresenter = NutritionRecordPresenter();
 final LevelPresenter levelPresenter = LevelPresenter();
 
 class DailyList extends State<DailyView> {
@@ -32,12 +35,21 @@ class DailyList extends State<DailyView> {
   DateTime date = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
   int? total_nap_time;
   Map<String, DateTime> meals =  Map();
-  double? quality;
   int? caffeine_amount;
   DateTime? caffeine_last_consumed;
+  double? stresslevel;
 
+  double? satietyScale; //how filling the meal was on a scale of 1-10
+  double? qualityScale; //quality of nutrition on a scale of 1-10
+  bool? wasHighFat; //whether the meal was high in fat or not
+  bool? wasHighSugar; //whether the meal was high in sugar or not
+  bool? wasHighProtein; //whether the meal was high in protein or not
+
+  List<bool> was = [true, false];
   List<int> naptimes = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-  List<double> qualityrate = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  List<int> qualityrate = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  List<double> levels = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0];
+
 
   @override
   void initState() {
@@ -49,6 +61,7 @@ class DailyList extends State<DailyView> {
   Future<void> loadDailies() async {
     try {
       await dailyPresenter.loadDaily();
+      await nutritionRecordPresenter.loadnutritionrecords();
     } catch (e) {
     } finally {
       if (mounted) {
@@ -110,28 +123,158 @@ class DailyList extends State<DailyView> {
                 mealtemp = value;
                 }
               ),
+            Text("How filling was the meal?", style: TextStyle(fontSize: 18)),
+              SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<double>(
+                hint: const Text(
+                  'Please select from 1-10',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: satietyScale,
+                  onChanged: (value){
+                    setDialogState(() {
+                      satietyScale = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<double>(
+                      value: 0,
+                      child: Text('Please select from 1-10'),
+                    ),
+                    ...levels.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),  
             Text("How was the quality of the meal?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<double>(
                 hint: const Text(
-                  'Please select from 0-10',
+                  'Please select from 1-10',
                   ),
                   isDense: true,
                   isExpanded: true,
-                  value: quality,
+                  value: qualityScale,
                   onChanged: (value){
                     setDialogState(() {
-                      quality = value;
+                      qualityScale = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<double>(
-                      value: -1,
-                      child: Text('Please select from 0-10'),
+                      value: 0,
+                      child: Text('Please select from 1-10'),
                     ),
-                    ...qualityrate.map(
+                    ...levels.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+            Text("Was it a high fat meal?", style: TextStyle(fontSize: 18)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: wasHighFat,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wasHighFat = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...was.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+            Text("Was it a high protein meal?", style: TextStyle(fontSize: 18)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: wasHighProtein,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wasHighProtein = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...was.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+            Text("Was it a high sugar?", style: TextStyle(fontSize: 18)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: wasHighSugar,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wasHighSugar = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...was.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+            Text("What is your average stress today?", style: TextStyle(fontSize: 18)),
+            SizedBox(
+                height: 30,
+                width: 75,
+                child : DropdownButton<double>(
+                hint: const Text(
+                  'How stressed have you been?',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: stresslevel,
+                  onChanged: (value){
+                    setDialogState(() {
+                      stresslevel = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<double>(
+                      value: 0,
+                      child: Text('Please select from 1-10'),
+                    ),
+                    ...levels.map(
                       (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
                     ),
                   ],
@@ -165,7 +308,8 @@ class DailyList extends State<DailyView> {
               onPressed: () async{
                   caffeine_last_consumed = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, last_caffiene.hour, last_caffiene.minute);
                   meals[mealtemp ?? 'None'] = DateTime.now();
-                  await dailyPresenter.addDaily(date, total_nap_time ?? 0, meals, quality ?? 0, caffeine_amount ?? 0, caffeine_last_consumed ?? date);
+                  await dailyPresenter.addDaily(date, total_nap_time ?? 0, meals, qualityScale ?? 0.0, caffeine_amount ?? 0, caffeine_last_consumed ?? date, stresslevel ?? 0.0);
+                  await nutritionRecordPresenter.addNutritionRecord(satietyScale ?? 0.0, qualityScale ?? 0.0, date, wasHighFat ?? false, wasHighSugar ?? false, wasHighProtein ?? false);
                   //For adding to the users level points
                   await levelPresenter.updatelevel(50);
                   setState((){});
@@ -213,7 +357,7 @@ class DailyList extends State<DailyView> {
                   },
                   items: [
                       DropdownMenuItem<DailyModel>(
-                      value: DailyModel(date: date, total_nap_time: 0, quality: [0], caffeine_amount: 0, caffeine_last_consumed: caffeine_last_consumed, meals: meals),
+                      value: DailyModel(date: date, total_nap_time: 0, quality: [0], caffeine_amount: 0, caffeine_last_consumed: caffeine_last_consumed, meals: meals, stressLevel: stresslevel),
                       child: Text('Please select one to delete'),
                     ),
                     ...dailyPresenter.dailys.map(
@@ -223,7 +367,7 @@ class DailyList extends State<DailyView> {
                 ),),
               TextButton(
               onPressed: () async{
-                  await dailyPresenter.deleteDaily(delete_index ?? DailyModel(date: date, total_nap_time: 0, quality: [0], caffeine_amount: 0, caffeine_last_consumed: caffeine_last_consumed, meals: meals));
+                  await dailyPresenter.deleteDaily(delete_index ?? DailyModel(date: date, total_nap_time: 0, quality: [0], caffeine_amount: 0, caffeine_last_consumed: caffeine_last_consumed, meals: meals, stressLevel: 0.0));
                   //For added to a users level
                   await levelPresenter.updatelevel(-50);
                   setState((){dailyPresenter.dailys.remove(delete_index);});
@@ -244,7 +388,7 @@ class DailyList extends State<DailyView> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
         return AlertDialog(
-          title: const Text('Add to Daily'),
+          title: const Text('Update the current day'),
           content: SizedBox(
             height: 500,
             width: 100,
@@ -288,28 +432,158 @@ class DailyList extends State<DailyView> {
                   mealtemp = value;
                 }
               ),
+            Text("How filling was the meal?", style: TextStyle(fontSize: 18)),
+              SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<double>(
+                hint: const Text(
+                  'Please select from 1-10',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: satietyScale,
+                  onChanged: (value){
+                    setDialogState(() {
+                      satietyScale = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<double>(
+                      value: 0,
+                      child: Text('Please select from 1-10'),
+                    ),
+                    ...levels.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
             Text("How was the quality of the meal?(if no new meal dont enter anything)", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
                 width: 75,
                 child : DropdownButton<double>(
                 hint: const Text(
-                  'Please select from 0-10',
+                  'Please select from 1-10',
                   ),
                   isDense: true,
                   isExpanded: true,
-                  value: quality,
+                  value: qualityScale,
                   onChanged: (value){
                     setDialogState(() {
-                      quality = value;
+                      qualityScale = value;
                     });
                   },
                   items: [
                     const DropdownMenuItem<double>(
                       value: -1,
-                      child: Text('Please select from 0-10'),
+                      child: Text('Please select from 1-10'),
                     ),
-                    ...qualityrate.map(
+                    ...levels.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+            Text("Was it a high fat meal?", style: TextStyle(fontSize: 18)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: wasHighFat,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wasHighFat = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...was.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+            Text("Was it a high protein meal?", style: TextStyle(fontSize: 18)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: wasHighProtein,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wasHighProtein = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...was.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+            Text("Was it a high sugar?", style: TextStyle(fontSize: 18)),
+                SizedBox(
+                height: 40,
+                width: 75,
+                child : DropdownButton<bool>(
+                hint: const Text(
+                  'Please select true or false',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: wasHighSugar,
+                  onChanged: (value){
+                    setDialogState(() {
+                      wasHighSugar = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<bool>(
+                      value: null,
+                      child: Text('Please select true or false'),
+                    ),
+                    ...was.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ),
+                  ],
+                ),),
+            Text("What is your average stress today?", style: TextStyle(fontSize: 18)),
+            SizedBox(
+                height: 30,
+                width: 75,
+                child : DropdownButton<double>(
+                hint: const Text(
+                  'How stressed have you been?',
+                  ),
+                  isDense: true,
+                  isExpanded: true,
+                  value: stresslevel,
+                  onChanged: (value){
+                    setDialogState(() {
+                      stresslevel = value;
+                    });
+                  },
+                  items: [
+                    const DropdownMenuItem<double>(
+                      value: 0,
+                      child: Text('Please select from 1-10'),
+                    ),
+                    ...levels.map(
                       (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
                     ),
                   ],
@@ -342,7 +616,8 @@ class DailyList extends State<DailyView> {
             TextButton(
               onPressed: () async{
                   caffeine_last_consumed = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, last_caffiene.hour, last_caffiene.minute);
-                  await dailyPresenter.updateDaily(date, total_nap_time ?? 0, mealtemp ?? 'None', DateTime.now(), quality ?? 0.0, caffeine_amount ?? 0, caffeine_last_consumed ?? date);
+                  await dailyPresenter.updateDaily(date, total_nap_time ?? 0, mealtemp ?? 'None', DateTime.now(), qualityScale ?? 0.0, caffeine_amount ?? 0, caffeine_last_consumed ?? date, stresslevel ?? 0.0);
+                  await nutritionRecordPresenter.addNutritionRecord(satietyScale ?? 0.0, qualityScale ?? 0.0, date, wasHighFat ?? false, wasHighSugar ?? false, wasHighProtein ?? false);
                   //For adding to the users level points
                   await levelPresenter.updatelevel(150);
                   setState((){loadDailies();});
@@ -414,6 +689,7 @@ class DailyList extends State<DailyView> {
                 Text('Quality of Meals: ' + daily.quality.toString()),
                 Text('Caffiene Total: ' + daily.caffeine_amount.toString()),
                 Text('Last Had Caffiene: ' + daily.caffeine_last_consumed.toString()),
+                Text('Your average amount of stress: ' + daily.stressLevel.toString()),
               ],
             ),
           );

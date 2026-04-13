@@ -4,7 +4,6 @@ import 'package:flutter_application_1/view/badge_view.dart';
 import 'profile_screen.dart';
 import '../home_screen.dart';
 import 'sleepRecord_view.dart';
-import 'stressEntryview.dart';
 import 'daily_view.dart';
 import 'screen_time_view.dart';
 import 'sleep_tip_view.dart';
@@ -37,7 +36,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
     HomeScreen(),
     CalendarScreen(),
     SleepRecordView(key: ValueKey('$_refreshCounter')),
-    StressEntryView(),
     DailyView(),
     ScreenTimeView(),
     TipView(),
@@ -67,10 +65,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.list),
             label: 'Sleep Records'
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.list),
-            label: 'Sleep Diary'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.restaurant),

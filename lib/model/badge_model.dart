@@ -83,6 +83,7 @@ class BadgeModel {
         quality: (data['quality'] as List<dynamic>?)?.map((e) => e as double).toList(),
         caffeine_amount: data['caffeine_amount'] ?? 0,
         caffeine_last_consumed: (data['caffeine_last'] as Timestamp?)?.toDate(),
+        stressLevel: data['stresslevel'] ?? 0.0,
       );
     }).toList();
 }

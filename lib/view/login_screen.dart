@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../presenter/auth_presenter.dart';
 import 'main_navigation.dart';
 import 'signup_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
 
 class LoginScreen extends StatefulWidget{
   const LoginScreen({super.key});
@@ -65,7 +67,12 @@ class _LoginScreenState extends State<LoginScreen>{
               },
               child: const Text('Dont have an Account? Sign Up'),
               ),
-          ],
+            TextButton(
+              onPressed: () async {
+                await FirebaseAuth.instance.sendPasswordResetEmail(email: _emailcontroller.text.trim());
+              },
+              child: const Text('Forgot Password? Send a Password Reset Email'),
+        ),],
         ),
       ),
     );
