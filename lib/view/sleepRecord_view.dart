@@ -119,17 +119,6 @@ class RecordLists extends State<SleepRecordView> {
           ),
           onPressed: () => _delete(),
           ),
-        IconButton(
-          icon: const Icon(
-            Icons.search
-          ),
-          onPressed: () {
-            showSearch( 
-              context: context,
-              delegate: forsearch(),
-              );
-            },
-          ),
           ],
         ),
       body: 
@@ -154,61 +143,6 @@ class RecordLists extends State<SleepRecordView> {
           );
         },
       ),
-    );
-  }
-}
-class forsearch extends SearchDelegate {
-
-  @override
-  List<Widget>? buildActions(BuildContext context) {
-    return [
-      IconButton(
-        onPressed: () {
-          query = '';
-        },
-        icon: Icon(Icons.clear),
-      ),
-    ];
-  }
-  @override
-  Widget? buildLeading(BuildContext context) {
-    return IconButton(
-      onPressed: () {
-        close(context, null);
-      },
-      icon: Icon(Icons.arrow_back),
-    );
-  }
-  @override
-  Widget buildResults(BuildContext context) {
-    List<String> recordlist = [];
-    for (var Record in recordPresenter.records) {
-      if (Record.wakeupTime.toString().toLowerCase().contains(query.toLowerCase())) {
-        recordlist.add(Record.wakeupTime.toString());
-      }
-    }
-     return ListView.builder(
-      itemCount: recordlist.length,
-      itemBuilder: (context, index) {
-        var result = recordlist[index];
-        return ListTile(title: Text(result));
-      },
-    );
-  }
-  @override
-  Widget buildSuggestions(BuildContext context) {
-    List<String> recordlist = [];
-    for (var Record in recordPresenter.records) {
-      if (Record.wakeupTime.toString().toLowerCase().contains(query.toLowerCase())) {
-        recordlist.add(Record.wakeupTime.toString());
-      }
-    }
-     return ListView.builder(
-      itemCount: recordlist.length,
-      itemBuilder: (context, index) {
-        var result = recordlist[index];
-        return ListTile(title: Text(result));
-      },
     );
   }
 }
