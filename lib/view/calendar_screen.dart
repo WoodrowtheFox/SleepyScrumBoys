@@ -238,7 +238,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             );
           },
           headerStringBuilder: (DateTime date, {DateTime? secondaryDate}) {
-            return "${_getMonthName(date.month)} - ${date.year}";
+            return "${_getMonthName(date.month - 1)} - ${date.year}";
           },
           onCellTap: (List<CalendarEventData> events, DateTime date) {
             _showDayEvents(context, events, date);
