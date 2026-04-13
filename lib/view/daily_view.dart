@@ -32,12 +32,12 @@ class DailyList extends State<DailyView> {
   DateTime date = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
   int? total_nap_time;
   Map<String, DateTime> meals =  Map();
-  int? quality;
+  double? quality;
   int? caffeine_amount;
   DateTime? caffeine_last_consumed;
 
   List<int> naptimes = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-  List<int> qualityrate = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  List<double> qualityrate = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   @override
   void initState() {
@@ -114,7 +114,7 @@ class DailyList extends State<DailyView> {
               SizedBox(
                 height: 40,
                 width: 75,
-                child : DropdownButton<int>(
+                child : DropdownButton<double>(
                 hint: const Text(
                   'Please select from 0-10',
                   ),
@@ -127,7 +127,7 @@ class DailyList extends State<DailyView> {
                     });
                   },
                   items: [
-                    const DropdownMenuItem<int>(
+                    const DropdownMenuItem<double>(
                       value: -1,
                       child: Text('Please select from 0-10'),
                     ),
@@ -292,7 +292,7 @@ class DailyList extends State<DailyView> {
               SizedBox(
                 height: 40,
                 width: 75,
-                child : DropdownButton<int>(
+                child : DropdownButton<double>(
                 hint: const Text(
                   'Please select from 0-10',
                   ),
@@ -305,7 +305,7 @@ class DailyList extends State<DailyView> {
                     });
                   },
                   items: [
-                    const DropdownMenuItem<int>(
+                    const DropdownMenuItem<double>(
                       value: -1,
                       child: Text('Please select from 0-10'),
                     ),
@@ -342,7 +342,7 @@ class DailyList extends State<DailyView> {
             TextButton(
               onPressed: () async{
                   caffeine_last_consumed = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, last_caffiene.hour, last_caffiene.minute);
-                  await dailyPresenter.updateDaily(date, total_nap_time ?? 0, mealtemp ?? 'None', DateTime.now(), quality ?? 0, caffeine_amount ?? 0, caffeine_last_consumed ?? date);
+                  await dailyPresenter.updateDaily(date, total_nap_time ?? 0, mealtemp ?? 'None', DateTime.now(), quality ?? 0.0, caffeine_amount ?? 0, caffeine_last_consumed ?? date);
                   //For adding to the users level points
                   await levelPresenter.updatelevel(150);
                   setState((){loadDailies();});
