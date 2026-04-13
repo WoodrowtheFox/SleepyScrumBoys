@@ -54,7 +54,7 @@ class _SignupScreenState extends State<SignupScreen> {
       child: Column(
         children: [
           if(_errorMessage != null)
-            Text(_errorMessage!, style: TextStyle(color: Theme.of(context).primaryColor)),
+            Text(_errorMessage!, style: TextStyle(color: Theme.of(context).colorScheme.primary)),
           TextField(
             controller: _emailcontroller,
             decoration: const InputDecoration(labelText: 'Enter your Email'),
