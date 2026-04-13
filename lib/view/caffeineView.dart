@@ -16,44 +16,49 @@ class _CaffeineEntryScreenState extends State<CaffeineEntryScreen> {
   @override
   void initState() {
     super.initState();
-    _loadData();
     _loadCaffeineEntries();
   }
 
-  Future<void> _loadData() async {
-    await caffeinePresenter.loadCaffeineEntries();
-    setState(() => isLoading = false);
-  }
-
   Future<void> _loadCaffeineEntries() async {
+    setState(() => isLoading = true);
     final fetchedEntries = await caffeinePresenter.fetchCaffeineEntries();
-    setState(() => caffeineEntries = fetchedEntries);
+    setState(() {
+      caffeineEntries = fetchedEntries;
+      isLoading = false;
+    });
   }
 
   Future<void> _addCaffeineEntry(double caffeineAmount) async {
     await caffeinePresenter.addCaffeineEntry(caffeineAmount);
-    _loadCaffeineEntries();
+    await _loadCaffeineEntries();
   }
   
   Future<void> _removeCaffeineEntry(String entry) async {
     await caffeinePresenter.removeCaffeineEntry(entry);
-    _loadCaffeineEntries();
+    await _loadCaffeineEntries();
   }
 
-void _showAddCaffeineEntryDialog(String entry) {
+void _showAddCaffeineEntryDialog() {
+      final caffiene = TextEditingController();
       showDialog(
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text(caffeineEntries.contains(entry) ? 'Remove Caffeine Entry?' : 'Add Caffeine Entry?'),
-            content: Text('Do you want to ${caffeineEntries.contains(entry) ? 'remove' : 'add'} "$entry" ${caffeineEntries.contains(entry) ? 'from' : 'to'} your caffeine entries?'),
+            title: Text('Add a Caffiene Entry'),
+            content: TextField(
+              controller: caffiene,
+              decoration: const InputDecoration(
+                labelText: 'Caffiene amount (mg)',
+                hintText: ' e.g 95', 
+              ),
+            ),
             actions: [
               TextButton(
                 onPressed: () {
                   Navigator.of(context).pop();
-                  _addCaffeineEntry(double.parse(entry.split(' mg on ')[0]));
+                  _addCaffeineEntry(double.tryParse(caffiene.text) ?? 0.0);
                 },
-                child: Text(caffeineEntries.contains(entry) ? 'Remove' : 'Add'),
+                child: Text('Add'),
               ),
               TextButton (
                 onPressed: () {
@@ -84,10 +89,7 @@ void _showRemoveCaffeineEntryDialog(String entry) {
               ),
               TextButton(
                 onPressed: () {
-                  setState(() {
-                    caffeineEntries.remove(entry);
-                  });
-                  Navigator.pop(context);
+                  Navigator.of(context).pop();
                 },
                 child: const Text('Cancel'),
               )
@@ -127,17 +129,16 @@ void _showRemoveCaffeineEntryDialog(String entry) {
                 return ListTile(
                   title: Text(entry),
                   trailing: IconButton(
-                    icon: Icon(
-                      caffeineEntries.contains(entry) ? Icons.check : Icons.add,
-                    ),
-                    onPressed: () => _showAddCaffeineEntryDialog(entry),
+                    icon: const Icon(Icons.check),
+                    onPressed: () => _showRemoveCaffeineEntryDialog(entry),
                   ),
-                  onLongPress: () => _showRemoveCaffeineEntryDialog(entry),
                 );
               },
-            )
-            )],
-        )
-      );
+            ),)]),
+          floatingActionButton: FloatingActionButton(
+          onPressed: _showAddCaffeineEntryDialog,
+          child: const Icon(Icons.add),
+            ),
+        );
     }
 }

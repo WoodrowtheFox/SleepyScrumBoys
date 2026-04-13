@@ -30,12 +30,13 @@ class CaffeineEntry {
     final user = FirebaseAuth.instance.currentUser;
     if (user != null) {
     
+    final amount = double.tryParse(entry.split(' mg on ')[0]);
     var result = await _firestore
-    .collection('caffeineEntries')
-    .where('caffeineAmount', isEqualTo: double.tryParse(entry))
-    .limit(1)
-    .get();
-
+        .collection('caffeineEntries')
+        .where('userID', isEqualTo: user.uid)
+        .where('caffeineAmount', isEqualTo: amount)
+        .limit(1)
+        .get();
     for (var doc in result.docs) {
       await doc.reference.delete();
     }
@@ -47,7 +48,7 @@ class CaffeineEntry {
     if (userId == null) return [];
 
     final snapshot = await _firestore
-      .collection('nutritionRecords')
+      .collection('caffeineEntries')
       .where('userID', isEqualTo: userId)
       .get();
 
