@@ -74,7 +74,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.emoji_food_beverage),
-            label: 'Caffiene Test'
+            label: 'Caffeine'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.remove_red_eye),

@@ -106,7 +106,7 @@ void _showRemoveCaffeineEntryDialog(String entry) {
             title: const Text('Caffeine Tracker'),
             actions: [
               IconButton(
-                icon: const Icon(Icons.refresh),
+                icon: Icon(Icons.refresh),
                 onPressed: () => _loadCaffeineEntries(),
               ),
             ],
@@ -137,7 +137,8 @@ void _showRemoveCaffeineEntryDialog(String entry) {
             ),)]),
           floatingActionButton: FloatingActionButton(
           onPressed: _showAddCaffeineEntryDialog,
-          child: const Icon(Icons.add),
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          child: Icon(Icons.add, color: Theme.of(context).colorScheme.onPrimary),
             ),
         );
     }
