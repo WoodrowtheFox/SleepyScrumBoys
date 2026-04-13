@@ -84,6 +84,9 @@ void _showRemoveCaffeineEntryDialog(String entry) {
               ),
               TextButton(
                 onPressed: () {
+                  setState(() {
+                    caffeineEntries.remove(entry);
+                  });
                   Navigator.pop(context);
                 },
                 child: const Text('Cancel'),
@@ -103,7 +106,7 @@ void _showRemoveCaffeineEntryDialog(String entry) {
               IconButton(
                 icon: const Icon(Icons.refresh),
                 onPressed: () => _loadCaffeineEntries(),
-              )
+              ),
             ],
           ),
             body:
@@ -116,6 +119,7 @@ void _showRemoveCaffeineEntryDialog(String entry) {
                   child: Text('Your Caffeine Entries: ${caffeineEntries.join(', ')}'),
 
                 ),
+            Expanded(child: 
             ListView.builder(
               itemCount: caffeineEntries.length,
               itemBuilder: (context, index) {
@@ -132,7 +136,7 @@ void _showRemoveCaffeineEntryDialog(String entry) {
                 );
               },
             )
-          ],
+            )],
         )
       );
     }

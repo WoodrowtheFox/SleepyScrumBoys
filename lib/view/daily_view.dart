@@ -1,11 +1,11 @@
 import 'package:flutter_application_1/presenter/nutritionPresenter.dart';
-
 import '../model/daily_model.dart';
 import '../presenter/daily_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../presenter/level_presenter.dart';
 import 'package:time_picker_spinner/time_picker_spinner.dart';
+import '../presenter/caffeinePresenter.dart';
 
 class DailyView extends StatefulWidget{
   const DailyView({super.key});
@@ -17,6 +17,7 @@ class DailyView extends StatefulWidget{
 final DailyPresenter dailyPresenter = DailyPresenter();
 final NutritionRecordPresenter nutritionRecordPresenter = NutritionRecordPresenter();
 final LevelPresenter levelPresenter = LevelPresenter();
+final CaffeineEntryPresenter caffeinePresenter = CaffeineEntryPresenter();
 
 class DailyList extends State<DailyView> {
   
@@ -35,7 +36,7 @@ class DailyList extends State<DailyView> {
   DateTime date = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
   int? total_nap_time;
   Map<String, DateTime> meals =  Map();
-  int? caffeine_amount;
+  double? caffeine_amount;
   DateTime? caffeine_last_consumed;
   double? stresslevel;
 
@@ -279,36 +280,11 @@ class DailyList extends State<DailyView> {
                     ),
                   ],
                 ),),
-            TextField(
-                controller: caffiene_amount_cont,
-                autofocus:  true,
-                decoration: 
-                const InputDecoration(
-                  hintText: 'How much caffiene did you have?',
-                  contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
-                ),
-                onChanged: (value){
-                caffeine_amount = int.tryParse(value);
-                }
-              ),
-            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18)),
-              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18)),
-              TextButton(
-              onPressed: () async {
-                final TimeOfDay? timeOfDay = await showTimePicker(
-                    context: context, 
-                    initialTime: last_caffiene,
-                    initialEntryMode: TimePickerEntryMode.dial,);
-                  if(timeOfDay != null){
-                    setDialogState(() {last_caffiene = timeOfDay;});}
-              },
-              child: const Text('Enter Time'),
-              ),
             TextButton(
               onPressed: () async{
                   caffeine_last_consumed = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, last_caffiene.hour, last_caffiene.minute);
                   meals[mealtemp ?? 'None'] = DateTime.now();
-                  await dailyPresenter.addDaily(date, total_nap_time ?? 0, meals, qualityScale ?? 0.0, caffeine_amount ?? 0, caffeine_last_consumed ?? date, stresslevel ?? 0.0);
+                  await dailyPresenter.addDaily(date, total_nap_time ?? 0, meals, qualityScale ?? 0.0, caffeine_amount ?? 0.0, caffeine_last_consumed ?? date, stresslevel ?? 0.0);
                   await nutritionRecordPresenter.addNutritionRecord(satietyScale ?? 0.0, qualityScale ?? 0.0, date, wasHighFat ?? false, wasHighSugar ?? false, wasHighProtein ?? false);
                   //For adding to the users level points
                   await levelPresenter.updatelevel(50);
@@ -588,31 +564,6 @@ class DailyList extends State<DailyView> {
                     ),
                   ],
                 ),),
-            TextField(
-                controller: caffiene_amount_cont,
-                autofocus:  true,
-                decoration: 
-                const InputDecoration(
-                  hintText: 'How much more caffiene did you have?',
-                  contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
-                ),
-                onChanged: (value){
-                caffeine_amount = int.tryParse(value);
-                }
-              ),
-            Text("When did you last have caffiene?", style: TextStyle(fontSize: 18)),
-              Text("Selected Time: ${last_caffiene.hour}:${last_caffiene.minute}", style: TextStyle(fontSize: 18)),
-              TextButton(
-              onPressed: () async {
-                final TimeOfDay? timeOfDay = await showTimePicker(
-                    context: context, 
-                    initialTime: last_caffiene,
-                    initialEntryMode: TimePickerEntryMode.dial,);
-                  if(timeOfDay != null){
-                    setDialogState(() {last_caffiene = timeOfDay;});}
-              },
-              child: const Text('Enter Time'),
-              ),
             TextButton(
               onPressed: () async{
                   caffeine_last_consumed = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, last_caffiene.hour, last_caffiene.minute);
@@ -659,17 +610,6 @@ class DailyList extends State<DailyView> {
           ),
           onPressed: () => _delete(),
           ),
-        IconButton(
-          icon: const Icon(
-            Icons.search
-          ),
-          onPressed: () {
-            showSearch( 
-              context: context,
-              delegate: forsearch(),
-              );
-            },
-          ),
           ],
         ),
       body: 
@@ -687,69 +627,12 @@ class DailyList extends State<DailyView> {
                 Text('Total Nap Time: ' + daily.total_nap_time.toString()),
                 Text('Meals: ' + daily.meals.toString()),
                 Text('Quality of Meals: ' + daily.quality.toString()),
-                Text('Caffiene Total: ' + daily.caffeine_amount.toString()),
-                Text('Last Had Caffiene: ' + daily.caffeine_last_consumed.toString()),
                 Text('Your average amount of stress: ' + daily.stressLevel.toString()),
               ],
             ),
           );
         },
       ),
-    );
-  }
-}
-class forsearch extends SearchDelegate {
-
-  @override
-  List<Widget>? buildActions(BuildContext context) {
-    return [
-      IconButton(
-        onPressed: () {
-          query = '';
-        },
-        icon: Icon(Icons.clear),
-      ),
-    ];
-  }
-  @override
-  Widget? buildLeading(BuildContext context) {
-    return IconButton(
-      onPressed: () {
-        close(context, null);
-      },
-      icon: Icon(Icons.arrow_back),
-    );
-  }
-  @override
-  Widget buildResults(BuildContext context) {
-    List<String> dailylist = [];
-    for (var DailyModel in dailyPresenter.dailys) {
-      if (DailyModel.date.toString().toLowerCase().contains(query.toLowerCase())) {
-        dailylist.add(DailyModel.date.toString());
-      }
-    }
-     return ListView.builder(
-      itemCount: dailylist.length,
-      itemBuilder: (context, index) {
-        var result = dailylist[index];
-        return ListTile(title: Text(result));
-      },
-    );
-  }
-  @override
-  Widget buildSuggestions(BuildContext context) {
-    List<String> dailylist = [];
-    for (var DailyModel in dailyPresenter.dailys) {
-      if (DailyModel.date.toString().toLowerCase().contains(query.toLowerCase())) {
-        dailylist.add(DailyModel.date.toString());
-      }
-    }
-     return ListView.builder(
-      itemCount: dailylist.length,
-      itemBuilder: (context, index) {
-        var result = dailylist[index];
-        return ListTile(title: Text(result));
-      },
     );
   }
 }

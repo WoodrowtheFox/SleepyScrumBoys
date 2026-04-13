@@ -8,6 +8,7 @@ import 'daily_view.dart';
 import 'screen_time_view.dart';
 import 'sleep_tip_view.dart';
 import 'leaderboard_view.dart';
+import 'caffeineView.dart';
 
 class MainNavigationScreen extends StatefulWidget{
   const MainNavigationScreen({super.key});
@@ -37,6 +38,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
     CalendarScreen(),
     SleepRecordView(key: ValueKey('$_refreshCounter')),
     DailyView(),
+    CaffeineEntryScreen(),
     ScreenTimeView(),
     TipView(),
     LeaderboardView(),
@@ -69,6 +71,10 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.restaurant),
             label: 'Dailys'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.emoji_food_beverage),
+            label: 'Caffiene Test'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.remove_red_eye),

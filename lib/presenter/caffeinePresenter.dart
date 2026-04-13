@@ -15,7 +15,7 @@ class CaffeineEntryPresenter {
 
   Future<List<String>> fetchCaffeineEntries() async {
     final entries = await CaffeineEntry.fetchCaffeineEntries();
-    return entries.map((entry) => '${entry.caffeineAmount} mg on ${entry.date.toLocal()}').toList();
+    return entries?.whereType<CaffeineEntry>().map((entry) => '${entry.caffeineAmount} mg on ${entry.date!.toLocal()}').toList() ?? [];
   }
 
   Future<void> loadCaffeineEntries() async {

@@ -6,7 +6,7 @@ class DailyModel {
   int total_nap_time;
   Map<String, DateTime>? meals;
   List<double>? quality;
-  int caffeine_amount;
+  double caffeine_amount;
   DateTime? caffeine_last_consumed;
   double? stressLevel; 
   
@@ -40,14 +40,14 @@ class DailyModel {
         total_nap_time: data['total_nap_time'] ?? 0,
         meals: (data['meals'] as Map<String, dynamic>?)?.map((key,value) => MapEntry(key, (value as Timestamp).toDate())),
         quality: (data['quality'] as List<dynamic>?)?.map((e) => e as double).toList(),
-        caffeine_amount: data['caffeine_amount'] ?? 0,
+        caffeine_amount: data['caffeine_amount'] ?? 0.0,
         caffeine_last_consumed: (data['caffeine_last'] as Timestamp?)?.toDate(),
         stressLevel: data['stresslevel'] ?? 0.0
       );
     }).toList();
 }
 
-  static Future<void> addDaily(DateTime date, int total_nap_time, Map<String, DateTime> meals, double quality, int caffeine_amount, DateTime caffeine_last_consumed, double stresslevel) async {
+  static Future<void> addDaily(DateTime date, int total_nap_time, Map<String, DateTime> meals, double quality, double caffeine_amount, DateTime caffeine_last_consumed, double stresslevel) async {
     final userID = _auth.currentUser?.uid;
     if(userID == null) return;
 
@@ -74,7 +74,7 @@ class DailyModel {
       await doc.reference.delete();
     }
   }
-  static Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, double addedquality, int addedCaffiene, DateTime caffeine_last_consumed, double stresslevel) async {
+  static Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, double addedquality, double addedCaffiene, DateTime caffeine_last_consumed, double stresslevel) async {
     final userID = _auth.currentUser?.uid;
     if (userID == null ) return;
     
