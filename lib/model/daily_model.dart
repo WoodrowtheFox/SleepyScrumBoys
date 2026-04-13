@@ -5,9 +5,10 @@ class DailyModel {
   DateTime? date;
   int total_nap_time;
   Map<String, DateTime>? meals;
-  List<int>? quality;
-  int caffeine_amount;
+  List<double>? quality;
+  double caffeine_amount;
   DateTime? caffeine_last_consumed;
+  double? stressLevel; 
   
 
   DailyModel({
@@ -17,6 +18,7 @@ class DailyModel {
     required this.caffeine_amount,
     required this.caffeine_last_consumed,
     required this.meals,
+    required this.stressLevel,
   });
 
   static final _firestore = FirebaseFirestore.instance;
@@ -37,14 +39,15 @@ class DailyModel {
         date: (data['date'] as Timestamp?)?.toDate(),
         total_nap_time: data['total_nap_time'] ?? 0,
         meals: (data['meals'] as Map<String, dynamic>?)?.map((key,value) => MapEntry(key, (value as Timestamp).toDate())),
-        quality: (data['quality'] as List<dynamic>?)?.map((e) => e as int).toList(),
-        caffeine_amount: data['caffeine_amount'] ?? 0,
+        quality: (data['quality'] as List<dynamic>?)?.map((e) => e as double).toList(),
+        caffeine_amount: data['caffeine_amount'] ?? 0.0,
         caffeine_last_consumed: (data['caffeine_last'] as Timestamp?)?.toDate(),
+        stressLevel: data['stresslevel'] ?? 0.0
       );
     }).toList();
 }
 
-  static Future<void> addDaily(DateTime date, int total_nap_time, Map<String, DateTime> meals, int quality, int caffeine_amount, DateTime caffeine_last_consumed) async {
+  static Future<void> addDaily(DateTime date, int total_nap_time, Map<String, DateTime> meals, double quality, double caffeine_amount, DateTime caffeine_last_consumed, double stresslevel) async {
     final userID = _auth.currentUser?.uid;
     if(userID == null) return;
 
@@ -56,6 +59,7 @@ class DailyModel {
       'quality' : [quality],
       'caffeine_amount': caffeine_amount,
       'caffeine_last' : caffeine_last_consumed,
+      'stresslevel': stresslevel
     });
   }
 
@@ -70,7 +74,7 @@ class DailyModel {
       await doc.reference.delete();
     }
   }
-  static Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, int addedquality, int addedCaffiene, DateTime caffeine_last_consumed) async {
+  static Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, double addedquality, double addedCaffiene, DateTime caffeine_last_consumed, double stresslevel) async {
     final userID = _auth.currentUser?.uid;
     if (userID == null ) return;
     
@@ -90,6 +94,7 @@ class DailyModel {
       'quality' : FieldValue.arrayUnion([addedquality]),
       'caffeine_amount' : FieldValue.increment(addedCaffiene),
       'caffeine_last' : caffeine_last_consumed,
+      'stresslevel' : stresslevel
     });
   }
 }

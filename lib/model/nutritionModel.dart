@@ -8,7 +8,7 @@ class NutritionRecord {
   final bool wasHighFat; //whether the meal was high in fat or not
   final bool wasHighSugar; //whether the meal was high in sugar or not
   final bool wasHighProtein; //whether the meal was high in protein or not
-  final DateTime date; //Date and time of nutrition record
+  final DateTime? date; //Date and time of nutrition record
 
   //The user will record the satiety, nutrition quality, and sugar, protein, and fat contents
   //so that the calculator can consider more variables when giving a recommendation for the following
@@ -19,66 +19,54 @@ class NutritionRecord {
   NutritionRecord({required this.satietyScale, required this.qualityScale, 
   required this.date, required this.wasHighFat, required this.wasHighSugar, required this.wasHighProtein});
 
-  static final _db = FirebaseDatabase.instance.ref();
+  static final _firestore = FirebaseFirestore.instance;
   static final _auth = FirebaseAuth.instance;
 
-   factory NutritionRecord.fromMap(Map<String, dynamic> map){
-        return NutritionRecord(
-            satietyScale: map['satietyScale'],
-            qualityScale: map['qualityScale'],
-            date: (map['date'] as Timestamp).toDate(),
-            wasHighFat: map['wasHighFat'],
-            wasHighSugar: map['wasHighSugar'],
-            wasHighProtein: map['wasHighProtein']
-        );
-    }
-
   static Future<void> addNutritionRecord(NutritionRecord record) async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user != null) {
-      await FirebaseFirestore.instance.collection('users')
-      .doc(user.uid).collection('nutritionRecords').add(<String, dynamic>{});({
-        'satietyScale' : record.satietyScale,
-        'qualityScale' : record.qualityScale,
-        'date' : record.date,
-        'wasHighFat' : record.wasHighFat,
-        'wasHighSugar' : record.wasHighSugar,
-        'wasHighProtein' : record.wasHighProtein,
-      });
-    
-      final newRef = _db.child('nutritionRecords/${user.uid}').push();
-      await newRef.set({
+    final userID = _auth.currentUser?.uid;
+    if(userID == null) return;
+
+    await _firestore.collection('nutritionRecords').add({
+      'userID' : userID,
+      'date': record.date ?? DateTime.now(),
       'satietyScale': record.satietyScale,
       'qualityScale': record.qualityScale,
-      'date': record.date,
-      'wasHighFat': record.wasHighFat,
+      'wasHighFat' : record.wasHighFat,
       'wasHighSugar': record.wasHighSugar,
-      'wasHighProtein': record.wasHighProtein,
+      'wasHighProtein' : record.wasHighProtein,
     });
-    }
   }
 
   static Future<List<NutritionRecord>> fetchNutritionRecords() async {
-  final userID = _auth.currentUser?.uid;
-  if (userID == null) return [];
+  final userId = _auth.currentUser?.uid;
+    if (userId == null) return [];
 
-  final snapshot = await _db.child('nutritionRecords/$userID').get();
-  final List<NutritionRecord> nutritionRecords = [];
+    final snapshot = await _firestore
+      .collection('nutritionRecords')
+      .where('userID', isEqualTo: userId)
+      .get();
 
-  if (snapshot.exists) {
-    final data = Map<String, dynamic>.from(snapshot.value as Map);
-    data.forEach((key, value) {
-      nutritionRecords.add(NutritionRecord(
-        satietyScale: value['satietyScale'],
-        qualityScale: value['qualityScale'],
-        date: value['date'],
-        wasHighFat: value['wasHighFat'],
-        wasHighSugar: value['wasHighSugar'],
-        wasHighProtein: value['wasHighProtein']
-      ));
-    });
-  }
-  return nutritionRecords;
+    return snapshot.docs.map((doc) {
+      final data = doc.data();
+      return NutritionRecord(
+        date: (data['date'] as Timestamp?)?.toDate(),
+        satietyScale: data['satietyScale'] ?? 0.0,
+        qualityScale: data['qualityScale'] ?? 0.0,
+        wasHighFat: data['wasHighFat'] ?? false,
+        wasHighSugar: data['wasHighSugar'] ?? false,
+        wasHighProtein: data['wasHighProtein'] ?? false,
+      );
+    }).toList();
 }
+ static Future<void> deleteNutritionRecord(NutritionRecord record) async {
+    var result = await _firestore
+    .collection('nutritionRecords')
+    .where('date', isEqualTo: record.date)
+    .limit(1)
+    .get();
 
+    for (var doc in result.docs) {
+      await doc.reference.delete();
+    }
+  }
 }

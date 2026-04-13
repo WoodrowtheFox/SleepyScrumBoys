@@ -13,7 +13,7 @@ class TipPresenter {
 
     //For videos that should in all Users videos
     if(videos.isEmpty){
-      videos.add(TipModel(relax_ids: ['https://www.youtube.com/watch?v=t0kACis_dJE']));
+      videos.add(TipModel(relax_ids: ['https://www.youtube.com/watch?v=t0kACis_dJE', 'https://www.youtube.com/watch?v=aSbz27tynn8']));
     }
     _videos
     ..clear()

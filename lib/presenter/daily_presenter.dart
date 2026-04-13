@@ -13,8 +13,8 @@ class DailyPresenter {
       ..addAll(fetched);
   }
 
-  Future<void> addDaily(DateTime date, int total_nap_time, Map<String, DateTime> meals, int quality, int caffeine_amount, DateTime caffeine_last_consumed) async {
-    await DailyModel.addDaily(date, total_nap_time, meals, quality, caffeine_amount, caffeine_last_consumed);
+  Future<void> addDaily(DateTime date, int total_nap_time, Map<String, DateTime> meals, double quality, double caffeine_amount, DateTime caffeine_last_consumed, double stresslevel) async {
+    await DailyModel.addDaily(date, total_nap_time, meals, quality, caffeine_amount, caffeine_last_consumed, stresslevel);
     _dailys.add(DailyModel(
       date: date, 
       total_nap_time : total_nap_time, 
@@ -22,6 +22,7 @@ class DailyPresenter {
       quality : [quality], 
       caffeine_amount : caffeine_amount, 
       caffeine_last_consumed : caffeine_last_consumed,
+      stressLevel : stresslevel
     ));
   }
 
@@ -30,7 +31,7 @@ class DailyPresenter {
     dailys.remove(entry);
   }
 
-  Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, int addedquality, int addedCaffiene, DateTime caffeine_last_consumed) async {
-    await DailyModel.updateDaily(date, addtonap, mealname, mealtime, addedquality, addedCaffiene, caffeine_last_consumed);
+  Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, double addedquality, double addedCaffiene, DateTime caffeine_last_consumed, double stresslevel) async {
+    await DailyModel.updateDaily(date, addtonap, mealname, mealtime, addedquality, addedCaffiene, caffeine_last_consumed, stresslevel);
   }
 }

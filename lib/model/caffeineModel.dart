@@ -2,61 +2,62 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_database/firebase_database.dart';
 
-class CaffeineRecord {
+class CaffeineEntry {
   final double caffeineAmount; //mg of caffeine to be inputted
-  final DateTime date; //Date and time of caffeine intake
+  final DateTime? date; //Date and time of caffeine intake
 
 //User will input caffeine intake mainly to be aware of it (will be displayed in widget), but
 //app my recommend less caffeine for a given day if the previous day had a high caffeine
 //intake and a poor sleep quality. Thus, will be included in calculation.
 
-  CaffeineRecord({required this.caffeineAmount, required this.date}); 
+  CaffeineEntry({required this.caffeineAmount, required this.date}); 
 
-  static final _db = FirebaseDatabase.instance.ref();
+  static final _firestore = FirebaseFirestore.instance;
   static final _auth = FirebaseAuth.instance;
 
-   factory CaffeineRecord.fromMap(Map<String, dynamic> map){
-        return CaffeineRecord(
-            caffeineAmount: map['caffeineAmount'],
-            date: (map['date'] as Timestamp).toDate(),
-        );
-    }
-
-  static Future<void> addCaffeineRecord(CaffeineRecord record) async {
+  static Future<void> addCaffeineEntry(CaffeineEntry entry) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user != null) {
-      await FirebaseFirestore.instance.collection('users')
-      .doc(user.uid).collection('caffeineRecords').add(<String, dynamic>{});({
-        'caffeineAmount' : record.caffeineAmount,
-        'date' : record.date,
-
+      await FirebaseFirestore.instance.collection('caffeineEntries').add({
+        'caffeineAmount' : entry.caffeineAmount,
+        'date' : entry.date,
+        'userID' : user.uid,
       });
-
-      final newRef = _db.child('caffeineRecords/${user.uid}').push();
-      await newRef.set({
-      'caffeineAmount': record.caffeineAmount,
-      'date': record.date,
-    });
     }
   }
 
-  static Future<List<CaffeineRecord>> fetchCaffeineRecords() async {
-  final userID = _auth.currentUser?.uid;
-  if (userID == null) return [];
-
-  final snapshot = await _db.child('caffeineRecords/$userID').get();
-  final List<CaffeineRecord> caffeineRecords = [];
-
-  if (snapshot.exists) {
-    final data = Map<String, dynamic>.from(snapshot.value as Map);
-    data.forEach((key, value) {
-      caffeineRecords.add(CaffeineRecord(
-        caffeineAmount: value['caffeineAmount'],
-        date: value['date'],
-      ));
-    });
+  static Future<void> removeCaffeineEntry(String entry) async {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+    
+    final amount = double.tryParse(entry.split(' mg on ')[0]);
+    var result = await _firestore
+        .collection('caffeineEntries')
+        .where('userID', isEqualTo: user.uid)
+        .where('caffeineAmount', isEqualTo: amount)
+        .limit(1)
+        .get();
+    for (var doc in result.docs) {
+      await doc.reference.delete();
+    }
   }
-  return caffeineRecords;
 }
 
+  static Future<List<CaffeineEntry>> fetchCaffeineEntries() async {
+  final userId = _auth.currentUser?.uid;
+    if (userId == null) return [];
+
+    final snapshot = await _firestore
+      .collection('caffeineEntries')
+      .where('userID', isEqualTo: userId)
+      .get();
+
+    return snapshot.docs.map((doc) {
+      final data = doc.data();
+      return CaffeineEntry(
+        date: (data['date'] as Timestamp?)?.toDate(),
+        caffeineAmount: data['caffeineAmount'] ?? 0.0
+      );
+    }).toList();
+}
 }

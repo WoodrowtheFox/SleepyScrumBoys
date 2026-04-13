@@ -4,11 +4,11 @@ import 'package:flutter_application_1/view/badge_view.dart';
 import 'profile_screen.dart';
 import '../home_screen.dart';
 import 'sleepRecord_view.dart';
-import 'stressEntryview.dart';
 import 'daily_view.dart';
 import 'screen_time_view.dart';
 import 'sleep_tip_view.dart';
 import 'leaderboard_view.dart';
+import 'caffeineView.dart';
 
 class MainNavigationScreen extends StatefulWidget{
   const MainNavigationScreen({super.key});
@@ -37,8 +37,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
     HomeScreen(),
     CalendarScreen(),
     SleepRecordView(key: ValueKey('$_refreshCounter')),
-    StressEntryView(),
     DailyView(),
+    CaffeineEntryScreen(),
     ScreenTimeView(),
     TipView(),
     LeaderboardView(),
@@ -69,12 +69,12 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
             label: 'Sleep Records'
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.list),
-            label: 'Sleep Diary'
-          ),
-          BottomNavigationBarItem(
             icon: Icon(Icons.restaurant),
             label: 'Dailys'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.emoji_food_beverage),
+            label: 'Caffiene Test'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.remove_red_eye),
