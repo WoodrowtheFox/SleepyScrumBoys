@@ -25,7 +25,7 @@ class SleepApp extends StatelessWidget{
         secondary: Colors.lightBlue[100],
         onPrimary: Colors.black,
         onSecondary: Color(0xff555555)
-       )
+       ),
       ),
       home: const SplashScreen(),
     );
