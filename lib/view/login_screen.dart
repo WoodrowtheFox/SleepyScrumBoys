@@ -105,9 +105,11 @@ class _LoginScreenState extends State<LoginScreen>{
               decoration: const InputDecoration(labelText: 'Password'),
             ),
             const SizedBox(height: 20),
-            ElevatedButton.icon(onPressed: _handleLogin, icon: const Icon(Icons.upload), label: const Text('Login'), style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white
+            ElevatedButton.icon(onPressed: _handleLogin, icon: const Icon(Icons.upload), label: const Text('Login with Email and Password'), style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(50),
               ),),
+            const SizedBox(height: 20),
             ElevatedButton.icon(
               onPressed: () async {
                 await signInWithGoogle();
@@ -116,24 +118,36 @@ class _LoginScreenState extends State<LoginScreen>{
               icon: const Icon(Icons.android_rounded),
               label: const Text('Sign in with Google'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white
+                backgroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(50),
               ),
               ),
-            TextButton(
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
               onPressed: (){
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const SignupScreen()),
                   );
-              },
-              child: const Text('Dont have an Account? Sign Up'),
-              ),
-            TextButton(
+              }, 
+              icon: const Icon(Icons.person), 
+              label: const Text('Dont have an Account? Sign Up'), 
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(50),
+              ),),
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
               onPressed: () async {
                 await FirebaseAuth.instance.sendPasswordResetEmail(email: _emailcontroller.text.trim());
-              },
-              child: const Text('Forgot Password? Send a Password Reset Email'),
-        ),],
+              }, 
+              icon: const Icon(Icons.question_mark), 
+              label: const Text('Forgot Password? Send a Password Reset Email'), 
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(50),
+              ),),
+          ],
         ),
       ),
     );

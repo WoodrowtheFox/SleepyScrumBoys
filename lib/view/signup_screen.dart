@@ -46,7 +46,7 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Sign Up'),
+        title: const Text('Sleep Sign Up'),
         automaticallyImplyLeading: false
     ),
     body: Padding(
@@ -70,18 +70,28 @@ class _SignupScreenState extends State<SignupScreen> {
             decoration: const InputDecoration(labelText: 'Confirm your Password'),
           ),
           const SizedBox(height: 20),
-          ElevatedButton(
-            onPressed: _handleSignup, 
-            child: const Text('Sign Up')
-          ),
-          TextButton(onPressed: (){
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const LoginScreen()),
+          ElevatedButton.icon(
+              onPressed: () {_handleSignup();},
+              icon: const Icon(Icons.arrow_circle_down), 
+              label: const Text('Sign Up with Email and Password'), 
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(50),
+              ),),
+          const SizedBox(height: 20),
+          ElevatedButton.icon(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
             );
-          }, 
-          child: const Text('Already have a Sleep Account? Log in')
-          ),
+              },
+              icon: const Icon(Icons.arrow_back), 
+              label: const Text('Already have a Sleep Account? Log in'), 
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(50),
+              ),),
         ],  
       ),
       ),

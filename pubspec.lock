@@ -520,6 +520,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.8"
+  scroll_wheel_selector:
+    dependency: "direct main"
+    description:
+      name: scroll_wheel_selector
+      sha256: b817f69c11f0d3f8ab4c61a1b0e161e6c20614ea78c7c3a60f3ac189dc88fd38
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.4"
   sky_engine:
     dependency: transitive
     description: flutter

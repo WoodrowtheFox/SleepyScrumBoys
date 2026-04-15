@@ -11,7 +11,6 @@ class ProfilePresenter {
     _profile
     ..clear()
     ..addAll(profile);
-
   }
 
   //THIS SHOULD ONLY BE USED IF A USER IS NEW
@@ -20,36 +19,33 @@ class ProfilePresenter {
     _profile.add(ProfileModel(name: name, age: age, weight: weight, height: height));
   }
 
-  Future<void> updateProfile(String name, String age, String weight, String height) async{
-    await ProfileModel.updateuserdata(name, age, weight, height);
+  Future<void> updatename(String name) async{
+    await ProfileModel.updatename(name);
     _profile[0].name = name;
+  }
+
+  Future<void> updateage(String age) async{
+    await ProfileModel.updateage(age);
     _profile[0].age = age;
+  }
+
+  Future<void> updateweight(String weight) async{
+    await ProfileModel.updateweight(weight);
     _profile[0].weight = weight;
+  }
+
+  Future<void> updateheight(String height) async{
+    await ProfileModel.updateheight(height);
     _profile[0].height = height;
+  }
+
+  Future<void> updategender(String gender) async{
+    await ProfileModel.updategender(gender);
+    _profile[0].gender = gender;
   }
 
   Future<void> updateimage(String url) async {
       ProfileModel.updateimageurl(url);
     _profile[0].url = url;
   }
-
-  String getname(){
-    if(_profile.isEmpty){return ' ';}
-    else{return _profile[0].name;}}
-
-  String getage(){
-    if(_profile.isEmpty){return ' ';}
-    else{return _profile[0].age;}}
-
-  String getweight(){
-    if(_profile.isEmpty){return ' ';}
-    else{return _profile[0].weight;}}
-
-  String getheight(){
-    if(_profile.isEmpty){return ' ';}
-    else{return _profile[0].height;}}
-  
-  String geturl(){
-    if(_profile.isEmpty){return ' ';}
-    else{return _profile[0].url;}}
 }

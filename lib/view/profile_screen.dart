@@ -26,20 +26,25 @@ class ProfileScreen extends StatefulWidget{
 }
 
 class _ProfileScreenState extends State<ProfileScreen>{
+
   final name = TextEditingController();
-  final age = TextEditingController();
-  final height = TextEditingController();
-  final weight = TextEditingController();
   final url_cont = TextEditingController();
 
   bool _isLoading = true;
 
+  List<String> gender_options = ['Male', 'Female', 'Non-binary', 'Other'];
+  List<int> numbers = List.generate(99, (index) => index + 1);
+  List<int> weight = List.generate(500, (index) => index + 1);
+
+  int temp = 0;
   String name_var = '';
   String age_var = '';
   String weight_var = '';
   String height_var = '';
-
+  String gender = '';
   String url = '';
+
+
   double level_var = 0;
   double rank_var = 0;
   double points_to_next = 0;
@@ -57,22 +62,19 @@ class _ProfileScreenState extends State<ProfileScreen>{
     } finally {
       if (mounted) {
         setState(() {
-          url = _profilePresenter.geturl();
+          url = _profilePresenter.profile[0].url;
           _isLoading = false;
-          name_var = _profilePresenter.getname();
-          age_var = _profilePresenter.getage();
-          weight_var = _profilePresenter.getweight();
-          height_var = _profilePresenter.getheight();
+          name_var = _profilePresenter.profile[0].name;
+          age_var = _profilePresenter.profile[0].age;
+          weight_var = _profilePresenter.profile[0].weight;
+          height_var = _profilePresenter.profile[0].height;
+          gender = _profilePresenter.profile[0].gender;
           if(_levelPresenter.level.isNotEmpty){
             level_var = _levelPresenter.level[0].level ?? 0.0;
             rank_var = _levelPresenter.level[0].rank;
             points_to_next = level_var - (rank_var * 1000);
           }
-
           name.text = name_var;
-          age.text = age_var;
-          weight.text = weight_var;
-          height.text = height_var;
         });
       }
     }
@@ -99,28 +101,29 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   void updateage(){
-    age.clear();
     showDialog(
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text('Change Age?'),
-            content: TextField(
-              controller: age,
-              decoration: const InputDecoration(
-                labelText: 'What is your age?',
-              ),
-            ),
+            title: Text('Change age?'),
+            content: SizedBox(
+              width: 75,
+              height: 200,
+              child: ListWheelScrollView(
+              itemExtent: 50,
+              onSelectedItemChanged: (value) {
+                temp = value;
+              }, 
+              children: List.generate(99, (index) => Center(child: Text('$index')))
+            )),
             actions: [
               TextButton(
                 onPressed: () async {
-                  await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
+                  age_var = numbers[temp].toString();
+                  await _profilePresenter.updateage(age_var);
                   Navigator.of(context).pop();
                   setState(() {
-                    name_var = _profilePresenter.getname();
-                    age_var = _profilePresenter.getage();
-                    weight_var = _profilePresenter.getweight();
-                    height_var = _profilePresenter.getheight();
+                    age_var = temp.toString();
                   });
                 },
                 child: Text('Update'),
@@ -153,13 +156,10 @@ class _ProfileScreenState extends State<ProfileScreen>{
             actions: [
               TextButton(
                 onPressed: () async {
-                  await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
+                  await _profilePresenter.updatename(name.text.trim());
                   Navigator.of(context).pop();
                   setState(() {
-                    name_var = _profilePresenter.getname();
-                    age_var = _profilePresenter.getage();
-                    weight_var = _profilePresenter.getweight();
-                    height_var = _profilePresenter.getheight();
+                    name_var = name.text.trim();
                   });
                 },
                 child: Text('Update'),
@@ -177,28 +177,29 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   void updateweight(){
-    weight.clear();
     showDialog(
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text('Change Weight?'),
-            content: TextField(
-              controller: weight,
-              decoration: const InputDecoration(
-                labelText: 'What is your weight?',
-              ),
-            ),
+            title: Text('Whats your weight in lbs?'),
+            content: SizedBox(
+              width: 75,
+              height: 200,
+              child: ListWheelScrollView(
+              itemExtent: 50,
+              onSelectedItemChanged: (value) {
+                temp = value;
+              }, 
+              children: List.generate(500, (index) => Center(child: Text('$index')))
+            )),
             actions: [
               TextButton(
                 onPressed: () async {
-                  await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
+                  weight_var = weight[temp].toString();
+                  await _profilePresenter.updateweight(weight_var);
                   Navigator.of(context).pop();
                   setState(() {
-                    name_var = _profilePresenter.getname();
-                    age_var = _profilePresenter.getage();
-                    weight_var = _profilePresenter.getweight();
-                    height_var = _profilePresenter.getheight();
+                    weight_var = temp.toString();
                   });
                 },
                 child: Text('Update'),
@@ -216,28 +217,71 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   void updateheight(){
-    height.clear();
     showDialog(
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
-            title: Text('Change Height?'),
-            content: TextField(
-              controller: height,
-              decoration: const InputDecoration(
-                labelText: 'What is your height?',
-              ),
-            ),
+            title: Text('What is your height in inches?'),
+            content: SizedBox(
+              width: 75,
+              height: 200,
+              child: ListWheelScrollView(
+              itemExtent: 50,
+              onSelectedItemChanged: (value) {
+                temp = value;
+              }, 
+              children: List.generate(99, (index) => Center(child: Text('$index')))
+            )),
             actions: [
               TextButton(
                 onPressed: () async {
-                  await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
+                  height_var = numbers[temp].toString();
+                  await _profilePresenter.updateheight(height_var);
                   Navigator.of(context).pop();
                   setState(() {
-                    name_var = _profilePresenter.getname();
-                    age_var = _profilePresenter.getage();
-                    weight_var = _profilePresenter.getweight();
-                    height_var = _profilePresenter.getheight();
+                    height_var = temp.toString();
+                  });
+                },
+                child: Text('Update'),
+              ),
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );
+        }      
+      );
+  }
+
+  void updategender(){
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Change gender?'),
+            content: 
+            SizedBox(
+              width: 75,
+              height: 200,
+              child: ListWheelScrollView(
+              itemExtent: 50,
+              onSelectedItemChanged: (value) {
+                temp = value;
+              }, 
+              children: 
+              [Center(child: Text('Male')), Center(child: Text('Female')), Center(child: Text('Non-binary')), Center(child: Text('Other'))]
+            ),),
+            actions: [
+              TextButton(
+                onPressed: () async {
+                  gender = gender_options[temp];
+                  await _profilePresenter.updategender(gender);
+                  Navigator.of(context).pop();
+                  setState(() {
+                    gender = gender_options[temp];
                   });
                 },
                 child: Text('Update'),
@@ -383,6 +427,17 @@ class _ProfileScreenState extends State<ProfileScreen>{
             onPressed: () => updateheight(),
             icon: const Icon(Icons.insert_chart),
             label: Text('Height: $height_var'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          const SizedBox(height: 15),
+          ElevatedButton.icon(
+            onPressed: () => updategender(),
+            icon: const Icon(Icons.person),
+            label: Text('Gender: $gender'),
             style: ElevatedButton.styleFrom(
               minimumSize: const Size.fromHeight(50),
               foregroundColor: Colors.black,
