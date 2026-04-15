@@ -3,6 +3,7 @@ import '../presenter/auth_presenter.dart';
 import 'main_navigation.dart';
 import 'signup_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 
 class LoginScreen extends StatefulWidget{
@@ -13,6 +14,10 @@ class LoginScreen extends StatefulWidget{
 }
 
 class _LoginScreenState extends State<LoginScreen>{
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+  scopes: ['email'],
+  );
+
   final _emailcontroller = TextEditingController();
   final _passwordcontroller = TextEditingController();
   final _presenter = AuthPresenter();
@@ -35,6 +40,27 @@ class _LoginScreenState extends State<LoginScreen>{
     }
   }
 
+  Future<UserCredential?> signInWithGoogle() async {
+  try {
+    final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+    if (googleUser == null) return null; // user cancelled
+
+    final GoogleSignInAuthentication googleAuth =
+        await googleUser.authentication;
+
+    final OAuthCredential credential = GoogleAuthProvider.credential(
+      accessToken: googleAuth.accessToken,
+      idToken: googleAuth.idToken,
+    );
+
+    final UserCredential userCredential =
+        await FirebaseAuth.instance.signInWithCredential(credential);
+    
+    return userCredential;
+
+  } catch (e) {}
+}
+
   @override
   Widget build(BuildContext context){
     return Scaffold(
@@ -52,12 +78,16 @@ class _LoginScreenState extends State<LoginScreen>{
               controller: _emailcontroller,
               decoration: const InputDecoration(labelText: 'Enter Email'),
             ),
+
             TextField(
               controller: _passwordcontroller,
               decoration: const InputDecoration(labelText: 'Password'),
             ),
             const SizedBox(height: 20),
             ElevatedButton(onPressed: _handleLogin, child: const Text('Login')),
+            ElevatedButton(
+              onPressed: () async {await signInWithGoogle;}, 
+              child: const Text('Sign in with Google')),
             TextButton(
               onPressed: (){
                 Navigator.push(
