@@ -1,7 +1,6 @@
 import 'dart:ffi';
 import '../model/info_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../view/sleepRecord_view.dart';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
 import '../model/sleep_calculator.dart';
