@@ -26,6 +26,17 @@ class SleepApp extends StatelessWidget{
         onPrimary: Colors.black,
         onSecondary: Color(0xff555555)
        ),
+       timePickerTheme: TimePickerThemeData(
+        dayPeriodColor: Colors.lightBlue[100],
+        hourMinuteColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return Colors.lightBlue;
+          } else {
+            return ThemeData.dark().colorScheme.surface;
+          }
+        }), 
+        entryModeIconColor: Colors.lightBlue
+       ),
       ),
       home: const SplashScreen(),
     );
