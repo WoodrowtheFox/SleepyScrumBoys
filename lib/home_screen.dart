@@ -29,6 +29,10 @@ class MainScreen extends State<HomeScreen>{
   final InfoModel model = InfoModel();
   final NotificationPresenter notificationPresenter = NotificationPresenter();
 
+  String _getPMTime (int time) {
+    return ["12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"][time % 12];
+  }
+
   // State variables for chart metric and time frame selection:
   ChartMetric _selectedMetric = ChartMetric.quality;
   TimeFrame _selectedTimeFrame = TimeFrame.week;
@@ -143,9 +147,9 @@ class MainScreen extends State<HomeScreen>{
                 return FlSpot(e.key.toDouble(), _getYValue(e.value));
               }).toList(),
               isCurved: true,
-              color: Colors.purple,
+              color: Theme.of(context).colorScheme.primary,
               barWidth: 4,
-              belowBarData: BarAreaData(show: true, color: Colors.purple.withAlpha((0.2 * 255).round())),
+              belowBarData: BarAreaData(show: true, color: Theme.of(context).colorScheme.primary.withAlpha((0.2 * 255).round())),
             ),
           ],
         ),
@@ -162,12 +166,14 @@ class MainScreen extends State<HomeScreen>{
           children: [
             ChoiceChip(
               label: const Text("Quality"),
+              selectedColor: Theme.of(context).colorScheme.secondary,
               selected: _selectedMetric == ChartMetric.quality,
               onSelected: (s) => setState(() => _selectedMetric = ChartMetric.quality),
             ),
             const SizedBox(width: 10),
             ChoiceChip(
               label: const Text("Wake Time"),
+              selectedColor: Theme.of(context).colorScheme.secondary,
               selected: _selectedMetric == ChartMetric.wakeupTime,
               onSelected: (s) => setState(() => _selectedMetric = ChartMetric.wakeupTime),
             ),
@@ -402,7 +408,7 @@ class MainScreen extends State<HomeScreen>{
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('Bedtime:',
+        title: Text('Bedtime: ' + _getPMTime(calc.optimalSleepTime().hour) + ":" + calc.optimalSleepTime().minute.toString().padLeft(2, '0') + "PM",
           style: TextStyle(
           fontSize: 30.0, 
           fontWeight: FontWeight.bold,)
@@ -421,10 +427,8 @@ class MainScreen extends State<HomeScreen>{
           _buildControls(),
           const SizedBox(height: 20),
           _buildSleepChart(),
-          const Divider(color: Colors.black, indent: 12, endIndent: 12,),
-
-          SizedBox(height: 50),
-          Divider(color: Colors.black, indent: 12, endIndent: 12,),
+          const SizedBox(height: 20),
+          Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
           SizedBox(height: 20),
           ElevatedButton.icon(
             onPressed: () => _AddSleepRecord(),

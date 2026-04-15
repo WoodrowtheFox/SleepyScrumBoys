@@ -19,6 +19,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   TimeOfDay waketime = TimeOfDay.now();
 
+  String _getWeekDayName (int day) {
+    return ["M","T","W","T","F","S","S"] [day];
+  }
+
+  String _getMonthName (int month) {
+    return ["January","February","March","April","May",'June',"July","August","September","October","November","December"] [month];
+  }
   @override
   void initState() {
     super.initState();
@@ -48,8 +55,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
       _controller.add(
         CalendarEventData(
           title: "Record",
-          description: "Bedtime: Placeholder\nWakeup Time: ${wakeupTime.hour}:${wakeupTime.minute}\nSleep Quality: ${sleepQuality}\nDream Status: ${hadDream}\nNightmare Status: ${wasNightmare}\nDream Description: ${dreamDescription}\nWakeup Feeling: ${wakeupFeeling}",
-          date: wakeupTime,
+          description:
+              "Bedtime: Placeholder\nWakeup Time: ${wakeupTime.hour}:${wakeupTime.minute}\n"
+              "Sleep Quality: $sleepQuality\nDream Status: $hadDream\n"
+              "Nightmare Status: $wasNightmare\nDream Description: $dreamDescription\n"
+              "Wakeup Feeling: $wakeupFeeling",
+          date: DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day),
           startTime: wakeupTime,
           endTime: wakeupTime.add(const Duration(hours: 1)),
           color: Theme.of(context).colorScheme.primary,
@@ -194,9 +205,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     )
                   : TextStyle(color: Theme.of(context).colorScheme.onSecondary),
               ),
-              // ADD THIS: render each event as a small colored label
               ...events.map(
-                (event) => Container(
+                 (event) => GestureDetector(
+                  onTap: () {
+                    _showEventDetails(context, event);
+                  },
+                  child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
                   padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                   decoration: BoxDecoration(
@@ -210,7 +224,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       fontSize: 10,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 1,
+                  maxLines: 1,
+                    ),
                   ),
                 ),
               ),
@@ -218,20 +233,30 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ),
         );
       },
+          weekDayBuilder: (int day) {
+            return Container(
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surface,
+                border: Border.all(color: Theme.of(context).colorScheme.onSecondary)
+              ),
+              child: Text(
+                _getWeekDayName(day),
+                style: TextStyle(color: Colors.grey)
+              ),
+            );
+          },
+          headerStringBuilder: (DateTime date, {DateTime? secondaryDate}) {
+            return "${_getMonthName(date.month - 1)} - ${date.year}";
+          },
           onCellTap: (List<CalendarEventData> events, DateTime date) {
             _showDayEvents(context, events, date);
-          },
-          onEventTap: (CalendarEventData event, DateTime date) {
-            _showEventDetails(context, event);
           },
           onDateLongPress: (DateTime date) {
             _AddSleepRecord();
           },
         ),
         monthViewThemeSettings: MonthViewThemeSettings(
-          weekDayBorderColor: Theme.of(context).colorScheme.onSecondary,
-          weekDayBackgroundColor: Theme.of(context).colorScheme.secondary, 
-          weekDayTextStyle: TextStyle(color: Theme.of(context).colorScheme.onPrimary),
           headerStyle: HeaderStyle(
             headerTextStyle: TextStyle(color: Theme.of(context).textTheme.bodyMedium?.color, fontWeight: FontWeight.bold),
             decoration: BoxDecoration(
@@ -271,9 +296,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
               const Text("No records or diaries for this day.")
             else
               ...events.map(
-                (e) => ListTile(
-                  leading: CircleAvatar(backgroundColor: e.color),
-                  title: Text(e.title),
+                (e) => GestureDetector(
+                  onTap: () {
+                   _showEventDetails(context, e);
+                  },
+                  child: ListTile(
+                    leading: CircleAvatar(backgroundColor: e.color),
+                    title: Text(e.title),
+                  ), 
                 ),
               ),
           ],
