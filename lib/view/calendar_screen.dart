@@ -252,9 +252,6 @@ class _CalendarScreenState extends State<CalendarScreen> {
           onCellTap: (List<CalendarEventData> events, DateTime date) {
             _showDayEvents(context, events, date);
           },
-          onEventTap: (CalendarEventData event, DateTime date) {
-            _showEventDetails(context, event);
-          },
           onDateLongPress: (DateTime date) {
             _AddSleepRecord();
           },
@@ -298,9 +295,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
               const Text("No records or diaries for this day.")
             else
               ...events.map(
-                (e) => ListTile(
-                  leading: CircleAvatar(backgroundColor: e.color),
-                  title: Text(e.title),
+                (e) => GestureDetector(
+                  onTap: () {
+                   _showEventDetails(context, e);
+                  },
+                  child: ListTile(
+                    leading: CircleAvatar(backgroundColor: e.color),
+                    title: Text(e.title),
+                  ), 
                 ),
               ),
           ],
