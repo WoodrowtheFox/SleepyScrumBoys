@@ -14,6 +14,10 @@ class _CaffeineEntryScreenState extends State<CaffeineEntryScreen> {
   List<String> caffeineEntries = [];
 
   @override
+  void dispose() {
+    super.dispose();
+  }
+  @override
   void initState() {
     super.initState();
     _loadCaffeineEntries();
@@ -22,10 +26,11 @@ class _CaffeineEntryScreenState extends State<CaffeineEntryScreen> {
   Future<void> _loadCaffeineEntries() async {
     setState(() => isLoading = true);
     final fetchedEntries = await caffeinePresenter.fetchCaffeineEntries();
+    if(mounted){
     setState(() {
       caffeineEntries = fetchedEntries;
       isLoading = false;
-    });
+    });}
   }
 
   Future<void> _addCaffeineEntry(double caffeineAmount) async {
@@ -136,6 +141,7 @@ void _showRemoveCaffeineEntryDialog(String entry) {
               },
             ),)]),
           floatingActionButton: FloatingActionButton(
+          heroTag: 'caffiene-tag',
           onPressed: _showAddCaffeineEntryDialog,
           child: const Icon(Icons.add),
             ),

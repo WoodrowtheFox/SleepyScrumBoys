@@ -24,20 +24,29 @@ class _LoginScreenState extends State<LoginScreen>{
 
   String? _errorMessage;
 
+  @override
+  void dispose() {
+    _emailcontroller.dispose();
+    _passwordcontroller.dispose();
+    super.dispose();
+  }
+
   void _handleLogin() async {
     final error = await _presenter.login(
       _emailcontroller.text.trim(),
       _passwordcontroller.text.trim(),
     );
+    if (!mounted) return;
 
     if(error != null) {
       setState(() => _errorMessage = error);
     } else {
+      if (mounted) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const MainNavigationScreen()), 
         );
-    }
+    }}
   }
 
   Future<UserCredential?> signInWithGoogle() async {
@@ -55,6 +64,13 @@ class _LoginScreenState extends State<LoginScreen>{
 
     final UserCredential userCredential =
         await FirebaseAuth.instance.signInWithCredential(credential);
+    
+    if (mounted) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const MainNavigationScreen()),
+      );
+    }
     
     return userCredential;
 
@@ -84,10 +100,16 @@ class _LoginScreenState extends State<LoginScreen>{
               decoration: const InputDecoration(labelText: 'Password'),
             ),
             const SizedBox(height: 20),
-            ElevatedButton(onPressed: _handleLogin, child: const Text('Login')),
+            ElevatedButton(onPressed: _handleLogin, child: const Text('Login'), style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white
+              ),),
             ElevatedButton(
-              onPressed: () async {await signInWithGoogle;}, 
-              child: const Text('Sign in with Google')),
+              onPressed: () async {await signInWithGoogle();}, 
+              child: const Text('Sign in with Google'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white
+              ),
+              ),
             TextButton(
               onPressed: (){
                 Navigator.push(
