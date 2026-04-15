@@ -29,6 +29,10 @@ class MainScreen extends State<HomeScreen>{
   final InfoModel model = InfoModel();
   final NotificationPresenter notificationPresenter = NotificationPresenter();
 
+  String _getPMTime (int time) {
+    return ["12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"][time % 12];
+  }
+
   // State variables for chart metric and time frame selection:
   ChartMetric _selectedMetric = ChartMetric.quality;
   TimeFrame _selectedTimeFrame = TimeFrame.week;
@@ -404,7 +408,7 @@ class MainScreen extends State<HomeScreen>{
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('Bedtime:',
+        title: Text('Bedtime: ' + _getPMTime(calc.optimalSleepTime().hour) + ":" + calc.optimalSleepTime().minute.toString().padLeft(2, '0') + "PM",
           style: TextStyle(
           fontSize: 30.0, 
           fontWeight: FontWeight.bold,)
