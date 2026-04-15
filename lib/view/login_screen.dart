@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import '../presenter/auth_presenter.dart';
 import 'main_navigation.dart';
 import 'signup_screen.dart';
+import 'package:flutter_application_1/presenter/level_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import '../presenter/profile_presenter.dart';
 
 
 class LoginScreen extends StatefulWidget{
@@ -14,6 +16,9 @@ class LoginScreen extends StatefulWidget{
 }
 
 class _LoginScreenState extends State<LoginScreen>{
+  final _levelpresenter = LevelPresenter();
+  final _profilepresenter = ProfilePresenter();
+
   final GoogleSignIn _googleSignIn = GoogleSignIn(
   scopes: ['email'],
   );
@@ -100,12 +105,16 @@ class _LoginScreenState extends State<LoginScreen>{
               decoration: const InputDecoration(labelText: 'Password'),
             ),
             const SizedBox(height: 20),
-            ElevatedButton(onPressed: _handleLogin, child: const Text('Login'), style: ElevatedButton.styleFrom(
+            ElevatedButton.icon(onPressed: _handleLogin, icon: const Icon(Icons.upload), label: const Text('Login'), style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white
               ),),
-            ElevatedButton(
-              onPressed: () async {await signInWithGoogle();}, 
-              child: const Text('Sign in with Google'),
+            ElevatedButton.icon(
+              onPressed: () async {
+                await signInWithGoogle();
+                await _profilepresenter.addProfile(' ', ' ', ' ', ' ');
+                await _levelpresenter.initlevel();}, 
+              icon: const Icon(Icons.android_rounded),
+              label: const Text('Sign in with Google'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white
               ),

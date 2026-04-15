@@ -36,14 +36,20 @@ class LevelModel {
   }
 
   static Future<void> initlevel() async {
-      final userID = _auth.currentUser?.uid;
+    final userID = _auth.currentUser?.uid;
     if(userID == null) return;
 
+    final snapshot = await _firestore
+      .collection('level')
+      .where('userID', isEqualTo: userID)
+      .get();
+    
+    if(snapshot.docs.isEmpty){
     await _firestore.collection('level').add({
       'userID' : userID,
       'curr_level': 0.0,
       'rank' : 0.0
-  });
+  });}
   }
 
   Future<void> updatelevel(double points) async {

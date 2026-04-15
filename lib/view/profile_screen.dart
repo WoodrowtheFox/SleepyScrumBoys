@@ -30,7 +30,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
   final height = TextEditingController();
   final weight = TextEditingController();
 
-  bool _isLoading = false;
+  bool _isLoading = true;
 
   String name_var = '';
   String age_var = '';
@@ -73,13 +73,184 @@ class _ProfileScreenState extends State<ProfileScreen>{
     }
   }
 
+  void showlevel(){
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Points to Next Level'),
+            content: Text('$points_to_next'),
+            actions: [
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );
+        }      
+      );
+  }
+
+  void updateage(){
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Change Age?'),
+            content: TextField(
+              controller: age,
+              decoration: const InputDecoration(
+                labelText: 'What is your age?',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () async {
+                  await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
+                  Navigator.of(context).pop();
+                  setState(() {
+                    name_var = _profilePresenter.getname();
+                    age_var = _profilePresenter.getage();
+                    weight_var = _profilePresenter.getweight();
+                    height_var = _profilePresenter.getheight();
+                  });
+                },
+                child: Text('Update'),
+              ),
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );
+        }      
+      );
+  }
+
+  void updatename(){
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Change name?'),
+            content: TextField(
+              controller: name,
+              decoration: const InputDecoration(
+                labelText: 'What is your name?',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () async {
+                  await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
+                  Navigator.of(context).pop();
+                  setState(() {
+                    name_var = _profilePresenter.getname();
+                    age_var = _profilePresenter.getage();
+                    weight_var = _profilePresenter.getweight();
+                    height_var = _profilePresenter.getheight();
+                  });
+                },
+                child: Text('Update'),
+              ),
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );
+        }      
+      );
+  }
+
+  void updateweight(){
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Change Weight?'),
+            content: TextField(
+              controller: weight,
+              decoration: const InputDecoration(
+                labelText: 'What is your weight?',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () async {
+                  await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
+                  Navigator.of(context).pop();
+                  setState(() {
+                    name_var = _profilePresenter.getname();
+                    age_var = _profilePresenter.getage();
+                    weight_var = _profilePresenter.getweight();
+                    height_var = _profilePresenter.getheight();
+                  });
+                },
+                child: Text('Update'),
+              ),
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );
+        }      
+      );
+  }
+
+  void updateheight(){
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Change Height?'),
+            content: TextField(
+              controller: height,
+              decoration: const InputDecoration(
+                labelText: 'What is your height?',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () async {
+                  await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
+                  Navigator.of(context).pop();
+                  setState(() {
+                    name_var = _profilePresenter.getname();
+                    age_var = _profilePresenter.getage();
+                    weight_var = _profilePresenter.getweight();
+                    height_var = _profilePresenter.getheight();
+                  });
+                },
+                child: Text('Update'),
+              ),
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );
+        }      
+      );
+  }
   @override
   Widget build(BuildContext context){
     final email = _presenter.getCurrentUserEmail() ?? 'Unknown User';
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Hello, $name_var -> Current Rank $rank_var',
+        title: Text('Hello, $name_var',
           style: TextStyle(
           fontSize: 24.0, 
           fontWeight: FontWeight.bold,)
@@ -90,64 +261,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
       padding: const EdgeInsets.all(24.0),
       child: ListView(
         children: [
-          Text('Points to next Rank: $points_to_next',
-          style: TextStyle(
-          fontSize: 24.0, 
-          fontWeight: FontWeight.bold,)),
-          TextField(
-              controller: name,
-              decoration: const InputDecoration(labelText: 'Update Name?'),
-            ),
-          Text('Age: $age_var',
-          style: TextStyle(
-          fontSize: 24.0, 
-          fontWeight: FontWeight.bold,)),
-          TextField(
-              controller: age,
-              decoration: const InputDecoration(labelText: 'Update Age?'),
-            ),
-          Text('Weight: $weight_var',
-          style: TextStyle(
-          fontSize: 24.0, 
-          fontWeight: FontWeight.bold,)),
-          TextField(
-              controller: weight,
-              decoration: const InputDecoration(labelText: 'Update Weight?'),
-            ),
-          Text('Height: $height_var',
-          style: TextStyle(
-          fontSize: 24.0, 
-          fontWeight: FontWeight.bold,)),
-          TextField(
-              controller: height,
-              decoration: const InputDecoration(labelText: 'Update Height?'),
-            ),
-          TextButton(
-              onPressed: () async {
-                await _profilePresenter.updateProfile(name.text.trim(), age.text.trim(), weight.text.trim(), height.text.trim());
-                setState(() {
-                  name_var = _profilePresenter.getname();
-                  age_var = _profilePresenter.getage();
-                  weight_var = _profilePresenter.getweight();
-                  height_var = _profilePresenter.getheight();
-                });
-              },
-              child: const Text('Update Features'),
-              ),
-          TextButton(
-              onPressed: () async {
-                await _levelPresenter.loadlevels();
-                setState(() {
-                  if(_levelPresenter.level.isNotEmpty){
-                    level_var = _levelPresenter.level[0].level ?? 0.0;
-                    rank_var = _levelPresenter.level[0].rank;
-                    points_to_next = level_var - (rank_var * 1000);
-                  }
-                });
-              },
-              child: const Text('Update Level'),
-              ),
-          CircleAvatar(
+        CircleAvatar(
             radius: 50,
             backgroundColor: Theme.of(context).colorScheme.primary,
             child: Icon(Icons.person, size: 50, color: Colors.white,),
@@ -164,14 +278,90 @@ class _ProfileScreenState extends State<ProfileScreen>{
             subtitle: Text(email),
           ),
           ),
-          const SizedBox(height: 40),
+          const SizedBox(height: 15),
+          ElevatedButton.icon(
+            onPressed: () => showlevel(),
+            icon: const Icon(Icons.numbers),
+            label: Text('Current Rank $rank_var'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          const SizedBox(height: 15),
+          ElevatedButton.icon(
+            onPressed: () => updatename(),
+            icon: const Icon(Icons.edit_attributes),
+            label: Text('Your name: $name_var'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          const SizedBox(height: 15),
+          ElevatedButton.icon(
+            onPressed: () => updateage(),
+            icon: const Icon(Icons.numbers),
+            label: Text('Age: $age_var'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          const SizedBox(height: 15),
+          ElevatedButton.icon(
+            onPressed: () => updateweight(),
+            icon: const Icon(Icons.scale),
+            label: Text('Weight: $weight_var'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          const SizedBox(height: 15),
+          ElevatedButton.icon(
+            onPressed: () => updateheight(),
+            icon: const Icon(Icons.insert_chart),
+            label: Text('Height: $height_var'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          const SizedBox(height: 15),
+          ElevatedButton.icon(
+            onPressed: () async {
+                await _levelPresenter.loadlevels();
+                setState(() {
+                  if(_levelPresenter.level.isNotEmpty){
+                    level_var = _levelPresenter.level[0].level ?? 0.0;
+                    rank_var = _levelPresenter.level[0].rank;
+                    points_to_next = level_var - (rank_var * 1000);
+                  }
+                });
+              },
+            icon: const Icon(Icons.reviews),
+            label: Text('Update Level'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+            ),
+          const SizedBox(height: 15),
           ElevatedButton.icon(
             onPressed: () => _logout(context),
             icon: const Icon(Icons.logout),
             label: const Text('Logout'),
             style: ElevatedButton.styleFrom(
               minimumSize: const Size.fromHeight(50),
-              backgroundColor: Colors.redAccent,
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
               ),
             ),
         ],

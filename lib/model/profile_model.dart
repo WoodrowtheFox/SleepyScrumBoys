@@ -45,12 +45,15 @@ class ProfileModel {
     final userID = _auth.currentUser?.uid;
     if(userID == null) return;
 
+    final doc = await _firestore.collection('profile').doc(userID).get();
+
+    if(!doc.exists){
     await _firestore.collection('profile').doc(userID).set({
       'userID' : userID,
       'name': name,
       'age': age,
       'weight': weight,
       'height' : height,
-    });
+    });}
   }
 }

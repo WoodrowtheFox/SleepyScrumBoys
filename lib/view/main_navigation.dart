@@ -3,7 +3,6 @@ import 'package:flutter_application_1/view/calendar_screen.dart';
 import 'package:flutter_application_1/view/badge_view.dart';
 import 'profile_screen.dart';
 import '../home_screen.dart';
-import 'sleepRecord_view.dart';
 import 'daily_view.dart';
 import 'screen_time_view.dart';
 import 'sleep_tip_view.dart';
@@ -19,12 +18,10 @@ class MainNavigationScreen extends StatefulWidget{
 
 class _MainNavigationScreenState extends State<MainNavigationScreen>{
   int _selectedIndex = 0;
-  static int _refreshCounter = 0;
 
   void _onItemTapped(int index){
     setState(() {
        if (_selectedIndex == index && index == 1) { 
-        _refreshCounter++; 
       }
       _selectedIndex = index;
     });
@@ -36,7 +33,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
     final List<Widget> screens = [
     HomeScreen(),
     CalendarScreen(),
-    SleepRecordView(key: ValueKey('$_refreshCounter')),
     DailyView(),
     CaffeineEntryScreen(),
     ScreenTimeView(),
@@ -63,10 +59,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.calendar_month),
             label: 'Calendar',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.list),
-            label: 'Sleep Records'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.restaurant),
