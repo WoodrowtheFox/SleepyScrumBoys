@@ -42,6 +42,7 @@ class LeaderboardModel {
         weight: data['weight'] ?? '',
         height: data['height'] ?? '',
         userID: data['userID'] ?? '',
+        url: data['url'] ?? '',
       );
     }).toList();
 }

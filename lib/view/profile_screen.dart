@@ -3,6 +3,7 @@ import '../presenter/auth_presenter.dart';
 import '../presenter/profile_presenter.dart';
 import 'login_screen.dart';
 import '../presenter/level_presenter.dart';
+import 'package:flutter/src/painting/image_provider.dart';
 
 final AuthPresenter _presenter = AuthPresenter();
 final ProfilePresenter _profilePresenter = ProfilePresenter();
@@ -29,6 +30,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
   final age = TextEditingController();
   final height = TextEditingController();
   final weight = TextEditingController();
+  final url_cont = TextEditingController();
 
   bool _isLoading = true;
 
@@ -36,6 +38,8 @@ class _ProfileScreenState extends State<ProfileScreen>{
   String age_var = '';
   String weight_var = '';
   String height_var = '';
+
+  String url = '';
   double level_var = 0;
   double rank_var = 0;
   double points_to_next = 0;
@@ -53,6 +57,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
     } finally {
       if (mounted) {
         setState(() {
+          url = _profilePresenter.geturl();
           _isLoading = false;
           name_var = _profilePresenter.getname();
           age_var = _profilePresenter.getage();
@@ -94,6 +99,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   void updateage(){
+    age.clear();
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -132,6 +138,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   void updatename(){
+    name.clear();
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -170,6 +177,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   void updateweight(){
+    weight.clear();
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -208,6 +216,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
   }
 
   void updateheight(){
+    height.clear();
     showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -244,6 +253,42 @@ class _ProfileScreenState extends State<ProfileScreen>{
         }      
       );
   }
+
+  void updateprofilepicture(){
+    url_cont.clear();
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('Update Profile Picture'),
+            content: TextField(
+              controller: url_cont,
+              decoration: const InputDecoration(
+                labelText: 'Use copy image address or copy image link for your image',
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () async {
+                  await _profilePresenter.updateimage(url_cont.text.trim());
+                  Navigator.of(context).pop();
+                  setState(() {
+                    url = url_cont.text.trim();
+                  });
+                },
+                child: Text('Update'),
+              ),
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );
+        }      
+      );
+  }
   @override
   Widget build(BuildContext context){
     final email = _presenter.getCurrentUserEmail() ?? 'Unknown User';
@@ -262,10 +307,21 @@ class _ProfileScreenState extends State<ProfileScreen>{
       child: ListView(
         children: [
         CircleAvatar(
+            backgroundImage: NetworkImage(url),
             radius: 50,
             backgroundColor: Theme.of(context).colorScheme.primary,
-            child: Icon(Icons.person, size: 50, color: Colors.white,),
           ),
+        const SizedBox(height: 15),
+        ElevatedButton.icon(
+            onPressed: () => updateprofilepicture(),
+            icon: const Icon(Icons.picture_in_picture),
+            label: Text('Change Profile Picture'),
+            style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
+            ),
         const SizedBox(height: 24),
         Card(
           elevation: 4,
