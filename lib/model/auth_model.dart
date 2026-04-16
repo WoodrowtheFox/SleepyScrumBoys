@@ -1,8 +1,12 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 class AuthModel {
   final FirebaseAuth _auth = FirebaseAuth.instance;
-
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+  scopes: ['email'],
+  );
+  
   //Login Function
   Future<String?> login(String email, String password) async {
     try{
@@ -28,6 +32,7 @@ class AuthModel {
   //Signout Function
   Future<String?> signout() async {
     await _auth.signOut();
+    await _googleSignIn.signOut();
     return null;
   }
 

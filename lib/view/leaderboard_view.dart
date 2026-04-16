@@ -15,6 +15,7 @@ final LeaderboardPresenter leaderboardPresenter = LeaderboardPresenter();
 
 class Leaderboard extends State<LeaderboardView> {
   bool _isLoading = true;
+  String url_current = '';
 
   @override
   void initState() {
@@ -48,8 +49,44 @@ class Leaderboard extends State<LeaderboardView> {
           _isLoading = false;
         });
       }
-    }
-  }
+    }}
+  void displayuserinfo(ProfileModel profile, LevelModel level){
+    setState(() {
+      url_current = profile.url;
+    });
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text(profile.name), 
+            content: SizedBox(
+            height: 250,
+            width: 100, 
+            child: ListView(
+              children: <Widget>[
+                CircleAvatar(
+                  backgroundImage: (url_current != null && url_current.trim().isNotEmpty)
+                  ? NetworkImage(url_current) 
+                  : AssetImage('images/Flutter.png'),
+                  radius: 50,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                ),
+                const SizedBox(height: 15),
+                Text('Rank: ' + level.rank.toString()),
+                const SizedBox(height: 15),
+                Text('Level: ' + level.rank.toString()),
+              ],
+            ),),
+            actions: [
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );});
+        }      
   @override
   Widget build(BuildContext context){
     final profiles = leaderboardPresenter.profiles;
@@ -83,12 +120,16 @@ class Leaderboard extends State<LeaderboardView> {
           final profile = sortedprofiles[index];
           final level = levels[index];
           final place = index + 1;
-          return SizedBox(
-          height: 30,
-          child: Text('Place: ' + place.toString() + ' User: ' + profile.name + ' Rank: ' + level.rank.toString(),
-          style: TextStyle(
-          fontSize: 24.0, 
-          fontWeight: FontWeight.bold,)));
+          return ElevatedButton.icon(
+          icon: Icon(Icons.leaderboard),
+          label: Text('Place: ' + place.toString()),
+          onPressed: () => displayuserinfo(profile, level),
+          style: ElevatedButton.styleFrom(
+            minimumSize: const Size.fromHeight(50),
+            foregroundColor: Colors.black,
+            backgroundColor: Theme.of(context).colorScheme.primary,
+          ),
+          );
         },
       ),
     );
