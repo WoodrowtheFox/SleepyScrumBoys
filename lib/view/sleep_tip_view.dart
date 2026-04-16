@@ -158,7 +158,7 @@ class _Videos extends State<TipView> {
               onSelectedItemChanged: (value) {
                 temp = value;
               }, 
-              children: List.generate(600, (index) => Center(child: Text('$index')))
+              children: List.generate(600, (index) => Center(child: Text('$index', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)))
             )),
             actions: [
               TextButton(

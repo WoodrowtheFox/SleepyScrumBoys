@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_application_1/presenter/badge_presenter.dart';
-import '../presenter/leaderboard_presenter.dart';
 
 class BadgeView extends StatefulWidget {
   const BadgeView({super.key});
@@ -68,6 +67,7 @@ class Badges extends State<BadgeView> {
   @override
   Widget build(BuildContext context){
     final badges = badgePresenter.badges;
+    final images = badgePresenter.images;
     return Scaffold(
       appBar: AppBar(title: Text('Your Current Badges')),
       body: 
@@ -78,13 +78,14 @@ class Badges extends State<BadgeView> {
         separatorBuilder: (context, index) => const SizedBox(height: 30),
         itemBuilder: (context, index){
           final badge = badges[index];
+          final image = images[index];
           return ElevatedButton.icon(
           //Change based on what group thinks
           onPressed: () => print('Filler'),
-          icon: CircleAvatar(
-            backgroundImage: AssetImage('images/$index.png'),
-            radius: 50,
-          ),
+          icon: Center(child: CircleAvatar(
+            backgroundImage: AssetImage(image),
+            radius: 25,
+          )),
           label: Text(badge,
                   style: TextStyle(
                   fontSize: 24.0, 

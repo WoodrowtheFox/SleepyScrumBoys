@@ -74,6 +74,15 @@ flutter:
 
   assets:
     - images/Flutter.png
+    - images/created account.png
+    - images/image of 5.png
+    - images/the number 10.png
+    - images/the number 15.png
+    - images/the number 20.png
+    - images/the number 25.png
+    - images/the number 30.png
+    - images/the number 40.png
+    - images/the number 50.png 
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

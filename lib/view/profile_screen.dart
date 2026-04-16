@@ -114,7 +114,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               onSelectedItemChanged: (value) {
                 temp = value;
               }, 
-              children: List.generate(99, (index) => Center(child: Text('$index')))
+              children: List.generate(99, (index) => Center(child: Text('$index', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)))
             )),
             actions: [
               TextButton(
@@ -190,7 +190,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               onSelectedItemChanged: (value) {
                 temp = value;
               }, 
-              children: List.generate(500, (index) => Center(child: Text('$index')))
+              children: List.generate(500, (index) => Center(child: Text('$index', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)))
             )),
             actions: [
               TextButton(
@@ -230,7 +230,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               onSelectedItemChanged: (value) {
                 temp = value;
               }, 
-              children: List.generate(99, (index) => Center(child: Text('$index')))
+              children: List.generate(99, (index) => Center(child: Text('$index', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)))
             )),
             actions: [
               TextButton(
@@ -272,7 +272,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
                 temp = value;
               }, 
               children: 
-              [Center(child: Text('Male')), Center(child: Text('Female')), Center(child: Text('Non-binary')), Center(child: Text('Other'))]
+              [Center(child: Text('Male', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)), Center(child: Text('Female', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)), Center(child: Text('Non-binary', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)), Center(child: Text('Other', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),))]
             ),),
             actions: [
               TextButton(
