@@ -3,7 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'view/main_navigation.dart';
 import 'view/login_screen.dart';
-import 'model/notification_model.dart';
+import 'model/notification_model.dart'; 
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,7 +25,18 @@ class SleepApp extends StatelessWidget{
         secondary: Colors.lightBlue[100],
         onPrimary: Colors.black,
         onSecondary: Color(0xff555555)
-       )
+       ),
+       timePickerTheme: TimePickerThemeData(
+        dayPeriodColor: Colors.lightBlue[100],
+        hourMinuteColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return Colors.lightBlue;
+          } else {
+            return ThemeData.dark().colorScheme.surface;
+          }
+        }), 
+        entryModeIconColor: Colors.lightBlue
+       ),
       ),
       home: const SplashScreen(),
     );

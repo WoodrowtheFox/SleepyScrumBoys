@@ -18,12 +18,10 @@ class MainNavigationScreen extends StatefulWidget{
 
 class _MainNavigationScreenState extends State<MainNavigationScreen>{
   int _selectedIndex = 0;
-  static int _refreshCounter = 0;
 
   void _onItemTapped(int index){
     setState(() {
        if (_selectedIndex == index && index == 1) { 
-        _refreshCounter++; 
       }
       _selectedIndex = index;
     });

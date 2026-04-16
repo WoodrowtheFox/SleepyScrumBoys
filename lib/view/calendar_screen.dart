@@ -267,6 +267,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'calender',
         onPressed: () => _AddSleepRecord(),
         backgroundColor: Theme.of(context).colorScheme.primary,
         child: Icon(Icons.add),

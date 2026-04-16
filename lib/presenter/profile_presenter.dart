@@ -1,9 +1,6 @@
 import '../model/profile_model.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ProfilePresenter {
-  static final _auth = FirebaseAuth.instance;
 
   final List<ProfileModel> _profile = [];
 
@@ -14,7 +11,6 @@ class ProfilePresenter {
     _profile
     ..clear()
     ..addAll(profile);
-
   }
 
   //THIS SHOULD ONLY BE USED IF A USER IS NEW
@@ -23,39 +19,33 @@ class ProfilePresenter {
     _profile.add(ProfileModel(name: name, age: age, weight: weight, height: height));
   }
 
-  Future<void> updateProfile(String name, String age, String weight, String height) async{
-    final userID = _auth.currentUser?.uid;
-    if(userID == null) return;
+  Future<void> updatename(String name) async{
+    await ProfileModel.updatename(name);
+    _profile[0].name = name;
+  }
 
-     DocumentReference userRef = FirebaseFirestore.instance.collection('profile').doc(userID);
-
-     await userRef.update({
-      'name': name,
-      'age': age,
-      'weight': weight,
-      'height': height,
-      'userID' : userID,
-      });
-
-      _profile[0].name = name;
+  Future<void> updateage(String age) async{
+    await ProfileModel.updateage(age);
     _profile[0].age = age;
+  }
+
+  Future<void> updateweight(String weight) async{
+    await ProfileModel.updateweight(weight);
     _profile[0].weight = weight;
+  }
+
+  Future<void> updateheight(String height) async{
+    await ProfileModel.updateheight(height);
     _profile[0].height = height;
   }
 
-  String getname(){
-    if(_profile.isEmpty){return ' ';}
-    else{return _profile[0].name;}}
+  Future<void> updategender(String gender) async{
+    await ProfileModel.updategender(gender);
+    _profile[0].gender = gender;
+  }
 
-  String getage(){
-    if(_profile.isEmpty){return ' ';}
-    else{return _profile[0].age;}}
-
-  String getweight(){
-    if(_profile.isEmpty){return ' ';}
-    else{return _profile[0].weight;}}
-
-  String getheight(){
-    if(_profile.isEmpty){return ' ';}
-    else{return _profile[0].height;}}
+  Future<void> updateimage(String url) async {
+      ProfileModel.updateimageurl(url);
+    _profile[0].url = url;
+  }
 }
