@@ -51,6 +51,7 @@ class MainScreen extends State<HomeScreen>{
 
   List<bool> boolvals = [false, true];
 
+  DateTime BedTime = DateTime.now().subtract(const Duration(hours: 8));
   DateTime wakeupTime = DateTime.now(); 
   int? sleepQuality; 
   bool? hadDream; 
@@ -341,7 +342,7 @@ class MainScreen extends State<HomeScreen>{
               TextButton(
               onPressed: () async{
                   wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
-                  await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  await recordPresenter.addRecord(BedTime, wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   //For added to a users level
                   await levelPresenter.updatelevel(250);
 

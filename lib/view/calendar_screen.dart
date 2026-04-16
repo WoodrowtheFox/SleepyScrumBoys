@@ -43,6 +43,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   void _addRecords() {
     for (int i = 0; i < recordPresenter.records.length; i++) {
       final record = recordPresenter.getRecord(i);
+      final BedTime = record?.BedTime;
       final wakeupTime = record?.wakeupTime;
       final sleepQuality = record?.sleepQuality;
       final hadDream = record?.hadDream;
@@ -56,7 +57,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         CalendarEventData(
           title: "Record",
           description:
-              "Bedtime: Placeholder\nWakeup Time: ${wakeupTime.hour}:${wakeupTime.minute}\n"
+              "Bedtime: ${BedTime?.hour}:${BedTime?.minute}\nWakeup Time: ${wakeupTime.hour}:${wakeupTime.minute}\n"
               "Sleep Quality: $sleepQuality\nDream Status: $hadDream\n"
               "Nightmare Status: $wasNightmare\nDream Description: $dreamDescription\n"
               "Wakeup Feeling: $wakeupFeeling",
@@ -339,7 +340,7 @@ final time = TextEditingController();
   List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
   List<bool> boolvals = [false, true];
-
+  DateTime BedTime = DateTime.now().subtract(const Duration(hours: 8));
   DateTime wakeupTime = DateTime.now(); 
   int? sleepQuality; 
   bool? hadDream; 
@@ -491,7 +492,7 @@ final time = TextEditingController();
               TextButton(
               onPressed: () async{
                   wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
-                  await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  await recordPresenter.addRecord(BedTime, wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   setState((){});
                   _refreshRecords();
                   Navigator.pop(context);
