@@ -10,142 +10,50 @@ class CaffeineEntryScreen extends StatefulWidget {
 
 class _CaffeineEntryScreenState extends State<CaffeineEntryScreen> {
   final CaffeineEntryPresenter caffeinePresenter = CaffeineEntryPresenter();
-  bool isLoading = true;
-  List<String> caffeineEntries = [];
+  final TextEditingController _amountController = TextEditingController();
+  bool _saving = false;
 
   @override
   void dispose() {
+    _amountController.dispose();
     super.dispose();
   }
+
+  Future<void> _saveEntry() async {
+    final amount = double.tryParse(_amountController.text) ?? 0.0;
+    setState(() => _saving = true);
+    await caffeinePresenter.addCaffeineEntry(amount);
+    if (mounted) {
+      setState(() => _saving = false);
+      Navigator.of(context).pop();
+    }
+  }
+
   @override
-  void initState() {
-    super.initState();
-    _loadCaffeineEntries();
-  }
-
-  Future<void> _loadCaffeineEntries() async {
-    setState(() => isLoading = true);
-    final fetchedEntries = await caffeinePresenter.fetchCaffeineEntries();
-    if(mounted){
-    setState(() {
-      caffeineEntries = fetchedEntries;
-      isLoading = false;
-    });}
-  }
-
-  Future<void> _addCaffeineEntry(double caffeineAmount) async {
-    await caffeinePresenter.addCaffeineEntry(caffeineAmount);
-    await _loadCaffeineEntries();
-  }
-  
-  Future<void> _removeCaffeineEntry(String entry) async {
-    await caffeinePresenter.removeCaffeineEntry(entry);
-    await _loadCaffeineEntries();
-  }
-
-void _showAddCaffeineEntryDialog() {
-      final caffiene = TextEditingController();
-      showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            title: Text('Add a Caffiene Entry'),
-            content: TextField(
-              controller: caffiene,
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Caffeine Entry')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              controller: _amountController,
+              keyboardType: TextInputType.numberWithOptions(decimal: true),
               decoration: const InputDecoration(
-                labelText: 'Caffiene amount (mg)',
-                hintText: ' e.g 95', 
+                labelText: 'Caffeine amount (mg)',
+                hintText: 'e.g. 95',
               ),
             ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  _addCaffeineEntry(double.tryParse(caffiene.text) ?? 0.0);
-                },
-                child: Text('Add'),
-              ),
-              TextButton (
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: Text('Cancel')
-              )
-            ]
-          );
-        }      
-      );
-    }
-
-void _showRemoveCaffeineEntryDialog(String entry) {
-      showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return AlertDialog(
-            title: Text('Remove Caffeine Entry?'),
-            content: Text('Do you want to remove "$entry" from your caffeine entries?'),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  _removeCaffeineEntry(entry);
-                },
-                child: const Text('Remove'),
-              ),
-              TextButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
-                child: const Text('Cancel'),
-              )
-            ]
-          );
-        }
-      );
-}
-
-@override
-      Widget build(BuildContext context) {
-        return Scaffold(
-          appBar: AppBar(
-            title: const Text('Caffeine Tracker'),
-            actions: [
-              IconButton(
-                icon: Icon(Icons.refresh),
-                onPressed: () => _loadCaffeineEntries(),
-              ),
-            ],
-          ),
-            body:
-            isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text('Your Caffeine Entries: ${caffeineEntries.join(', ')}'),
-
-                ),
-            Expanded(child: 
-            ListView.builder(
-              itemCount: caffeineEntries.length,
-              itemBuilder: (context, index) {
-                final entry = caffeineEntries[index];
-                return ListTile(
-                  title: Text(entry),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.check),
-                    onPressed: () => _showRemoveCaffeineEntryDialog(entry),
-                  ),
-                );
-              },
-            ),)]),
-          floatingActionButton: FloatingActionButton(
-          heroTag: 'caffiene-tag',
-          onPressed: _showAddCaffeineEntryDialog,
-          backgroundColor: Theme.of(context).colorScheme.primary,
-          child: Icon(Icons.add, color: Theme.of(context).colorScheme.onPrimary),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: _saving ? null : _saveEntry,
+              child: _saving ? const CircularProgressIndicator.adaptive() : const Text('Save'),
             ),
-        );
-    }
+          ],
+        ),
+      ),
+    );
+  }
 }
