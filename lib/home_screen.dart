@@ -106,6 +106,8 @@ class MainScreen extends State<HomeScreen>{
       height: 300,
       child: LineChart(
         LineChartData(
+          minY: _selectedMetric == ChartMetric.quality ? 1 : null,
+          maxY: _selectedMetric == ChartMetric.quality ? 10 : null,
           gridData: FlGridData(show: false),
           titlesData: FlTitlesData(
             topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
