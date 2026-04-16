@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/services.dart';
+import 'package:flutter_application_1/model/sleep_tip_model.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../presenter/sleep_tip_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -24,11 +25,16 @@ class _Videos extends State<TipView> {
   String? videoid;
   String? deleteid;
 
+  List<YoutubePlayerController> thumbnails = [];
+
   @override
   void initState() {
     super.initState();
     FirebaseAuth.instance.authStateChanges().firstWhere((user) => user != null);
     loadvideos();
+    for(String i in tipAndRelaxPresenter.video[0].relax_ids){
+      thumbnails.add(YoutubePlayerController(initialVideoId: YoutubePlayer.convertUrlToId(i) ?? ''));
+    }
   }
 
   Future<void> loadvideos() async {
@@ -115,10 +121,10 @@ class _Videos extends State<TipView> {
                   items: [
                     const DropdownMenuItem<String>(
                       value: ' ',
-                      child: Text('Please select the video URL'),
+                      child: Text('Please select the video title'),
                     ),
-                    ...tipAndRelaxPresenter.video[0].relax_ids.map(
-                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ...thumbnails.map(
+                      (name) => DropdownMenuItem(value: name.metadata.title, child: Text(name.metadata.title)),
                     ),
                   ],
                 ),),
@@ -189,7 +195,7 @@ class _Videos extends State<TipView> {
     else{builder = [];}
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Sleep Tips and Relaxing Videos'),
+      appBar: AppBar(title: const Text('Your Videos'),
       actions: [
         IconButton(
           icon: const Icon(
@@ -211,8 +217,7 @@ class _Videos extends State<TipView> {
         : ListView.builder(
         itemCount: builder.length,
         itemBuilder: (context, index){
-          final video_url = videos[0].relax_ids[index];
-
+          final video_url = thumbnails[index].initialVideoId;
           final String? thumbID = YoutubePlayer.convertUrlToId(video_url);
 
           if (thumbID == null || thumbID.isEmpty) {
@@ -221,12 +226,21 @@ class _Videos extends State<TipView> {
             title: Text("Invalid Video URL"),
             );
           }
-          return InkWell(
-            onTap: () {
-              Navigator.of(context).push(MaterialPageRoute(builder: (context) => YoutubePlay(video_url: video_url)));
-            },
-            child: Image.network(YoutubePlayer.getThumbnail(videoId: thumbID)));
-          
+          return ElevatedButton.icon(
+          //Change based on what group thinks
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (context) => YoutubePlay(video_url: video_url))),
+          icon: Center(child: InkWell(
+          child: Image.network(YoutubePlayer.getThumbnail(videoId: thumbID)))),
+          label: Text(thumbnails[index].metadata.title,
+                  style: TextStyle(
+                  fontSize: 24.0, 
+                  fontWeight: FontWeight.bold,)),
+          style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+          ),
+        );          
         },
       ),
       floatingActionButton: FloatingActionButton(
@@ -256,6 +270,7 @@ class Player extends State<YoutubePlay> {
     super.initState();
 
     final String? videoid = YoutubePlayer.convertUrlToId(widget.video_url);
+
   
   _controller = YoutubePlayerController(
     initialVideoId: videoid ?? '',
@@ -274,7 +289,7 @@ class Player extends State<YoutubePlay> {
   @override
   Widget build(BuildContext context){
     return Scaffold(
-      appBar: AppBar(title: const Text('Your Video'),),
+      appBar: AppBar(title: Text(_controller.metadata.title),),
       body: YoutubePlayer(controller: _controller)
     );
   }
