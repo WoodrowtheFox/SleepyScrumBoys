@@ -419,6 +419,10 @@ class MainScreen extends State<HomeScreen>{
   });
 }
 
+  void showTimeCalculator(){
+    // to be filled
+  }
+
 
   @override
   Widget build(BuildContext context){
@@ -459,6 +463,14 @@ class MainScreen extends State<HomeScreen>{
             onPressed: () => displayinfo(),
             icon: Icon(Icons.bed, color: Theme.of(context).colorScheme.onPrimary, size: 20),
             label: Text('Sleep Info', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.primary,
+            ),
+          ),
+          ElevatedButton.icon(
+            onPressed: () => showTimeCalculator(),
+            icon: Icon(Icons.bed, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Find your Bedtime', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),
