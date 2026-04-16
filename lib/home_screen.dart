@@ -129,8 +129,22 @@ class MainScreen extends State<HomeScreen>{
                 reservedSize: 45,
                 getTitlesWidget: (value, meta) {
                   if (_selectedMetric == ChartMetric.wakeupTime) {
-                    // Show one decimal place for wake-up time precision (e.g., 7.5h)
-                    return Text("${value.toStringAsFixed(1)}h", style: const TextStyle(fontSize: 10));
+                    // Convert decimal hours → hour + minute
+                    int hour = value.floor();
+                    int minute = ((value - hour) * 60).round();
+
+                    // Convert to 12-hour format
+                    String period = hour < 12 ? "am" : "pm";
+                    int displayHour = hour % 12;
+                    if (displayHour == 0) displayHour = 12;
+
+                    // Format minutes with leading zero
+                    String minuteStr = minute.toString().padLeft(2, '0');
+
+                    return Text(
+                      "$displayHour:$minuteStr $period",
+                      style: const TextStyle(fontSize: 10),
+                    );
                   } else {
                     // Only show whole numbers for quality. 
                     // check if value is an integer so we don't draw labels between steps.
