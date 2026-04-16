@@ -20,7 +20,7 @@ class ScreenTimePresenter {
 
     for(AppUsageInfo i in usage){
       appname.add(i.appName);
-      apptime.add(i.usage.toString());
+      apptime.add(i.usage.inHours.toString() + ':' + i.usage.inMinutes.toString());
     }
 
     await ScreenTime.addUsage(usage);

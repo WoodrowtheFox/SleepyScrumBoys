@@ -108,7 +108,13 @@ class _Times extends State<ScreenTimeView> {
         times = [];
       });
     }
-    if(screenTimePresenter.times.isEmpty){screenTimePresenter.addscreentime(times ?? []);}
+    bool istrue = true;
+    for(ScreenTime i in screenTimePresenter.times){
+      if(i.date == DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day)){
+        istrue = false;
+      }
+    }
+    if(istrue){screenTimePresenter.addscreentime(times ?? []);}
     else{
     for(ScreenTime i in screenTimePresenter.times){
       if(i.date == DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day)){
