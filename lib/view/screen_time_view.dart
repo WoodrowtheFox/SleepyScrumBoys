@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/model/screen_time_model.dart';
 import '../presenter/screen_time_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:usage_tracker/usage_tracker.dart';
 import '../presenter/level_presenter.dart';
 
@@ -46,8 +45,6 @@ class _Times extends State<ScreenTimeView> {
   }
   void showusagetime(int index){
     final time = screenTimePresenter.times[index];
-    final screen_totals = time.appname;
-
     showDialog(
       context: context,
       builder: (context) {
@@ -64,7 +61,7 @@ class _Times extends State<ScreenTimeView> {
                 height: 400,
                 width: 75,
                 child : ListView.builder(
-                itemCount: screen_totals.length,
+                itemCount: time.appname.length,
                 itemBuilder: (context, index){
                   return ListTile(
                     title: Text(time.appname[index]),
@@ -121,25 +118,19 @@ class _Times extends State<ScreenTimeView> {
         screenTimePresenter.updateusage(times ?? []);
       }
     }}
+    setState((){_isLoading = true;});
+    _loadTimes();
   }
   else {
     await UsageTracker.requestPermission();
   }
-  _loadTimes();
   }
   @override
   Widget build(BuildContext context){
     final times = screenTimePresenter.times;
 
     return Scaffold(
-      appBar: AppBar(title: Text('Screen Time: Refresh --->'),
-      actions: [
-        IconButton(
-          icon: const Icon(
-            Icons.energy_savings_leaf
-          ),
-          onPressed: () => getUsageStats(),
-          ),],),
+      appBar: AppBar(title: Text('Your Screen Time Records'),),
       body: 
         _isLoading
         ? const Center(child: CircularProgressIndicator())
@@ -159,6 +150,12 @@ class _Times extends State<ScreenTimeView> {
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),));
         },
+      ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'screen_time',
+        onPressed: () => getUsageStats(),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        child: Icon(Icons.refresh),
       ),
     );
   } 

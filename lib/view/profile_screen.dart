@@ -34,7 +34,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
 
   List<String> gender_options = ['Male', 'Female', 'Non-binary', 'Other'];
   List<int> numbers = List.generate(99, (index) => index + 1);
-  List<int> weight = List.generate(500, (index) => index + 1);
+  List<int> weight = List.generate(600, (index) => index + 1);
 
   int temp = 0;
   String name_var = '';

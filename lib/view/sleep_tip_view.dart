@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:flutter/services.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../presenter/sleep_tip_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -14,6 +16,9 @@ final TipPresenter tipAndRelaxPresenter = TipPresenter();
 
 class _Videos extends State<TipView> {
   bool _isLoading = true;
+
+  int temp = 0;
+  List<int> min = List.generate(600, (index) => index + 1);
 
   final youtube = TextEditingController();
   String? videoid;
@@ -135,6 +140,46 @@ class _Videos extends State<TipView> {
   });
   }
 
+  void handletimer() {
+    SystemNavigator.pop();
+  }
+
+  void settimer() {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('How many minutes would you like your video to play?'),
+            content: SizedBox(
+              width: 75,
+              height: 200,
+              child: ListWheelScrollView(
+              itemExtent: 50,
+              onSelectedItemChanged: (value) {
+                temp = value;
+              }, 
+              children: List.generate(600, (index) => Center(child: Text('$index')))
+            )),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  temp = min[temp];
+                  Timer(Duration(minutes: temp), handletimer);
+                  Navigator.of(context).pop();
+                },
+                child: Text('Set Time'),
+              ),
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );
+        }      
+      );
+  }
   @override
   Widget build(BuildContext context){
     final videos = tipAndRelaxPresenter.video;
@@ -183,6 +228,12 @@ class _Videos extends State<TipView> {
             child: Image.network(YoutubePlayer.getThumbnail(videoId: thumbID)));
           
         },
+      ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'tip_view',
+        onPressed: () => settimer(),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        child: Icon(Icons.alarm),
       ),
     );
   }

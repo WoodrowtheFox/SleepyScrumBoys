@@ -36,15 +36,8 @@ class ScreenTime {
     }).toList();
   }
 
-  static Future<void> addUsage(List<AppUsageInfo> totals) async {
-    List<String> appnames = [];
-    List<String> apptimes = [];
-
-    for(AppUsageInfo i in totals){
-      appnames.add(i.appName);
-      apptimes.add(i.usage.toString());
-    }
-
+  static Future<void> addUsage(List<String> apptimes, List<String> appnames) async {
+    
     final userID = _auth.currentUser?.uid;
     if(userID == null) return;
 
@@ -56,17 +49,9 @@ class ScreenTime {
   });
   }
 
-  static Future<void> updateUsage(List<AppUsageInfo> totals) async {
+  static Future<void> updateUsage(List<String> apptimes, List<String> appnames) async {
     final userID = _auth.currentUser?.uid;
     if (userID == null ) return;
-    
-    List<String> appnames = [];
-    List<String> apptimes = [];
-
-    for(AppUsageInfo i in totals){
-      appnames.add(i.appName);
-      apptimes.add(i.usage.toString());
-    }
 
     final QuerySnapshot snapshot = await _firestore
     .collection('screen_time')
