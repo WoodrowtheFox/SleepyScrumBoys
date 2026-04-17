@@ -2,6 +2,9 @@ import 'package:calendar_view/calendar_view.dart';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
 import '../model/sleepRecord.dart' as sleep_model;
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
+import '../presenter/level_presenter.dart';
 
 
 class CalendarScreen extends StatefulWidget {
@@ -13,6 +16,7 @@ class CalendarScreen extends StatefulWidget {
 
 class _CalendarScreenState extends State<CalendarScreen> {
   final GlobalKey<MonthViewState> _monthViewKey = GlobalKey<MonthViewState>();
+  final LevelPresenter levelPresenter = LevelPresenter();
   late EventController _controller;
   final delete = TextEditingController();
   sleep_model.SleepRecord? delete_index;
@@ -492,6 +496,8 @@ final time = TextEditingController();
               onPressed: () async{
                   wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
                   await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  await levelPresenter.updatelevel(250);
+                  AlertController.show("Points Notification", "You got 250 points!", TypeAlert.success);
                   setState((){});
                   _refreshRecords();
                   Navigator.pop(context);

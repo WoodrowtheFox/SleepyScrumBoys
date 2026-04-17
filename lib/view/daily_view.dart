@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import '../presenter/level_presenter.dart';
 import 'package:time_picker_spinner/time_picker_spinner.dart';
 import '../presenter/caffeinePresenter.dart';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 
 class DailyView extends StatefulWidget{
   const DailyView({super.key});
@@ -287,7 +289,8 @@ class DailyList extends State<DailyView> {
                   await dailyPresenter.addDaily(date, total_nap_time ?? 0, meals, qualityScale ?? 0.0, caffeine_amount ?? 0.0, caffeine_last_consumed ?? date, stresslevel ?? 0.0);
                   await nutritionRecordPresenter.addNutritionRecord(satietyScale ?? 0.0, qualityScale ?? 0.0, date, wasHighFat ?? false, wasHighSugar ?? false, wasHighProtein ?? false);
                   //For adding to the users level points
-                  await levelPresenter.updatelevel(50);
+                  await levelPresenter.updatelevel(150);
+                  AlertController.show("Points Notification", "You got 150 points!", TypeAlert.success);
                   setState((){});
                   Navigator.pop(context);
               },
@@ -570,7 +573,8 @@ class DailyList extends State<DailyView> {
                   await dailyPresenter.updateDaily(date, total_nap_time ?? 0, mealtemp ?? 'None', DateTime.now(), qualityScale ?? 0.0, caffeine_amount ?? 0, caffeine_last_consumed ?? date, stresslevel ?? 0.0);
                   await nutritionRecordPresenter.addNutritionRecord(satietyScale ?? 0.0, qualityScale ?? 0.0, date, wasHighFat ?? false, wasHighSugar ?? false, wasHighProtein ?? false);
                   //For adding to the users level points
-                  await levelPresenter.updatelevel(150);
+                  await levelPresenter.updatelevel(75);
+                  AlertController.show("Points Notification", "You got 75 points!", TypeAlert.success);
                   setState((){loadDailies();});
                   Navigator.pop(context);
               },

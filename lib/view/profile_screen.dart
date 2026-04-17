@@ -4,6 +4,8 @@ import '../presenter/profile_presenter.dart';
 import 'login_screen.dart';
 import '../presenter/level_presenter.dart';
 import 'package:flutter/src/painting/image_provider.dart';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 
 final AuthPresenter _presenter = AuthPresenter();
 final ProfilePresenter _profilePresenter = ProfilePresenter();
@@ -315,6 +317,8 @@ class _ProfileScreenState extends State<ProfileScreen>{
               TextButton(
                 onPressed: () async {
                   await _profilePresenter.updateimage(url_cont.text.trim());
+                  await _levelPresenter.updatelevel(150);
+                  AlertController.show("Points Notification", "You got 150 points!", TypeAlert.success);
                   Navigator.of(context).pop();
                   setState(() {
                     url = url_cont.text.trim();

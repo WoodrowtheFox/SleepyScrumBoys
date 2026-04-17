@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import '../presenter/caffeinePresenter.dart';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
+import '../presenter/level_presenter.dart';
+final LevelPresenter levelPresenter = LevelPresenter();
 
 class CaffeineEntryScreen extends StatefulWidget {
   const CaffeineEntryScreen({super.key});
@@ -36,6 +40,8 @@ class _CaffeineEntryScreenState extends State<CaffeineEntryScreen> {
   Future<void> _addCaffeineEntry(double caffeineAmount) async {
     await caffeinePresenter.addCaffeineEntry(caffeineAmount);
     await _loadCaffeineEntries();
+    await levelPresenter.updatelevel(75);
+    AlertController.show("Points Notification", "You got 75 points!", TypeAlert.success);
   }
   
   Future<void> _removeCaffeineEntry(String entry) async {

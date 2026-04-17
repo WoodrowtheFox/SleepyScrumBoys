@@ -5,6 +5,8 @@ import '../presenter/screen_time_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:usage_tracker/usage_tracker.dart';
 import '../presenter/level_presenter.dart';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 
 class ScreenTimeView extends StatefulWidget {
   const ScreenTimeView({super.key});
@@ -91,7 +93,6 @@ class _Times extends State<ScreenTimeView> {
 
     if (hasPermission) {
     //For added to a users level
-    await levelPresenter.updatelevel(150);
     try {
       final DateTime endDate = DateTime.now();
       final DateTime startDate = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
@@ -111,8 +112,14 @@ class _Times extends State<ScreenTimeView> {
         istrue = false;
       }
     }
-    if(istrue){screenTimePresenter.addscreentime(times ?? []);}
+    if(istrue){
+      screenTimePresenter.addscreentime(times ?? []);
+      await levelPresenter.updatelevel(150);
+      AlertController.show("Points Notification", "You got 150 points!", TypeAlert.success);
+      }
     else{
+      await levelPresenter.updatelevel(50);
+      AlertController.show("Points Notification", "You got 50 points!", TypeAlert.success);
     for(ScreenTime i in screenTimePresenter.times){
       if(i.date == DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day)){
         screenTimePresenter.updateusage(times ?? []);

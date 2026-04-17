@@ -3,7 +3,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'view/main_navigation.dart';
 import 'view/login_screen.dart';
-import 'model/notification_model.dart'; 
+import 'model/notification_model.dart';
+import 'package:flutter_dropdown_alert/dropdown_alert.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +20,10 @@ class SleepApp extends StatelessWidget{
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Sleep App',
+      builder: (context, child) => Stack(
+    children: [
+      child!,
+      DropdownAlert(successBackground: Colors.lightBlue)]), 
       theme: ThemeData(
        colorScheme: ColorScheme.dark().copyWith(
         primary: Colors.lightBlue,
