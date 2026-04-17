@@ -100,6 +100,7 @@ class BadgeModel {
     return snapshot.docs.map((doc) {
       final data = doc.data();
       return SleepRecord(
+        BedTime: (data['wakeupTime'] as Timestamp?)?.toDate().subtract(const Duration(hours: 8)) ?? DateTime.now().subtract(const Duration(hours: 8)),
         wakeupTime: (data['wakeupTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
         sleepQuality: data['sleepQuality'] as int? ?? 0,
         hadDream: data['hadDream'] as bool? ?? false,
