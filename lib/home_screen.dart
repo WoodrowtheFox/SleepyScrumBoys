@@ -51,6 +51,8 @@ class MainScreen extends State<HomeScreen>{
 
   List<bool> boolvals = [false, true];
 
+  DateTime bedtimeHeader = DateTime.now().subtract(const Duration(hours: 8));
+
   DateTime BedTime = DateTime.now().subtract(const Duration(hours: 8));
   DateTime wakeupTime = DateTime.now(); 
   int? sleepQuality; 
@@ -420,7 +422,51 @@ class MainScreen extends State<HomeScreen>{
 }
 
   void showTimeCalculator(){
-    // to be filled
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+        return AlertDialog(
+          title: const Text('Bedtime Calculator'),
+          content: SizedBox(
+            height: 500,
+            width: 100, 
+            child: ListView(
+            children: <Widget>[
+              Text("What time do you want to wake up?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
+                TextButton(
+                  onPressed: () async{
+                    wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
+
+                    bedtimeHeader = calc.optimalSleepTime();
+                    final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds
+
+                    await notificationPresenter.scheduleBedtimeNotification(demoTime);// schedule bedtime notification based on the new sleep record 
+                    setState((){});
+                    Navigator.pop(context);
+                },
+                child: const Text('Calculate My Bedtime'),
+              ),
+            ],
+          ),
+        ),
+        );
+      },
+    );
+  });
   }
 
 
@@ -429,7 +475,7 @@ class MainScreen extends State<HomeScreen>{
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('Bedtime: ' + _getPMTime(calc.optimalSleepTime().hour) + ":" + calc.optimalSleepTime().minute.toString().padLeft(2, '0') + "PM",
+        title: Text('Bedtime: ' + _getPMTime(bedtimeHeader.hour).toString().padLeft(2, '0') + ":" + bedtimeHeader.minute.toString().padLeft(2, '0') + "PM",
           style: TextStyle(
           fontSize: 30.0, 
           fontWeight: FontWeight.bold,)
