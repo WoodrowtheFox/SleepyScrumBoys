@@ -54,6 +54,8 @@ class MainScreen extends State<HomeScreen>{
 
   List<bool> boolvals = [false, true];
 
+  DateTime bedtimeHeader = DateTime.now().subtract(const Duration(hours: 8));
+
   DateTime BedTime = DateTime.now().subtract(const Duration(hours: 8));
   DateTime wakeupTime = DateTime.now(); 
   int? sleepQuality; 
@@ -438,6 +440,57 @@ class MainScreen extends State<HomeScreen>{
     const HomeScreen(),
     const CalendarScreen(),
   ];
+  
+  void showTimeCalculator(){
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+        return AlertDialog(
+          title: const Text('Bedtime Calculator'),
+          content: SizedBox(
+            height: 500,
+            width: 100, 
+            child: ListView(
+            children: <Widget>[
+              Text("What time do you want to wake up?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
+                TextButton(
+                  onPressed: () async{
+                    wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
+                    calc.desiredWakeUpTime = wakeupTime;
+                    bedtimeHeader = calc.calculateSleepTime();
+                    final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds
+
+                    await notificationPresenter.scheduleBedtimeNotification(demoTime);// schedule bedtime notification based on the new sleep record 
+                    setState((){});
+                    Navigator.pop(context);
+                },
+                child: const Text('Calculate My Bedtime'),
+              ),
+            ],
+          ),
+        ),
+        );
+      },
+    );
+  });
+  }
+
+  String _getPeriod(int hour) => hour < 12 ? 'AM' : 'PM';
+
 
   @override
   Widget build(BuildContext context){
@@ -445,14 +498,13 @@ class MainScreen extends State<HomeScreen>{
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Hi i'm the appbar!")
-        //centerTitle: true,
-        //title: Text('Bedtime: ' + _getPMTime(calc.optimalSleepTime().hour) + ":" + calc.optimalSleepTime().minute.toString().padLeft(2, '0') + "PM",
-          //style: TextStyle(
-          //fontSize: 30.0, 
-          //fontWeight: FontWeight.bold,)
-        //),
-        //automaticallyImplyLeading: false,
+        centerTitle: true,
+        title: Text('Bedtime: ${_getPMTime(bedtimeHeader.hour)}:${bedtimeHeader.minute.toString().padLeft(2, '0')} ${_getPeriod(bedtimeHeader.hour)}',
+          style: TextStyle(
+          fontSize: 30.0, 
+          fontWeight: FontWeight.bold,)
+        ),
+        automaticallyImplyLeading: false,
     ),
     body: IndexedStack(
       index: _selectedIndex,
@@ -497,6 +549,14 @@ class MainScreen extends State<HomeScreen>{
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),
           ),
+          ElevatedButton.icon(
+            onPressed: () => showTimeCalculator(),
+            icon: Icon(Icons.bed, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Find your Bedtime', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.primary,
+            ),
+          ),
           Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -507,7 +567,7 @@ class MainScreen extends State<HomeScreen>{
                 backgroundColor: Theme.of(context).colorScheme.primary,
                 child: Icon(Icons.calendar_month),
                 )
-          ],)
+          ],),
         ],
       ),
     );
