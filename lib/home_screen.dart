@@ -11,6 +11,7 @@ import '../presenter/level_presenter.dart';
 import 'package:time_picker_spinner/time_picker_spinner.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../presenter/notification_presenter.dart';
+import '../view/calendar_screen.dart';
 
 enum ChartMetric { quality, wakeupTime }
 enum TimeFrame { week, month }
@@ -402,9 +403,26 @@ class MainScreen extends State<HomeScreen>{
   });
 }
 
+  //Logic for the buttons that will switch screens (basically(exactly) the same as our main_navigation logic)
+  int _selectedIndex = 0;
+
+  void _onItemTapped(int index){
+    setState(() {
+       if (_selectedIndex == index && index == 1) { 
+      }
+      _selectedIndex = index;
+    });
+  }
+
+  final List<Widget> screens = [
+    const HomeScreen(),
+    const CalendarScreen(),
+  ];
 
   @override
   Widget build(BuildContext context){
+    
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
@@ -415,7 +433,19 @@ class MainScreen extends State<HomeScreen>{
         ),
         automaticallyImplyLeading: false,
     ),
-    body: Padding(
+    body: IndexedStack(
+      index: _selectedIndex,
+      children: [
+        _buildHomeScreen(),
+        CalendarScreen(),
+      ]
+    )
+    );
+  }
+  
+  //logic to build the homescreen so that screen navigation can happen within an indexed stack
+  Widget _buildHomeScreen(){
+    return Padding(
       padding: const EdgeInsets.all(24.0),
       child: ListView(
         children: [
@@ -446,9 +476,20 @@ class MainScreen extends State<HomeScreen>{
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),
           ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              FloatingActionButton(
+                heroTag: 'calendar',
+                onPressed: () => _onItemTapped(1),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                child: Icon(Icons.calendar_month),
+                )
+          ],)
         ],
       ),
-    ),
     );
   }
+
 }

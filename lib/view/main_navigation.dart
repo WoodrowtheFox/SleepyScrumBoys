@@ -32,7 +32,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
 
     final List<Widget> screens = [
     HomeScreen(),
-    CalendarScreen(),
     DailyView(),
     CaffeineEntryScreen(),
     ScreenTimeView(),
@@ -55,10 +54,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: 'Home'
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.calendar_month),
-            label: 'Calendar',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.restaurant),
