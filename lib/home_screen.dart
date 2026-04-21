@@ -450,8 +450,8 @@ class MainScreen extends State<HomeScreen>{
                 TextButton(
                   onPressed: () async{
                     wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
-
-                    bedtimeHeader = calc.optimalSleepTime();
+                    calc.desiredWakeUpTime = wakeupTime;
+                    bedtimeHeader = calc.calculateSleepTime();
                     final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds
 
                     await notificationPresenter.scheduleBedtimeNotification(demoTime);// schedule bedtime notification based on the new sleep record 
@@ -469,13 +469,15 @@ class MainScreen extends State<HomeScreen>{
   });
   }
 
+  String _getPeriod(int hour) => hour < 12 ? 'AM' : 'PM';
+
 
   @override
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('Bedtime: ' + _getPMTime(bedtimeHeader.hour).toString().padLeft(2, '0') + ":" + bedtimeHeader.minute.toString().padLeft(2, '0') + "PM",
+        title: Text('Bedtime: ${_getPMTime(bedtimeHeader.hour)}:${bedtimeHeader.minute.toString().padLeft(2, '0')} ${_getPeriod(bedtimeHeader.hour)}',
           style: TextStyle(
           fontSize: 30.0, 
           fontWeight: FontWeight.bold,)
