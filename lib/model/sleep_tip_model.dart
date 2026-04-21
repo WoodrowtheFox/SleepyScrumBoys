@@ -3,10 +3,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class TipModel {
   List<String> relax_ids;
+  List<String> relax_titles;
   String? userID;
 
   TipModel({
     required this.relax_ids,
+    required this.relax_titles,
     this.userID,
   });
 
@@ -26,12 +28,13 @@ class TipModel {
       final data = doc.data();
       return TipModel(
         relax_ids: List<String>.from(data['relaxID'] ?? []),
+        relax_titles: List<String>.from(data['relaxtitles'] ?? []),
         userID: data['userID'] ?? '',
       );
     }).toList();
   }
 
-  static Future<void> addrelaxingvideo(List<String> relax) async {
+  static Future<void> addrelaxingvideo(List<String> relax, List<String> relax_title) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
     
@@ -40,17 +43,20 @@ class TipModel {
     await _firestore.collection('youtube_ids').doc(userId).set({
       'userID' : userId,
       'relaxID' : relax,
+      'relaxtitles' : relax_title,
     });
   }
   Future<void> deleterelaxing(String id) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
-
-    relax_ids.remove(id);
+    int index = relax_ids.indexOf(id);
+    relax_ids.remove(index);
+    relax_titles.remove(index);
 
     await _firestore.collection('youtube_ids').doc(userId).set({
       'userID' : userId,
       'relaxID' : relax_ids,
+      'relaxtitles' : relax_titles
     });
   }
 }

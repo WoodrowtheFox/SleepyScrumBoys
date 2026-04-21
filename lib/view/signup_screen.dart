@@ -4,6 +4,8 @@ import '../presenter/auth_presenter.dart';
 import 'login_screen.dart';
 import 'main_navigation.dart'; 
 import '../presenter/profile_presenter.dart';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 
 class SignupScreen extends StatefulWidget{
   const SignupScreen({super.key});
@@ -37,6 +39,8 @@ class _SignupScreenState extends State<SignupScreen> {
     } else{
       await _profilepresenter.addProfile(' ', ' ', ' ', ' ');
       await _levelpresenter.initlevel();
+      await _levelpresenter.updatelevel(50);
+      AlertController.show("Points Notification", "You got 50 points!", TypeAlert.success);
       Navigator.push(
         context,
         MaterialPageRoute(builder: (_) => const MainNavigationScreen()));

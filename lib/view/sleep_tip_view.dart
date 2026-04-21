@@ -1,7 +1,13 @@
+import 'dart:async';
+import 'package:flutter/services.dart';
+import 'package:flutter_application_1/model/sleep_tip_model.dart';
+import 'package:flutter_application_1/presenter/level_presenter.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../presenter/sleep_tip_presenter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 
 class TipView extends StatefulWidget{
   const TipView({super.key});
@@ -11,13 +17,19 @@ class TipView extends StatefulWidget{
 }
 
 final TipPresenter tipAndRelaxPresenter = TipPresenter();
+final LevelPresenter levelPresenter = LevelPresenter();
 
 class _Videos extends State<TipView> {
   bool _isLoading = true;
 
+  int temp = 0;
+  List<int> min = List.generate(600, (index) => index + 1);
+
   final youtube = TextEditingController();
   String? videoid;
   String? deleteid;
+
+  List<YoutubePlayerController> thumbnails = [];
 
   @override
   void initState() {
@@ -26,9 +38,41 @@ class _Videos extends State<TipView> {
     loadvideos();
   }
 
+  @override
+  void dispose() {
+  for (var controller in thumbnails) {
+    controller.dispose();
+  }
+  super.dispose();
+}
+
   Future<void> loadvideos() async {
     try {
       await tipAndRelaxPresenter.loadvideos();
+
+      for(var controller in thumbnails){
+        controller.dispose();
+      }
+
+      thumbnails.clear();
+
+      final videos = tipAndRelaxPresenter.video;
+      if(videos.isNotEmpty){
+      for(String i in tipAndRelaxPresenter.video[0].relax_ids){
+        String? id = YoutubePlayer.convertUrlToId(i);
+        var controller = YoutubePlayerController(initialVideoId: id ?? '', flags: YoutubePlayerFlags(autoPlay: false, mute: false));
+        controller.addListener(() {
+          if (mounted && controller.metadata.title.isNotEmpty) {
+            setState(() {});
+          }
+        });
+        
+        thumbnails.add(controller);
+    }
+    Future.delayed(const Duration(seconds: 5), () {
+        if (mounted) setState(() {});
+      });
+    }
     } catch (e) {
     } finally {
       if (mounted) {
@@ -66,6 +110,8 @@ class _Videos extends State<TipView> {
               TextButton(
               onPressed: () async{
                   await tipAndRelaxPresenter.addrelaxingvideo(videoid ?? '');
+                  await levelPresenter.updatelevel(100);
+                  AlertController.show("Points Notification", "You got 100 points!", TypeAlert.success);
                   setState((){loadvideos();});
                   Navigator.pop(context);
               },
@@ -110,10 +156,10 @@ class _Videos extends State<TipView> {
                   items: [
                     const DropdownMenuItem<String>(
                       value: ' ',
-                      child: Text('Please select the video URL'),
+                      child: Text('Please select the video title'),
                     ),
-                    ...tipAndRelaxPresenter.video[0].relax_ids.map(
-                      (name) => DropdownMenuItem(value: name, child: Text(name.toString())),
+                    ...thumbnails.map(
+                      (name) => DropdownMenuItem(value: name.metadata.title, child: Text(name.metadata.title)),
                     ),
                   ],
                 ),),
@@ -135,16 +181,50 @@ class _Videos extends State<TipView> {
   });
   }
 
+  void handletimer() {
+    SystemNavigator.pop();
+  }
+
+  void settimer() {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            title: Text('How many minutes would you like your video to play?'),
+            content: SizedBox(
+              width: 75,
+              height: 200,
+              child: ListWheelScrollView(
+              itemExtent: 50,
+              onSelectedItemChanged: (value) {
+                temp = value;
+              }, 
+              children: List.generate(600, (index) => Center(child: Text('$index', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)))
+            )),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  temp = min[temp];
+                  Timer(Duration(minutes: temp), handletimer);
+                  Navigator.of(context).pop();
+                },
+                child: Text('Set Time'),
+              ),
+              TextButton (
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: Text('Close')
+              )
+            ]
+          );
+        }      
+      );
+  }
   @override
   Widget build(BuildContext context){
-    final videos = tipAndRelaxPresenter.video;
-
-    List<String> builder;
-    if(videos.isNotEmpty){builder = videos[0].relax_ids;}
-    else{builder = [];}
-
     return Scaffold(
-      appBar: AppBar(title: const Text('Sleep Tips and Relaxing Videos'),
+      appBar: AppBar(title: const Text('Your Videos'),
       actions: [
         IconButton(
           icon: const Icon(
@@ -163,11 +243,12 @@ class _Videos extends State<TipView> {
       body: 
         _isLoading
         ? const Center(child: CircularProgressIndicator())
-        : ListView.builder(
-        itemCount: builder.length,
+        : ListView.separated(
+        separatorBuilder: (context, index) => const SizedBox(height: 30),
+        itemCount: thumbnails.length,
         itemBuilder: (context, index){
-          final video_url = videos[0].relax_ids[index];
-
+          final video_url = thumbnails[index].initialVideoId;
+          final title = tipAndRelaxPresenter.video[0].relax_titles[index];
           final String? thumbID = YoutubePlayer.convertUrlToId(video_url);
 
           if (thumbID == null || thumbID.isEmpty) {
@@ -176,13 +257,29 @@ class _Videos extends State<TipView> {
             title: Text("Invalid Video URL"),
             );
           }
-          return InkWell(
-            onTap: () {
-              Navigator.of(context).push(MaterialPageRoute(builder: (context) => YoutubePlay(video_url: video_url)));
-            },
-            child: Image.network(YoutubePlayer.getThumbnail(videoId: thumbID)));
-          
+          return ElevatedButton.icon(
+          onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (context) => YoutubePlay(video_url: video_url))),
+          icon: SizedBox(
+                width: 50,
+                height: 50,
+                child: InkWell(
+                  child: Image.network(YoutubePlayer.getThumbnail(videoId: thumbID))),),
+          label: Text(title,
+                  style: TextStyle(
+                  fontSize: 20.0, )),
+          style: ElevatedButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              foregroundColor: Colors.black,
+              backgroundColor: Theme.of(context).colorScheme.primary,
+          ),
+        );          
         },
+      ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'tip_view',
+        onPressed: () => settimer(),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        child: Icon(Icons.alarm),
       ),
     );
   }
@@ -205,6 +302,7 @@ class Player extends State<YoutubePlay> {
     super.initState();
 
     final String? videoid = YoutubePlayer.convertUrlToId(widget.video_url);
+
   
   _controller = YoutubePlayerController(
     initialVideoId: videoid ?? '',
@@ -223,7 +321,7 @@ class Player extends State<YoutubePlay> {
   @override
   Widget build(BuildContext context){
     return Scaffold(
-      appBar: AppBar(title: const Text('Your Video'),),
+      appBar: AppBar(title: Text(_controller.metadata.title),),
       body: YoutubePlayer(controller: _controller)
     );
   }
