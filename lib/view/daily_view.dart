@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'caffeineView.dart';
 import 'nutritionView.dart';
 import 'stressView.dart';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 
 class DailyView extends StatefulWidget {
   const DailyView({super.key});

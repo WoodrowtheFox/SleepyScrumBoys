@@ -1,4 +1,6 @@
 import 'dart:ffi';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 import '../model/info_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -363,6 +365,7 @@ class MainScreen extends State<HomeScreen>{
                   await recordPresenter.addRecord(BedTime, wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   //For added to a users level
                   await levelPresenter.updatelevel(250);
+                  AlertController.show("Points Notification", "You got 250 points!", TypeAlert.success);
 
                   final bedtime = calc.optimalSleepTime(); // Calculate optimal bedtime based on the new sleep record
                   final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds

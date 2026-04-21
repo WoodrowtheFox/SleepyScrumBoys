@@ -28,6 +28,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  youtube_explode_dart: ^2.2.2
   usage_tracker: ^0.1.0
   time_picker_spinner: ^1.0.2
   permission_handler: ^12.0.1
@@ -37,6 +38,7 @@ dependencies:
     sdk: flutter
   flutter_local_notifications: ^18.0.0
   timezone: ^0.9.4
+  flutter_dropdown_alert: ^1.0.7
   
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -74,6 +76,15 @@ flutter:
 
   assets:
     - images/Flutter.png
+    - images/created account.png
+    - images/image of 5.png
+    - images/the number 10.png
+    - images/the number 15.png
+    - images/the number 20.png
+    - images/the number 25.png
+    - images/the number 30.png
+    - images/the number 40.png
+    - images/the number 50.png 
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
