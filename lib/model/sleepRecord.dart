@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 class SleepRecord{
   DateTime BedTime;
+  DateTime sleepTime;
   DateTime wakeupTime;
   int sleepQuality;
   bool hadDream;
@@ -14,6 +15,7 @@ class SleepRecord{
   
   SleepRecord({
     DateTime? BedTime,
+    required this.sleepTime,
     required this.wakeupTime,
     required this.sleepQuality,
     this.hadDream = false,
@@ -21,6 +23,7 @@ class SleepRecord{
     required this.dreamDescription,
     required this.wakeupFeeling,
   }) : BedTime = BedTime ?? _defaultBedTime();
+
 
   static DateTime _defaultBedTime() {
     final now = DateTime.now();
@@ -43,13 +46,14 @@ class SleepRecord{
     return ["12", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"][time % 12];
   }
 
-  static Future<void> addRecord(DateTime BedTime, DateTime wakeupTime, int sleepQuality, bool hadDream, bool wasNightmare, String dreamDescription, int wakeupFeeling) async {
+  static Future<void> addRecord(DateTime BedTime, DateTime sleepTime, DateTime wakeupTime, int sleepQuality, bool hadDream, bool wasNightmare, String dreamDescription, int wakeupFeeling) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
     
     await _firestore.collection('records').add({
       'userID' :userId,
       'BedTime': BedTime,
+      'sleepTime' : sleepTime,
       'wakeupTime': wakeupTime,
       'sleepQuality': sleepQuality,
       'hadDream': hadDream,
@@ -72,6 +76,7 @@ class SleepRecord{
       final data = doc.data();
       return SleepRecord(
         BedTime: (data['BedTime'] as Timestamp?)?.toDate() ?? DateTime.now().subtract(const Duration(hours: 8)),
+        sleepTime: (data['sleepTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
         wakeupTime: (data['wakeupTime'] as Timestamp?)?.toDate() ?? DateTime.now(),
         sleepQuality: data['sleepQuality'] as int? ?? 0,
         hadDream: data['hadDream'] as bool? ?? false,

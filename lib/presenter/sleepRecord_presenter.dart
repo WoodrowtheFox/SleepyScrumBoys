@@ -13,10 +13,11 @@ class RecordPresenter {
       ..addAll(fetched);
   }
 
-  Future<void> addRecord(DateTime Bedtime, DateTime wakeupTime, int sleepQuality, bool hadDream, bool wasNightmare, String dreamDescription, int wakeupFeeling) async {
-      await SleepRecord.addRecord(Bedtime, wakeupTime, sleepQuality, hadDream, wasNightmare, dreamDescription, wakeupFeeling);
+  Future<void> addRecord(DateTime Bedtime,DateTime sleepTime, DateTime wakeupTime, int sleepQuality, bool hadDream, bool wasNightmare, String dreamDescription, int wakeupFeeling) async {
+      await SleepRecord.addRecord(Bedtime, sleepTime, wakeupTime, sleepQuality, hadDream, wasNightmare, dreamDescription, wakeupFeeling);
       _records.add(SleepRecord(
         BedTime: Bedtime,
+        sleepTime: sleepTime,
         wakeupTime: wakeupTime,
         sleepQuality: sleepQuality,
         hadDream: hadDream,

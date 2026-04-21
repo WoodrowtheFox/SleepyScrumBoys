@@ -345,6 +345,7 @@ final time = TextEditingController();
 
   List<bool> boolvals = [false, true];
   DateTime BedTime = DateTime.now().subtract(const Duration(hours: 8));
+  DateTime sleepTime = DateTime.now();
   DateTime wakeupTime = DateTime.now(); 
   int? sleepQuality; 
   bool? hadDream; 
@@ -365,6 +366,19 @@ final time = TextEditingController();
             child: ListView(
             children: <Widget>[
               Text("When did you wake up?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
+              Text("When did you go to sleep?", style: TextStyle(fontSize: 18)),
               Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
               TextButton(
               onPressed: () async {
@@ -496,7 +510,8 @@ final time = TextEditingController();
               TextButton(
               onPressed: () async{
                   wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
-                  await recordPresenter.addRecord(BedTime, wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  sleepTime = DateTime(sleepTime.year, sleepTime.month, sleepTime.day - 1, sleepTime.hour, sleepTime.minute);
+                  await recordPresenter.addRecord(BedTime, sleepTime, wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   await levelPresenter.updatelevel(250);
                   AlertController.show("Points Notification", "You got 250 points!", TypeAlert.success);
                   setState((){});

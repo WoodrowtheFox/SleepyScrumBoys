@@ -48,6 +48,7 @@ class MainScreen extends State<HomeScreen>{
   final time = TextEditingController();
 
   TimeOfDay waketime = TimeOfDay.now();
+  TimeOfDay sleeptime = TimeOfDay.now();
 
   List<int> rating = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
@@ -55,6 +56,7 @@ class MainScreen extends State<HomeScreen>{
 
   DateTime BedTime = DateTime.now().subtract(const Duration(hours: 8));
   DateTime wakeupTime = DateTime.now(); 
+  DateTime sleepTime = DateTime.now();
   int? sleepQuality; 
   bool? hadDream; 
   bool? wasNightmare; 
@@ -241,6 +243,19 @@ class MainScreen extends State<HomeScreen>{
               },
               child: const Text('Enter Time'),
               ),
+              Text("When did you go to sleep?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${sleeptime.hour}:${sleeptime.minute}", style: TextStyle(fontSize: 18)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {sleeptime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
               Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
@@ -360,7 +375,11 @@ class MainScreen extends State<HomeScreen>{
               TextButton(
               onPressed: () async{
                   wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
-                  await recordPresenter.addRecord(BedTime, wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  sleepTime = DateTime(sleepTime.year, sleepTime.month, sleepTime.day, sleeptime.hour, sleeptime.minute);
+                  if(sleepTime.hour > 11){
+                    sleepTime = DateTime(sleepTime.year, sleepTime.month, sleepTime.day - 1, sleeptime.hour, sleeptime.minute);
+                  }
+                  await recordPresenter.addRecord(BedTime, sleepTime, wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   //For added to a users level
                   await levelPresenter.updatelevel(250);
                   AlertController.show("Points Notification", "You got 250 points!", TypeAlert.success);
