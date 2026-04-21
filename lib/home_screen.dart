@@ -445,13 +445,14 @@ class MainScreen extends State<HomeScreen>{
 
     return Scaffold(
       appBar: AppBar(
-        centerTitle: true,
-        title: Text('Bedtime: ' + _getPMTime(calc.optimalSleepTime().hour) + ":" + calc.optimalSleepTime().minute.toString().padLeft(2, '0') + "PM",
-          style: TextStyle(
-          fontSize: 30.0, 
-          fontWeight: FontWeight.bold,)
-        ),
-        automaticallyImplyLeading: false,
+        title: Text("Hi i'm the appbar!")
+        //centerTitle: true,
+        //title: Text('Bedtime: ' + _getPMTime(calc.optimalSleepTime().hour) + ":" + calc.optimalSleepTime().minute.toString().padLeft(2, '0') + "PM",
+          //style: TextStyle(
+          //fontSize: 30.0, 
+          //fontWeight: FontWeight.bold,)
+        //),
+        //automaticallyImplyLeading: false,
     ),
     body: IndexedStack(
       index: _selectedIndex,
@@ -469,8 +470,8 @@ class MainScreen extends State<HomeScreen>{
       padding: const EdgeInsets.all(24.0),
       child: ListView(
         children: [
+          
           //This is where relevant data will appear
-
           //Graph
           const Text("Sleep Trends", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 10),
