@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../presenter/daily_presenter.dart';
+import '../presenter/stressPresenter.dart';
 
 class StressEntryScreen extends StatefulWidget {
   const StressEntryScreen({super.key});
@@ -9,13 +9,11 @@ class StressEntryScreen extends StatefulWidget {
 }
 
 class _StressEntryScreenState extends State<StressEntryScreen> {
-  final DailyPresenter dailyPresenter = DailyPresenter();
+  final StressPresenter stressPresenter = StressPresenter();
   double? stresslevel;
 
   Future<void> _save() async {
-    final date = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
-    // Use updateDaily with minimal placeholders while only setting stresslevel
-    await dailyPresenter.updateDaily(date, 0, 'None', DateTime.now(), 0.0, 0.0, date, stresslevel ?? 0.0);
+    await stressPresenter.addStressEntry(stresslevel ?? 0.0);
     if (mounted) Navigator.of(context).pop();
   }
 

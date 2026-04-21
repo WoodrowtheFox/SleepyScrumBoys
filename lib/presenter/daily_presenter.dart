@@ -1,4 +1,8 @@
 import '../model/daily_model.dart';
+import 'package:flutter/material.dart';
+import '../view/caffeineView.dart';
+import '../view/nutritionView.dart';
+import '../view/stressView.dart';
 
 final List<DailyModel> _dailies = [];
 
@@ -14,33 +18,23 @@ class DailyPresenter {
   }
 
   Future<void> LoadDailies() async {
-    await LoadDailies();
+    await loadDaily();
   }
 
-  Future<DailyModel?> getDaily(int index) async {
+  DailyModel? getDaily(int index) {
     if (index < 0 || index >= _dailies.length) return null;
     return _dailies[index];
   }
 
-  Future<void> addDaily(DateTime date, int total_nap_time, Map<String, DateTime> meals, double quality, double caffeine_amount, DateTime caffeine_last_consumed, double stresslevel) async {
-    await DailyModel.addDaily(date, total_nap_time, meals, quality, caffeine_amount, caffeine_last_consumed, stresslevel);
-    _dailies.add(DailyModel(
-      date: date, 
-      total_nap_time : total_nap_time, 
-      meals : meals, 
-      quality : [quality], 
-      caffeine_amount : caffeine_amount, 
-      caffeine_last_consumed : caffeine_last_consumed,
-      stressLevel : stresslevel
-    ));
+  void navigateToCaffeine(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CaffeineEntryScreen()));
   }
 
-  Future<void> deleteDaily(DailyModel entry) async {
-    await DailyModel.deletedaily(entry);
-    dailies.remove(entry);
+  void navigateToStress(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const StressEntryScreen()));
   }
 
-  Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, double addedquality, double addedCaffiene, DateTime caffeine_last_consumed, double stresslevel) async {
-    await DailyModel.updateDaily(date, addtonap, mealname, mealtime, addedquality, addedCaffiene, caffeine_last_consumed, stresslevel);
+  void navigateToNutrition(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NutritionEntryScreen()));
   }
 }

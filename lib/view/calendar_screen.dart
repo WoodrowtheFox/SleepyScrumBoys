@@ -22,7 +22,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   TimeOfDay waketime = TimeOfDay.now();
 
   String _getWeekDayName (int day) {
-    return ["M","T","W","T","F","S","S"] [day];
+    return ["M","TU","W","TH","F","SAT","SUN"] [day];
   }
 
   String _getMonthName (int month) {
@@ -41,6 +41,12 @@ class _CalendarScreenState extends State<CalendarScreen> {
   void _refreshRecords() {
     _controller.removeWhere((_) => true);
     _addRecords();
+    setState(() {});
+  }
+
+  void _refreshDailies() {
+    _controller.removeWhere((_) => true);
+    _addDailies();
     setState(() {});
   }
 
@@ -73,24 +79,24 @@ class _CalendarScreenState extends State<CalendarScreen> {
     }
   }
 
-void addDailies() {
+void _addDailies() {
   for (int i = 0; i < daily_presenter.dailies.length; i++) {
     final daily = daily_presenter.getDaily(i);
     final date = daily?.date;
-    final title = daily?.title;
-    if (date == null || title == null) continue;
+    if (date == null) continue;
     _controller.add(
-      CalendarEventData(
-        title: title,
-        description: "Daily Entry",
-        date: DateTime(date.year, date.month, date.day),
-        startTime: DateTime(date.year, date.month, date.day, 0, 0),
-        endTime: DateTime(date.year, date.month, date.day, 23, 59),
-        color: Theme.of(context).colorScheme.secondary,
-      ),
-    );
+        CalendarEventData(
+          title: "Daily Summary",
+          description: "Summary for ${date.month}/${date.day}/${date.year}",
+          date: DateTime(date.year, date.month, date.day),
+          startTime: DateTime(date.year, date.month, date.day, 0, 0),
+          endTime: DateTime(date.year, date.month, date.day, 23, 59),
+          color: Theme.of(context).colorScheme.secondary,
+        ),
+      );
+    }
   }
-}
+
 
  void _deleteRecord() {
   sleep_model.SleepRecord? localDeleteIndex;
@@ -181,7 +187,7 @@ void addDailies() {
           icon: const Icon(
             Icons.delete
           ),
-          onPressed: () => _delete(),
+          onPressed: () => _deleteRecord(),
           ),
           IconButton(
             icon: const Icon(Icons.refresh),
