@@ -14,7 +14,7 @@ import 'package:time_picker_spinner/time_picker_spinner.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../presenter/notification_presenter.dart';
 
-enum ChartMetric { quality, wakeupTime }
+enum ChartMetric { quality, wakeupTime, sleepTime, duration }
 enum TimeFrame { week, month }
 
 class HomeScreen extends StatefulWidget{
@@ -90,6 +90,10 @@ class MainScreen extends State<HomeScreen>{
   double _getYValue(SleepRecord record) {
     if (_selectedMetric == ChartMetric.quality) {
       return record.sleepQuality.toDouble();
+    } else if(_selectedMetric == ChartMetric.duration){
+      return (record.wakeupTime.difference(record.sleepTime).inMinutes / 60.0).toDouble();
+    } else if(_selectedMetric == ChartMetric.sleepTime){
+      return record.sleepTime.hour + (record.sleepTime.minute / 60.0);
     } else {
       // Convert wakeup time to "hours since midnight" (e.g., 7:30 AM = 7.5)
       return record.wakeupTime.hour + (record.wakeupTime.minute / 60.0);
@@ -135,7 +139,7 @@ class MainScreen extends State<HomeScreen>{
                 showTitles: true,
                 reservedSize: 45,
                 getTitlesWidget: (value, meta) {
-                  if (_selectedMetric == ChartMetric.wakeupTime) {
+                  if (_selectedMetric == ChartMetric.wakeupTime || _selectedMetric == ChartMetric.sleepTime) {
                     // Convert decimal hours → hour + minute
                     int hour = value.floor();
                     int minute = ((value - hour) * 60).round();
@@ -152,7 +156,20 @@ class MainScreen extends State<HomeScreen>{
                       "$displayHour:$minuteStr $period",
                       style: const TextStyle(fontSize: 10),
                     );
-                  } else {
+                  } else if(_selectedMetric == ChartMetric.duration){
+                      if (value <= 0) {
+                        return const Text("0h", style: TextStyle(fontSize: 10));
+                      }
+
+                      int hours = value.floor();
+                      int minutes = ((value - hours) * 60).round();
+
+                      return Text(
+                        "${hours}h ${minutes.toString().padLeft(2, '0')}m",
+                        style: const TextStyle(fontSize: 10),
+                      );
+                  }
+                   else {
                     // Only show whole numbers for quality. 
                     // check if value is an integer so we don't draw labels between steps.
                     if (value % 1 != 0) return const SizedBox.shrink(); 
@@ -190,6 +207,7 @@ class MainScreen extends State<HomeScreen>{
               selectedColor: Theme.of(context).colorScheme.secondary,
               selected: _selectedMetric == ChartMetric.quality,
               onSelected: (s) => setState(() => _selectedMetric = ChartMetric.quality),
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             const SizedBox(width: 10),
             ChoiceChip(
@@ -197,6 +215,29 @@ class MainScreen extends State<HomeScreen>{
               selectedColor: Theme.of(context).colorScheme.secondary,
               selected: _selectedMetric == ChartMetric.wakeupTime,
               onSelected: (s) => setState(() => _selectedMetric = ChartMetric.wakeupTime),
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            const SizedBox(width: 10),
+            ChoiceChip(
+              label: const Text("Sleep Time"),
+              selectedColor: Theme.of(context).colorScheme.secondary,
+              selected: _selectedMetric == ChartMetric.sleepTime,
+              onSelected: (s) => setState(() => _selectedMetric = ChartMetric.sleepTime),
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            const SizedBox(width: 10),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ChoiceChip(
+              label: const Text("Duration"),
+              selectedColor: Theme.of(context).colorScheme.secondary,
+              selected: _selectedMetric == ChartMetric.duration,
+              onSelected: (s) => setState(() => _selectedMetric = ChartMetric.duration),
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
           ],
         ),

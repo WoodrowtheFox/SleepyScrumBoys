@@ -22,6 +22,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   sleep_model.SleepRecord? delete_index;
 
   TimeOfDay waketime = TimeOfDay.now();
+  TimeOfDay sleeptime = TimeOfDay.now();
 
   String _getWeekDayName (int day) {
     return ["M","T","W","T","F","S","S"] [day];
@@ -388,6 +389,19 @@ final time = TextEditingController();
                     initialEntryMode: TimePickerEntryMode.dial,);
                   if(timeOfDay != null){
                     setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
+              Text("When did you go to sleep?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${sleeptime.hour}:${sleeptime.minute}", style: TextStyle(fontSize: 18)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {sleeptime = timeOfDay;});}
               },
               child: const Text('Enter Time'),
               ),
