@@ -248,8 +248,9 @@ class MainScreen extends State<HomeScreen>{
                   if(timeOfDay != null){
                     setDialogState(() {waketime = timeOfDay;});}
               },
-              child: const Text('Enter Time'),
+              child: const Text('Click to Change Time'),
               ),
+              Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
               Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
@@ -276,6 +277,7 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
+                Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
                 Text("Did you have a Dream?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
@@ -302,6 +304,7 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
+                Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
                 Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
@@ -328,18 +331,21 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
+                Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
+              Text("Please describe your dream", style: TextStyle(fontSize: 18)),
               TextField(
                 controller: dream,
                 autofocus:  true,
                 decoration: 
                 const InputDecoration(
-                  hintText: 'Please describe your dream',
-                  contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
+                  hintText: 'Ex: I was flying over a city but then I fell and woke up right before hitting the ground.',
+                  contentPadding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 10.0),
                 ),
                 onChanged: (value){
                 dreamDescription = value;
                 }
               ),
+              Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
               Text("How did you feel waking up?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
@@ -366,6 +372,7 @@ class MainScreen extends State<HomeScreen>{
                     ),
                   ],
                 ),),
+                Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
               TextButton(
               onPressed: () async{
                   wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import '../presenter/daily_presenter.dart';
+import '../presenter/stressPresenter.dart';
 import 'package:flutter_dropdown_alert/alert_controller.dart';
 import 'package:flutter_dropdown_alert/model/data_alert.dart';
 import '../presenter/level_presenter.dart';
+import '../presenter/daily_presenter.dart';
 final LevelPresenter levelPresenter = LevelPresenter();
+final DailyPresenter daily_presenter = DailyPresenter();
 
 class StressEntryScreen extends StatefulWidget {
   const StressEntryScreen({super.key});
@@ -13,7 +15,7 @@ class StressEntryScreen extends StatefulWidget {
 }
 
 class _StressEntryScreenState extends State<StressEntryScreen> {
-  final DailyPresenter dailyPresenter = DailyPresenter();
+  final StressPresenter stressPresenter = StressPresenter();
   double? stresslevel;
 
   Future<void> _save() async {
@@ -21,7 +23,7 @@ class _StressEntryScreenState extends State<StressEntryScreen> {
     AlertController.show("Points Notification", "You got 50 points!", TypeAlert.success);
     final date = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
     // Use updateDaily with minimal placeholders while only setting stresslevel
-    await dailyPresenter.updateDaily(date, 0, 'None', DateTime.now(), 0.0, 0.0, date, stresslevel ?? 0.0);
+    await daily_presenter.updateDaily(date, 0, 'None', DateTime.now(), 0.0, 0.0, date, stresslevel ?? 0.0);
     if (mounted) Navigator.of(context).pop();
   }
 

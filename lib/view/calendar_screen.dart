@@ -2,6 +2,8 @@ import 'package:calendar_view/calendar_view.dart';
 import 'package:flutter/material.dart';
 import '../presenter/sleepRecord_presenter.dart';
 import '../model/sleepRecord.dart' as sleep_model;
+import '../presenter/daily_presenter.dart';
+import '../model/daily_model.dart' as daily_model;
 import 'package:flutter_dropdown_alert/alert_controller.dart';
 import 'package:flutter_dropdown_alert/model/data_alert.dart';
 import '../presenter/level_presenter.dart';
@@ -24,7 +26,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   TimeOfDay waketime = TimeOfDay.now();
 
   String _getWeekDayName (int day) {
-    return ["M","T","W","T","F","S","S"] [day];
+    return ["M","TU","W","TH","F","SAT","SUN"] [day];
   }
 
   String _getMonthName (int month) {
@@ -36,11 +38,19 @@ class _CalendarScreenState extends State<CalendarScreen> {
     _controller = EventController();
     _addRecords();
     _refreshRecords();
+    _addDailies();
+    _refreshDailies();
   }
 
   void _refreshRecords() {
     _controller.removeWhere((_) => true);
     _addRecords();
+    setState(() {});
+  }
+
+  void _refreshDailies() {
+    _controller.removeWhere((_) => true);
+    _addDailies();
     setState(() {});
   }
 
@@ -59,7 +69,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
       _controller.add(
         CalendarEventData(
-          title: "Record",
+          title: "Sleep Record",
           description:
               "Bedtime: ${BedTime?.hour}:${BedTime?.minute}\nWakeup Time: ${wakeupTime.hour}:${wakeupTime.minute}\n"
               "Sleep Quality: $sleepQuality\nDream Status: $hadDream\n"
@@ -72,9 +82,28 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
       );
     }
-  } 
+  }
 
- void _delete() {
+void _addDailies() {
+  for (int i = 0; i < daily_presenter.dailies.length; i++) {
+    final daily = daily_presenter.getDaily(i);
+    final date = daily?.date;
+    if (date == null) continue;
+    _controller.add(
+        CalendarEventData(
+          title: "Daily Summary",
+          description: "Summary for ${date.month}/${date.day}/${date.year}",
+          date: DateTime(date.year, date.month, date.day),
+          startTime: DateTime(date.year, date.month, date.day, 0, 0),
+          endTime: DateTime(date.year, date.month, date.day, 23, 59),
+          color: Theme.of(context).colorScheme.secondary,
+        ),
+      );
+    }
+  }
+
+
+ void _deleteRecord() {
   sleep_model.SleepRecord? localDeleteIndex;
 
   showDialog(
@@ -163,7 +192,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           icon: const Icon(
             Icons.delete
           ),
-          onPressed: () => _delete(),
+          onPressed: () => _deleteRecord(),
           ),
           IconButton(
             icon: const Icon(Icons.refresh),
@@ -338,6 +367,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
   }
 
 final RecordPresenter  recordPresenter = RecordPresenter();
+final DailyPresenter daily_presenter = DailyPresenter();
 final dream = TextEditingController();
 final time = TextEditingController();
 
@@ -375,8 +405,9 @@ final time = TextEditingController();
                   if(timeOfDay != null){
                     setDialogState(() {waketime = timeOfDay;});}
               },
-              child: const Text('Enter Time'),
+              child: const Text('Click to Change Time'),
               ),
+              Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
               Text("What was your Sleep Quality?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
@@ -403,6 +434,7 @@ final time = TextEditingController();
                     ),
                   ],
                 ),),
+                Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
                 Text("Did you have a Dream?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
@@ -429,6 +461,7 @@ final time = TextEditingController();
                     ),
                   ],
                 ),),
+                Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
                 Text("If you did, was it a nightmare?", style: TextStyle(fontSize: 18)),
                 SizedBox(
                 height: 40,
@@ -455,18 +488,21 @@ final time = TextEditingController();
                     ),
                   ],
                 ),),
+                Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
+              Text("Please describe your dream", style: TextStyle(fontSize: 18)),
               TextField(
                 controller: dream,
                 autofocus:  true,
                 decoration: 
                 const InputDecoration(
-                  hintText: 'Please describe your dream',
-                  contentPadding: EdgeInsets.symmetric(vertical: 25.0, horizontal: 10.0),
+                  hintText: 'Ex: I was flying over a city but then I fell and woke up right before hitting the ground.',
+                  contentPadding: EdgeInsets.symmetric(vertical: 15.0, horizontal: 10.0),
                 ),
                 onChanged: (value){
                 dreamDescription = value;
                 }
               ),
+              Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
               Text("How did you feel waking up?", style: TextStyle(fontSize: 18)),
               SizedBox(
                 height: 40,
@@ -493,6 +529,7 @@ final time = TextEditingController();
                     ),
                   ],
                 ),),
+                 Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
               TextButton(
               onPressed: () async{
                   wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);

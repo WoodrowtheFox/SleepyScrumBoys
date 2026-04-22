@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_database/firebase_database.dart';
+import 'daily_model.dart';
 
 class CaffeineEntry {
   final double caffeineAmount; //mg of caffeine to be inputted
@@ -18,10 +19,12 @@ class CaffeineEntry {
   static Future<void> addCaffeineEntry(CaffeineEntry entry) async {
     final user = FirebaseAuth.instance.currentUser;
     if (user != null) {
-      await FirebaseFirestore.instance.collection('caffeineEntries').add({
+      final dailyRef = await DailyModel.getOrCreateDailyDoc(entry.date!);
+      await _firestore.collection('caffeineEntries').add({
         'caffeineAmount' : entry.caffeineAmount,
         'date' : entry.date,
         'userID' : user.uid,
+        'dailyID' : dailyRef.id,
       });
     }
   }
