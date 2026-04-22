@@ -4,6 +4,8 @@ import '../presenter/profile_presenter.dart';
 import 'login_screen.dart';
 import '../presenter/level_presenter.dart';
 import 'package:flutter/src/painting/image_provider.dart';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 
 final AuthPresenter _presenter = AuthPresenter();
 final ProfilePresenter _profilePresenter = ProfilePresenter();
@@ -34,7 +36,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
 
   List<String> gender_options = ['Male', 'Female', 'Non-binary', 'Other'];
   List<int> numbers = List.generate(99, (index) => index + 1);
-  List<int> weight = List.generate(500, (index) => index + 1);
+  List<int> weight = List.generate(600, (index) => index + 1);
 
   int temp = 0;
   String name_var = '';
@@ -114,7 +116,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               onSelectedItemChanged: (value) {
                 temp = value;
               }, 
-              children: List.generate(99, (index) => Center(child: Text('$index')))
+              children: List.generate(99, (index) => Center(child: Text('$index', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)))
             )),
             actions: [
               TextButton(
@@ -190,7 +192,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               onSelectedItemChanged: (value) {
                 temp = value;
               }, 
-              children: List.generate(500, (index) => Center(child: Text('$index')))
+              children: List.generate(500, (index) => Center(child: Text('$index', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)))
             )),
             actions: [
               TextButton(
@@ -230,7 +232,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
               onSelectedItemChanged: (value) {
                 temp = value;
               }, 
-              children: List.generate(99, (index) => Center(child: Text('$index')))
+              children: List.generate(99, (index) => Center(child: Text('$index', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)))
             )),
             actions: [
               TextButton(
@@ -272,7 +274,7 @@ class _ProfileScreenState extends State<ProfileScreen>{
                 temp = value;
               }, 
               children: 
-              [Center(child: Text('Male')), Center(child: Text('Female')), Center(child: Text('Non-binary')), Center(child: Text('Other'))]
+              [Center(child: Text('Male', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)), Center(child: Text('Female', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)), Center(child: Text('Non-binary', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),)), Center(child: Text('Other', style: TextStyle(fontSize: 24.0, fontWeight: FontWeight.bold,),))]
             ),),
             actions: [
               TextButton(
@@ -315,6 +317,8 @@ class _ProfileScreenState extends State<ProfileScreen>{
               TextButton(
                 onPressed: () async {
                   await _profilePresenter.updateimage(url_cont.text.trim());
+                  await _levelPresenter.updatelevel(150);
+                  AlertController.show("Points Notification", "You got 150 points!", TypeAlert.success);
                   Navigator.of(context).pop();
                   setState(() {
                     url = url_cont.text.trim();

@@ -102,14 +102,7 @@ class Leaderboard extends State<LeaderboardView> {
       }
     }}
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Sleep Leaderboard'),
-        actions: [
-          IconButton(
-            onPressed: reload, 
-            icon: Icon(Icons.refresh))
-        ],
-        ),
+      appBar: AppBar(title: Text('Sleep Leaderboard'),),
       body: 
         _isLoading
         ? const Center(child: CircularProgressIndicator())
@@ -131,6 +124,12 @@ class Leaderboard extends State<LeaderboardView> {
           ),
           );
         },
+      ),
+      floatingActionButton: FloatingActionButton(
+        heroTag: 'leaderboard',
+        onPressed: () => reload(),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        child: Icon(Icons.refresh),
       ),
     );
   } 

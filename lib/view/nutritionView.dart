@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import '../presenter/nutritionPresenter.dart';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
+import '../presenter/level_presenter.dart';
+final LevelPresenter levelPresenter = LevelPresenter();
 
 class NutritionEntryScreen extends StatefulWidget {
   const NutritionEntryScreen({super.key});
@@ -19,6 +23,8 @@ class _NutritionEntryScreenState extends State<NutritionEntryScreen> {
   final List<double> levels = [1,2,3,4,5,6,7,8,9,10].map((e)=>e.toDouble()).toList();
 
   Future<void> _save() async {
+    await levelPresenter.updatelevel(50);
+    AlertController.show("Points Notification", "You got 50 points!", TypeAlert.success);
     final date = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
     await nutritionPresenter.addNutritionRecord(satietyScale ?? 0.0, qualityScale ?? 0.0, date, wasHighFat ?? false, wasHighSugar ?? false, wasHighProtein ?? false);
     if (mounted) Navigator.of(context).pop();

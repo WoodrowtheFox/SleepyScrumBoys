@@ -1,4 +1,6 @@
 import 'dart:ffi';
+import 'package:flutter_dropdown_alert/alert_controller.dart';
+import 'package:flutter_dropdown_alert/model/data_alert.dart';
 import '../model/info_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -51,6 +53,9 @@ class MainScreen extends State<HomeScreen>{
 
   List<bool> boolvals = [false, true];
 
+  DateTime bedtimeHeader = DateTime.now().subtract(const Duration(hours: 8));
+
+  DateTime BedTime = DateTime.now().subtract(const Duration(hours: 8));
   DateTime wakeupTime = DateTime.now(); 
   int? sleepQuality; 
   bool? hadDream; 
@@ -106,6 +111,8 @@ class MainScreen extends State<HomeScreen>{
       height: 300,
       child: LineChart(
         LineChartData(
+          minY: _selectedMetric == ChartMetric.quality ? 1 : null,
+          maxY: _selectedMetric == ChartMetric.quality ? 10 : null,
           gridData: FlGridData(show: false),
           titlesData: FlTitlesData(
             topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -129,8 +136,22 @@ class MainScreen extends State<HomeScreen>{
                 reservedSize: 45,
                 getTitlesWidget: (value, meta) {
                   if (_selectedMetric == ChartMetric.wakeupTime) {
-                    // Show one decimal place for wake-up time precision (e.g., 7.5h)
-                    return Text("${value.toStringAsFixed(1)}h", style: const TextStyle(fontSize: 10));
+                    // Convert decimal hours → hour + minute
+                    int hour = value.floor();
+                    int minute = ((value - hour) * 60).round();
+
+                    // Convert to 12-hour format
+                    String period = hour < 12 ? "am" : "pm";
+                    int displayHour = hour % 12;
+                    if (displayHour == 0) displayHour = 12;
+
+                    // Format minutes with leading zero
+                    String minuteStr = minute.toString().padLeft(2, '0');
+
+                    return Text(
+                      "$displayHour:$minuteStr $period",
+                      style: const TextStyle(fontSize: 10),
+                    );
                   } else {
                     // Only show whole numbers for quality. 
                     // check if value is an integer so we don't draw labels between steps.
@@ -341,9 +362,10 @@ class MainScreen extends State<HomeScreen>{
               TextButton(
               onPressed: () async{
                   wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
-                  await recordPresenter.addRecord(wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
+                  await recordPresenter.addRecord(BedTime, wakeupTime, sleepQuality ?? 5, hadDream?? false, wasNightmare ?? false, dreamDescription ?? '', wakeupFeeling ?? 5);
                   //For added to a users level
                   await levelPresenter.updatelevel(250);
+                  AlertController.show("Points Notification", "You got 250 points!", TypeAlert.success);
 
                   final bedtime = calc.optimalSleepTime(); // Calculate optimal bedtime based on the new sleep record
                   final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds
@@ -402,13 +424,63 @@ class MainScreen extends State<HomeScreen>{
   });
 }
 
+  void showTimeCalculator(){
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+        return AlertDialog(
+          title: const Text('Bedtime Calculator'),
+          content: SizedBox(
+            height: 500,
+            width: 100, 
+            child: ListView(
+            children: <Widget>[
+              Text("What time do you want to wake up?", style: TextStyle(fontSize: 18)),
+              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
+              TextButton(
+              onPressed: () async {
+                final TimeOfDay? timeOfDay = await showTimePicker(
+                    context: context, 
+                    initialTime: waketime,
+                    initialEntryMode: TimePickerEntryMode.dial,);
+                  if(timeOfDay != null){
+                    setDialogState(() {waketime = timeOfDay;});}
+              },
+              child: const Text('Enter Time'),
+              ),
+                TextButton(
+                  onPressed: () async{
+                    wakeupTime = DateTime(wakeupTime.year, wakeupTime.month, wakeupTime.day, waketime.hour, waketime.minute);
+                    calc.desiredWakeUpTime = wakeupTime;
+                    bedtimeHeader = calc.calculateSleepTime();
+                    final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds
+
+                    await notificationPresenter.scheduleBedtimeNotification(demoTime);// schedule bedtime notification based on the new sleep record 
+                    setState((){});
+                    Navigator.pop(context);
+                },
+                child: const Text('Calculate My Bedtime'),
+              ),
+            ],
+          ),
+        ),
+        );
+      },
+    );
+  });
+  }
+
+  String _getPeriod(int hour) => hour < 12 ? 'AM' : 'PM';
+
 
   @override
   Widget build(BuildContext context){
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('Bedtime: ' + _getPMTime(calc.optimalSleepTime().hour) + ":" + calc.optimalSleepTime().minute.toString().padLeft(2, '0') + "PM",
+        title: Text('Bedtime: ${_getPMTime(bedtimeHeader.hour)}:${bedtimeHeader.minute.toString().padLeft(2, '0')} ${_getPeriod(bedtimeHeader.hour)}',
           style: TextStyle(
           fontSize: 30.0, 
           fontWeight: FontWeight.bold,)
@@ -442,6 +514,14 @@ class MainScreen extends State<HomeScreen>{
             onPressed: () => displayinfo(),
             icon: Icon(Icons.bed, color: Theme.of(context).colorScheme.onPrimary, size: 20),
             label: Text('Sleep Info', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.primary,
+            ),
+          ),
+          ElevatedButton.icon(
+            onPressed: () => showTimeCalculator(),
+            icon: Icon(Icons.bed, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+            label: Text('Find your Bedtime', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),
