@@ -26,6 +26,10 @@ class DailyPresenter {
     return _dailies[index];
   }
 
+  Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, double addedquality, double addedCaffiene, DateTime caffeine_last_consumed, double stresslevel) async {
+    await DailyModel.updateDaily(date, addtonap, mealname, mealtime, addedquality, addedCaffiene, caffeine_last_consumed, stresslevel);
+  }
+
   void navigateToCaffeine(BuildContext context) {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CaffeineEntryScreen()));
   }

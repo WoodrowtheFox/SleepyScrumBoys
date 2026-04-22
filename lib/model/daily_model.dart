@@ -45,4 +45,27 @@ class DailyModel {
       );
     }).toList();
   }
+  static Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, double addedquality, double addedCaffiene, DateTime caffeine_last_consumed, double stresslevel) async {
+    final userID = _auth.currentUser?.uid;
+    if (userID == null ) return;
+    
+
+    final QuerySnapshot snapshot = await _firestore
+    .collection('daily')
+    .where('userID', isEqualTo: userID)
+    .where('date', isEqualTo: Timestamp.fromDate(date))
+    .limit(1)
+    .get();
+
+    final docRef = snapshot.docs.first.reference;
+    
+    await docRef.update({
+      'total_nap_time' : FieldValue.increment(addtonap),
+      'meals.$mealname': mealtime,
+      'quality' : FieldValue.arrayUnion([addedquality]),
+      'caffeine_amount' : FieldValue.increment(addedCaffiene),
+      'caffeine_last' : caffeine_last_consumed,
+      'stresslevel' : stresslevel
+    });
+  }
 }
