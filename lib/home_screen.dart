@@ -1,4 +1,5 @@
 import 'dart:ffi';
+import 'package:flutter_application_1/view/daily_view.dart';
 import 'package:flutter_dropdown_alert/alert_controller.dart';
 import 'package:flutter_dropdown_alert/model/data_alert.dart';
 import '../model/info_model.dart';
@@ -13,6 +14,12 @@ import '../presenter/level_presenter.dart';
 import 'package:time_picker_spinner/time_picker_spinner.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../presenter/notification_presenter.dart';
+import '../view/calendar_screen.dart';
+import '../view/daily_view.dart';
+import '../view/screen_time_view.dart';
+import '../view/leaderboard_view.dart';
+import '../view/badge_view.dart';
+
 
 enum ChartMetric { quality, wakeupTime }
 enum TimeFrame { week, month }
@@ -431,6 +438,22 @@ class MainScreen extends State<HomeScreen>{
   });
 }
 
+  //Logic for the buttons that will switch screens (basically(exactly) the same as our main_navigation logic)
+  int _selectedIndex = 0;
+
+  void _onItemTapped(int index){
+    setState(() {
+       if (_selectedIndex == index && index == 1) { 
+      }
+      _selectedIndex = index;
+    });
+  }
+
+  final List<Widget> screens = [
+    const HomeScreen(),
+    const CalendarScreen(),
+  ];
+  
   void showTimeCalculator(){
     showDialog(
       context: context,
@@ -484,25 +507,54 @@ class MainScreen extends State<HomeScreen>{
 
   @override
   Widget build(BuildContext context){
+    
+
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text('Bedtime: ${_getPMTime(bedtimeHeader.hour)}:${bedtimeHeader.minute.toString().padLeft(2, '0')} ${_getPeriod(bedtimeHeader.hour)}',
+        title: _selectedIndex == 0 ? Text(
+          'Bedtime: ${_getPMTime(bedtimeHeader.hour)}:${bedtimeHeader.minute.toString().padLeft(2, '0')} ${_getPeriod(bedtimeHeader.hour)}',
           style: TextStyle(
           fontSize: 30.0, 
           fontWeight: FontWeight.bold,)
+        ) : Text(
+          "Sleepy Scrum Boys",
+          style: TextStyle(
+            fontSize: 30.0,
+            fontWeight: FontWeight.bold,
+          )
         ),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.home),
+            onPressed:() => _onItemTapped(0),
+          ) 
+        ],
         automaticallyImplyLeading: false,
     ),
-    body: Padding(
+    body: IndexedStack(
+      index: _selectedIndex,
+      children: [
+        _buildHomeScreen(),
+        CalendarScreen(),
+        DailyView(),
+        ScreenTimeView(),
+        LeaderboardView(),
+        BadgeView(),
+      ]
+    )
+    );
+  }
+  
+  //logic to build the homescreen so that screen navigation can happen within an indexed stack
+  Widget _buildHomeScreen(){
+    return Padding(
       padding: const EdgeInsets.all(24.0),
       child: ListView(
         children: [
+          
           //This is where relevant data will appear
-
           //Graph
-          const Text("Sleep Trends", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 10),
           _buildControls(),
           const SizedBox(height: 20),
           _buildSleepChart(),
@@ -533,9 +585,49 @@ class MainScreen extends State<HomeScreen>{
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),
           ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              FloatingActionButton(
+                heroTag: 'calendar',
+                onPressed: () => _onItemTapped(1),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                child: Icon(Icons.calendar_month),
+                ),
+              SizedBox(width: 20),
+              FloatingActionButton(
+                heroTag: 'daily',
+                onPressed: () => _onItemTapped(2),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                child: Icon(Icons.today)
+              ),
+              SizedBox(width: 20),
+              FloatingActionButton(
+                heroTag: "screen_time",
+                onPressed: () => _onItemTapped(3),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                child: Icon(Icons.schedule)
+              ),
+              SizedBox(width: 20),
+              FloatingActionButton(
+                heroTag: "leaderboard",
+                onPressed: () => _onItemTapped(4),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                child: Icon(Icons.leaderboard)
+                ),
+              SizedBox(width: 20),
+              FloatingActionButton(
+                heroTag: "badges",
+                onPressed: () => _onItemTapped(5),
+                backgroundColor: Theme.of(context).colorScheme.primary,
+                child: Icon(Icons.badge)
+                ),
+              
+          ],),
         ],
       ),
-    ),
     );
   }
+
 }
