@@ -1,37 +1,40 @@
 import '../model/daily_model.dart';
+import 'package:flutter/material.dart';
+import '../view/caffeineView.dart';
+import '../view/nutritionView.dart';
+import '../view/stressView.dart';
 
-final List<DailyModel> _dailys = [];
+final List<DailyModel> _dailies = [];
 
 class DailyPresenter {
   
-  List<DailyModel> get dailys => _dailys;
+  List<DailyModel> get dailies => _dailies;
 
   Future<void> loadDaily() async {
     final fetched = await DailyModel.fetchDailydata();
-    _dailys
+    _dailies
       ..clear()
       ..addAll(fetched);
   }
 
-  Future<void> addDaily(DateTime date, int total_nap_time, Map<String, DateTime> meals, double quality, double caffeine_amount, DateTime caffeine_last_consumed, double stresslevel) async {
-    await DailyModel.addDaily(date, total_nap_time, meals, quality, caffeine_amount, caffeine_last_consumed, stresslevel);
-    _dailys.add(DailyModel(
-      date: date, 
-      total_nap_time : total_nap_time, 
-      meals : meals, 
-      quality : [quality], 
-      caffeine_amount : caffeine_amount, 
-      caffeine_last_consumed : caffeine_last_consumed,
-      stressLevel : stresslevel
-    ));
+  Future<void> LoadDailies() async {
+    await loadDaily();
   }
 
-  Future<void> deleteDaily(DailyModel entry) async {
-    await DailyModel.deletedaily(entry);
-    dailys.remove(entry);
+  DailyModel? getDaily(int index) {
+    if (index < 0 || index >= _dailies.length) return null;
+    return _dailies[index];
   }
 
-  Future<void> updateDaily(DateTime date ,int addtonap, String mealname, DateTime mealtime, double addedquality, double addedCaffiene, DateTime caffeine_last_consumed, double stresslevel) async {
-    await DailyModel.updateDaily(date, addtonap, mealname, mealtime, addedquality, addedCaffiene, caffeine_last_consumed, stresslevel);
+  void navigateToCaffeine(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CaffeineEntryScreen()));
+  }
+
+  void navigateToStress(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const StressEntryScreen()));
+  }
+
+  void navigateToNutrition(BuildContext context) {
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NutritionEntryScreen()));
   }
 }

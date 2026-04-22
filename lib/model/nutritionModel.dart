@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_database/firebase_database.dart';
+import 'daily_model.dart';
 
 class NutritionRecord {
   final double satietyScale; //how filling the meal was on a scale of 1-10
@@ -26,6 +27,7 @@ class NutritionRecord {
     final userID = _auth.currentUser?.uid;
     if(userID == null) return;
 
+    final dailyRef = await DailyModel.getOrCreateDailyDoc(record.date ?? DateTime.now());
     await _firestore.collection('nutritionRecords').add({
       'userID' : userID,
       'date': record.date ?? DateTime.now(),
@@ -34,6 +36,7 @@ class NutritionRecord {
       'wasHighFat' : record.wasHighFat,
       'wasHighSugar': record.wasHighSugar,
       'wasHighProtein' : record.wasHighProtein,
+      'dailyID' : dailyRef.id,
     });
   }
 

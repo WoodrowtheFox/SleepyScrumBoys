@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../presenter/daily_presenter.dart';
+import '../presenter/stressPresenter.dart';
 import 'package:flutter_dropdown_alert/alert_controller.dart';
 import 'package:flutter_dropdown_alert/model/data_alert.dart';
 import '../presenter/level_presenter.dart';
@@ -13,7 +13,7 @@ class StressEntryScreen extends StatefulWidget {
 }
 
 class _StressEntryScreenState extends State<StressEntryScreen> {
-  final DailyPresenter dailyPresenter = DailyPresenter();
+  final StressPresenter stressPresenter = StressPresenter();
   double? stresslevel;
 
   Future<void> _save() async {

@@ -28,15 +28,15 @@ class DailyList extends State<DailyView> {
           alignment: WrapAlignment.center,
           children: [
             ElevatedButton(
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CaffeineEntryScreen())),
+              onPressed: () => dailyPresenter.navigateToCaffeine(context),
               child: const Text('Caffeine Entry'),
             ),
             ElevatedButton(
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const StressEntryScreen())),
+              onPressed: () => dailyPresenter.navigateToStress(context),
               child: const Text('Stress Entry'),
             ),
             ElevatedButton(
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const NutritionEntryScreen())),
+              onPressed: () => dailyPresenter.navigateToNutrition(context),
               child: const Text('Nutrition Entry'),
             ),
           ],
