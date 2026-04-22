@@ -291,7 +291,7 @@ class MainScreen extends State<HomeScreen>{
                   if(timeOfDay != null){
                     setDialogState(() {waketime = timeOfDay;});}
               },
-              child: const Text('Enter Time'),
+              child: const Text('Click to Change Time'),
               ),
               Text("When did you go to sleep?", style: TextStyle(fontSize: 18)),
               Text("Selected Time: ${sleeptime.hour}:${sleeptime.minute}", style: TextStyle(fontSize: 18)),
