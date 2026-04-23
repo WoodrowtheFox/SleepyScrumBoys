@@ -46,7 +46,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen>{
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.headphones),
-            label: 'Tip Videos'
+            label: 'Videos'
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person),

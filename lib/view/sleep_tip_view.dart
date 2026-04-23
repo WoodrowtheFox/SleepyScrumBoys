@@ -111,8 +111,9 @@ class _Videos extends State<TipView> {
               onPressed: () async{
                   await tipAndRelaxPresenter.addrelaxingvideo(videoid ?? '');
                   await levelPresenter.updatelevel(100);
+                  await loadvideos();
                   AlertController.show("Points Notification", "You got 100 points!", TypeAlert.success);
-                  setState((){loadvideos();});
+                  setState((){});
                   Navigator.pop(context);
               },
               child: const Text('Add Your Video'),
@@ -158,15 +159,16 @@ class _Videos extends State<TipView> {
                       value: ' ',
                       child: Text('Please select the video title'),
                     ),
-                    ...thumbnails.map(
-                      (name) => DropdownMenuItem(value: name.metadata.title, child: Text(name.metadata.title)),
+                    ...tipAndRelaxPresenter.video[0].relax_titles.map(
+                      (name) => DropdownMenuItem(value: name, child: Text(name)),
                     ),
                   ],
                 ),),
               TextButton(
               onPressed: () async{
                   await tipAndRelaxPresenter.deleterelaxingvideo(deleteid ?? '');
-                  setState((){loadvideos();});
+                  await loadvideos();
+                  setState((){});
                   deleteid = null;
                   Navigator.pop(context);
               },

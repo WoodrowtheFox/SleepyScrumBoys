@@ -38,8 +38,6 @@ class TipModel {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
     
-    relax.add('https://www.youtube.com/watch?v=t0kACis_dJE');
-    relax.add('https://www.youtube.com/watch?v=aSbz27tynn8');
     await _firestore.collection('youtube_ids').doc(userId).set({
       'userID' : userId,
       'relaxID' : relax,
@@ -49,14 +47,17 @@ class TipModel {
   Future<void> deleterelaxing(String id) async {
     final userId = _auth.currentUser?.uid;
     if (userId == null) return;
-    int index = relax_ids.indexOf(id);
-    relax_ids.remove(index);
-    relax_titles.remove(index);
-
+    int index = relax_titles.indexOf(id);
+    
+    if(index > -1){
+      relax_ids.removeAt(index);
+    relax_titles.removeAt(index);
+    }
+  
     await _firestore.collection('youtube_ids').doc(userId).set({
       'userID' : userId,
       'relaxID' : relax_ids,
-      'relaxtitles' : relax_titles
+      'relaxtitles' : relax_titles,
     });
   }
 }

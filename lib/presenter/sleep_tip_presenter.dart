@@ -42,6 +42,6 @@ class TipPresenter {
   }}
 
   Future<void> deleterelaxingvideo(String id) async {
-    await video[0].deleterelaxing(id);
+    await _videos[0].deleterelaxing(id);
   }
 }
