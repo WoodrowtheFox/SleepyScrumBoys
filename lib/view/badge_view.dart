@@ -94,7 +94,7 @@ class Badges extends State<BadgeView> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        heroTag: 'badges',
+        heroTag: 'badges-non-home',
         onPressed: () => reload(),
         backgroundColor: Theme.of(context).colorScheme.primary,
         child: Icon(Icons.refresh),

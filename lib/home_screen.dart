@@ -597,7 +597,7 @@ class MainScreen extends State<HomeScreen>{
                 ),
               SizedBox(width: 20),
               FloatingActionButton(
-                heroTag: 'daily',
+                heroTag: 'daily_home',
                 onPressed: () => _onItemTapped(2),
                 backgroundColor: Theme.of(context).colorScheme.primary,
                 child: Icon(Icons.today)

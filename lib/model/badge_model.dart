@@ -65,28 +65,6 @@ class BadgeModel {
       );
     }).toList();
 }
-  static Future<List<DailyModel>> fetchDailydata() async {
-    final userId = _auth.currentUser?.uid;
-    if (userId == null) return [];
-
-    final snapshot = await _firestore
-      .collection('daily')
-      .where('userID', isEqualTo: userId)
-      .get();
-
-    return snapshot.docs.map((doc) {
-      final data = doc.data();
-      return DailyModel(
-        date: (data['date'] as Timestamp?)?.toDate(),
-        total_nap_time: data['total_nap_time'] ?? 0,
-        meals: (data['meals'] as Map<String, dynamic>?)?.map((key,value) => MapEntry(key, (value as Timestamp).toDate())),
-        quality: (data['quality'] as List<dynamic>?)?.map((e) => e as double).toList(),
-        caffeine_amount: data['caffeine_amount'] ?? 0,
-        caffeine_last_consumed: (data['caffeine_last'] as Timestamp?)?.toDate(),
-        stressLevel: data['stresslevel'] ?? 0.0,
-      );
-    }).toList();
-}
 
   static Future<List<SleepRecord>> fetchRecords() async {
     final userId = _auth.currentUser?.uid;

@@ -300,7 +300,7 @@ void _addDailies() {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        heroTag: 'calender',
+        heroTag: 'calender-non-home',
         onPressed: () => _AddSleepRecord(),
         backgroundColor: Theme.of(context).colorScheme.primary,
         child: Icon(Icons.add),

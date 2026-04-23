@@ -126,7 +126,7 @@ class Leaderboard extends State<LeaderboardView> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        heroTag: 'leaderboard',
+        heroTag: 'leaderboard-non-home',
         onPressed: () => reload(),
         backgroundColor: Theme.of(context).colorScheme.primary,
         child: Icon(Icons.refresh),
