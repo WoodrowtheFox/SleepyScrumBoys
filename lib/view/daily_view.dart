@@ -27,17 +27,29 @@ class DailyList extends State<DailyView> {
           runSpacing: 16,
           alignment: WrapAlignment.center,
           children: [
-            ElevatedButton(
+            ElevatedButton.icon(
               onPressed: () => dailyPresenter.navigateToCaffeine(context),
-              child: const Text('Caffeine Entry'),
+              icon: Icon(Icons.coffee, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+              label: Text('Add Caffeine Entry', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
             ),
-            ElevatedButton(
+            ElevatedButton.icon(
               onPressed: () => dailyPresenter.navigateToStress(context),
-              child: const Text('Stress Entry'),
+              icon: Icon(Icons.emoji_emotions, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+              label: Text('Add Stress Entry', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
             ),
-            ElevatedButton(
+            ElevatedButton.icon(
               onPressed: () => dailyPresenter.navigateToNutrition(context),
-              child: const Text('Nutrition Entry'),
+              icon: Icon(Icons.restaurant, color: Theme.of(context).colorScheme.onPrimary, size: 20),
+              label: Text('Add Nutrition Entry', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Theme.of(context).colorScheme.primary,
+              ),
             ),
           ],
         ),
