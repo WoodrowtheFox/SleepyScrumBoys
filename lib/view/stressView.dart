@@ -23,7 +23,7 @@ class _StressEntryScreenState extends State<StressEntryScreen> {
     AlertController.show("Points Notification", "You got 50 points!", TypeAlert.success);
     final date = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
     // Use updateDaily with minimal placeholders while only setting stresslevel
-    await daily_presenter.updateDaily(date, 0, 'None', DateTime.now(), 0.0, 0.0, date, stresslevel ?? 0.0);
+    await stressPresenter.addStressEntry(stresslevel ?? 0.0);
     if (mounted) Navigator.of(context).pop();
   }
 

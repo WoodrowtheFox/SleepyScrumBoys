@@ -159,7 +159,7 @@ class _Times extends State<ScreenTimeView> {
         },
       ),
       floatingActionButton: FloatingActionButton(
-        heroTag: 'screen_time',
+        heroTag: 'screen time',
         onPressed: () => getUsageStats(),
         backgroundColor: Theme.of(context).colorScheme.primary,
         child: Icon(Icons.refresh),
