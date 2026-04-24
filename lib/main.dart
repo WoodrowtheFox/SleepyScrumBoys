@@ -10,6 +10,7 @@ void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   await NotificationModel.initialize();
+  await NotificationModel.initializeFCM();
   runApp(const SleepApp());
 }
 

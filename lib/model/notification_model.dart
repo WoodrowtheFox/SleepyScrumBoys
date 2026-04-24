@@ -1,6 +1,7 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
+import 'package:firebase_messaging/firebase_messaging.dart';
 
 
 class NotificationModel {
@@ -26,6 +27,8 @@ class NotificationModel {
         ?.requestExactAlarmsPermission();
   }
 
+  
+
   static Future<void> scheduleNotification(DateTime tzBedTime) async {
     
     final tz.TZDateTime bedTime = _nextInstanceOfTime(tzBedTime.hour, tzBedTime.minute); //create a time instance for bedtime
@@ -34,50 +37,12 @@ class NotificationModel {
     print('TZ bedtime: $bedTime');
     print('Current time: ${tz.TZDateTime.now(tz.local)}');
     print('30 min warning time: ${bedTime.subtract(const Duration(minutes: 30))}');
-    // await _notifications.zonedSchedule(
-    //   0,
-    //   "30 Minutes Until Bedtime",   // Schedule a notification for 30 minutes before bedtime
-    //   "Time to Wind Down",
-    //   bedTime.subtract(const Duration(minutes: 30)),
-    //   const NotificationDetails(
-    //     android: AndroidNotificationDetails(
-    //       'sleep_reminder_channel',
-    //       'Sleep Reminders',
-    //       channelDescription: 'Channel for sleep reminder notifications',
-    //       importance: Importance.max,
-    //       priority: Priority.high,
-    //     ),
-    //   ),
-    //   androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-    //   //matchDateTimeComponents: DateTimeComponents.time,
-    //   uiLocalNotificationDateInterpretation:
-    //       UILocalNotificationDateInterpretation.absoluteTime,
-    // );
 
-    // await _notifications.zonedSchedule(
-    //   1,  // Schedule a notification for bedtime
-    //   "It's Bedtime!",
-    //   "Time to Sleep",
-    //   bedTime,
-    //   const NotificationDetails(
-    //     android: AndroidNotificationDetails(
-    //       'sleep_reminder_channel',
-    //       'Sleep Reminders',
-    //       channelDescription: 'Channel for sleep reminder notifications',
-    //       importance: Importance.max,
-    //       priority: Priority.high,
-    //     ),
-    //   ),
-    //   androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-    //   //matchDateTimeComponents: DateTimeComponents.time,
-    //   uiLocalNotificationDateInterpretation:
-    //       UILocalNotificationDateInterpretation.absoluteTime,
-    // );
-
-    await _notifications.show( //hardcoded for testing purposes, will trigger after sleep record is added
-      1,
-      "It's Bedtime!",
-      "Time to Sleep",
+    await _notifications.zonedSchedule(
+      0,
+      "30 Minutes Until Bedtime",   // Schedule a notification for 30 minutes before bedtime
+      "Time to Wind Down",
+      bedTime.subtract(const Duration(minutes: 30)),
       const NotificationDetails(
         android: AndroidNotificationDetails(
           'sleep_reminder_channel',
@@ -87,7 +52,46 @@ class NotificationModel {
           priority: Priority.high,
         ),
       ),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      //matchDateTimeComponents: DateTimeComponents.time,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
     );
+
+    await _notifications.zonedSchedule(
+      1,  // Schedule a notification for bedtime
+      "It's Bedtime!",
+      "Time to Sleep",
+      bedTime,
+      const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'sleep_reminder_channel',
+          'Sleep Reminders',
+          channelDescription: 'Channel for sleep reminder notifications',
+          importance: Importance.max,
+          priority: Priority.high,
+        ),
+      ),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      //matchDateTimeComponents: DateTimeComponents.time,
+      uiLocalNotificationDateInterpretation:
+          UILocalNotificationDateInterpretation.absoluteTime,
+    );
+
+    // await _notifications.show( //hardcoded for testing purposes, will trigger after sleep record is added
+    //   1,
+    //   "It's Bedtime!",
+    //   "Time to Sleep",
+    //   const NotificationDetails(
+    //     android: AndroidNotificationDetails(
+    //       'sleep_reminder_channel',
+    //       'Sleep Reminders',
+    //       channelDescription: 'Channel for sleep reminder notifications',
+    //       importance: Importance.max,
+    //       priority: Priority.high,
+    //     ),
+    //   ),
+    // );
   }
 
 
@@ -101,4 +105,29 @@ class NotificationModel {
     }
     return scheduledDate;
   }
+
+  static Future<void> initializeFCM() async {
+    final messaging = FirebaseMessaging.instance;
+    
+    await messaging.requestPermission();
+
+    
+    
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+        _notifications.show(
+            0,
+            message.notification?.title,
+            message.notification?.body,
+            const NotificationDetails(
+                android: AndroidNotificationDetails(
+                    'admin_channel',
+                    'Admin Notifications',
+                    importance: Importance.max,
+                    priority: Priority.high,
+                ),
+            ),
+        );
+    });
+  }
 }
+

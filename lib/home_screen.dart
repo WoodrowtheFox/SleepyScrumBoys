@@ -443,8 +443,8 @@ class MainScreen extends State<HomeScreen>{
 
                   final bedtime = calc.optimalSleepTime(); // Calculate optimal bedtime based on the new sleep record
                   final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds
-
-                  await notificationPresenter.scheduleBedtimeNotification(demoTime);// schedule bedtime notification based on the new sleep record 
+                  
+                  await notificationPresenter.scheduleBedtimeNotification(bedtime);// schedule bedtime notification based on the new sleep record 
                   setState((){});
                   Navigator.pop(context);
               },
@@ -547,7 +547,7 @@ class MainScreen extends State<HomeScreen>{
                     bedtimeHeader = calc.calculateSleepTime();
                     final demoTime = DateTime.now().add(const Duration(minutes: 1)); // For testing purposes, set the bedtime notification to trigger in 5 seconds
 
-                    await notificationPresenter.scheduleBedtimeNotification(demoTime);// schedule bedtime notification based on the new sleep record 
+                    await notificationPresenter.scheduleBedtimeNotification(bedtimeHeader);// schedule bedtime notification based on the new sleep record 
                     setState((){});
                     Navigator.pop(context);
                 },
