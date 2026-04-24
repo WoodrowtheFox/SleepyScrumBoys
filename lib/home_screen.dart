@@ -616,23 +616,15 @@ class MainScreen extends State<HomeScreen>{
           //This is where relevant data will appear
           //Graph
           _buildControls(),
-          const SizedBox(height: 20),
+          const SizedBox(height: 5),
           _buildSleepChart(),
-          const SizedBox(height: 20),
-          Divider(color: Theme.of(context).dividerColor, indent: 12, endIndent: 12,),
-          SizedBox(height: 20),
+          const SizedBox(height: 5),
+          Divider(color: Theme.of(context).dividerColor, indent: 8, endIndent: 8,),
+          SizedBox(height: 5),
           ElevatedButton.icon(
             onPressed: () => _AddSleepRecord(),
             icon: Icon(Icons.add, color: Theme.of(context).colorScheme.onPrimary, size: 20),
             label: Text('Add a Sleep Record', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).colorScheme.primary,
-            ),
-          ),
-          ElevatedButton.icon(
-            onPressed: () => displayinfo(),
-            icon: Icon(Icons.bed, color: Theme.of(context).colorScheme.onPrimary, size: 20),
-            label: Text('Sleep Info', style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 20)), 
             style: ElevatedButton.styleFrom(
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),
@@ -645,45 +637,72 @@ class MainScreen extends State<HomeScreen>{
               backgroundColor: Theme.of(context).colorScheme.primary,
             ),
           ),
+          SizedBox(height: 5),
+          Divider(color: Theme.of(context).dividerColor, indent: 8, endIndent: 8,),
+          SizedBox(height: 5),
           Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              FloatingActionButton(
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                FloatingActionButton(
                 heroTag: 'calendar',
                 onPressed: () => _onItemTapped(1),
                 backgroundColor: Theme.of(context).colorScheme.primary,
                 child: Icon(Icons.calendar_month),
                 ),
+                Text("Calendar\n"),
+              ]),
               SizedBox(width: 20),
-              FloatingActionButton(
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                FloatingActionButton(
                 heroTag: 'daily_home',
                 onPressed: () => _onItemTapped(2),
                 backgroundColor: Theme.of(context).colorScheme.primary,
                 child: Icon(Icons.today)
               ),
+                Text("Daily\nEntries", textAlign: TextAlign.center,)
+              ]),
               SizedBox(width: 20),
-              FloatingActionButton(
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                FloatingActionButton(
                 heroTag: "screen_time",
                 onPressed: () => _onItemTapped(3),
                 backgroundColor: Theme.of(context).colorScheme.primary,
                 child: Icon(Icons.schedule)
               ),
+                Text("Screen\nTime", textAlign: TextAlign.center)
+              ]),
               SizedBox(width: 20),
-              FloatingActionButton(
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                FloatingActionButton(
                 heroTag: "leaderboard",
                 onPressed: () => _onItemTapped(4),
                 backgroundColor: Theme.of(context).colorScheme.primary,
                 child: Icon(Icons.leaderboard)
-                ),
+              ),
+                Text("Rank\n", textAlign: TextAlign.center)
+              ]),
               SizedBox(width: 20),
-              FloatingActionButton(
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                FloatingActionButton(
                 heroTag: "badges",
                 onPressed: () => _onItemTapped(5),
                 backgroundColor: Theme.of(context).colorScheme.primary,
                 child: Icon(Icons.badge)
                 ),
-              
+                Text("Badges\n", textAlign: TextAlign.center)
+              ]),
           ],),
         ],
       ),

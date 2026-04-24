@@ -410,19 +410,6 @@ final time = TextEditingController();
               child: const Text('click to Change Time'),
               ),
               Text("When did you go to sleep?", style: TextStyle(fontSize: 18)),
-              Text("Selected Time: ${waketime.hour}:${waketime.minute}", style: TextStyle(fontSize: 18)),
-              TextButton(
-              onPressed: () async {
-                final TimeOfDay? timeOfDay = await showTimePicker(
-                    context: context, 
-                    initialTime: waketime,
-                    initialEntryMode: TimePickerEntryMode.dial,);
-                  if(timeOfDay != null){
-                    setDialogState(() {waketime = timeOfDay;});}
-              },
-              child: const Text('Click to Change Time'),
-              ),
-              Text("When did you go to sleep?", style: TextStyle(fontSize: 18)),
               Text("Selected Time: ${sleeptime.hour}:${sleeptime.minute}", style: TextStyle(fontSize: 18)),
               TextButton(
               onPressed: () async {
